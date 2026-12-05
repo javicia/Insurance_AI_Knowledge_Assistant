@@ -2,7 +2,16 @@
   <header class="evaluation-page__header">
     <div>
       <h1>Evaluation</h1>
-      <p>Regression dataset results for retrieval and grounding quality.</p>
+      <!-- FASE 34 (F33-009): the screen showed 100 % on every metric and read as "the system is
+           perfect", while it was in fact a 7-case built-in smoke dataset. The scope of what is
+           being measured is now stated next to the result instead of having to be inferred from a
+           case count inside each card. -->
+      <p>
+        Results of the <strong>built-in regression dataset</strong>, a small smoke-test set run
+        in-process. These percentages measure that set only - they are not the system's overall
+        answer quality, which is measured separately by the 255-question evaluation under
+        <code>benchmarks/</code>.
+      </p>
     </div>
     <button type="button" mat-flat-button [disabled]="running()" (click)="runBuiltInDataset()">
       <mat-icon fontSet="material-symbols-rounded" aria-hidden="true">play_arrow</mat-icon>
@@ -10,7 +19,31 @@
     </button>
   </header>
 
-  @if (!loading() && runs().length === 0) {
+  <!-- FASE 34 (F33-004): a refused or failed run is reported, not swallowed. -->
+  @if (runError(); as error) {
+    <p class="evaluation-page__run-error" role="alert">
+      The evaluation could not be started: {{ error.message }}
+    </p>
+  }
+
+  <!-- FASE 34 (F33-004): a failed load is never presented as "no runs yet". -->
+  @if (loadError(); as error) {
+    @if (error.status === 403) {
+      <app-empty-state
+        icon="lock"
+        title="You do not have access to evaluation results"
+        [description]="error.message"
+      />
+    } @else {
+      <app-empty-state
+        icon="error"
+        title="Evaluation results could not be loaded"
+        [description]="error.message"
+      >
+        <button type="button" mat-flat-button (click)="load()">Try again</button>
+      </app-empty-state>
+    }
+  } @else if (!loading() && runs().length === 0) {
     <app-empty-state
       icon="insights"
       title="No evaluation runs yet"
@@ -23,7 +56,10 @@
           <div class="evaluation-run__header">
             <div>
               <h2>{{ run.datasetName }}</h2>
-              <p class="evaluation-run__meta">{{ run.completedAt }} · {{ run.metrics.totalCases }} cases</p>
+              <!-- FASE 34 (F33-017): the raw ISO instant with microseconds was unreadable. -->
+              <p class="evaluation-run__meta">
+                {{ run.completedAt | date: 'medium' }} · {{ run.metrics.totalCases }} cases
+              </p>
             </div>
             <app-status-badge [label]="run.status" [variant]="evaluationRunVariant(run.status)" />
           </div>

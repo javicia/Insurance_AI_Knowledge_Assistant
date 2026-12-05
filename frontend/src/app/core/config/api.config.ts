@@ -22,7 +22,6 @@ declare global {
 const configuredBaseUrl = typeof window !== 'undefined' ? window.__env?.PUBLIC_API_BASE_URL ?? '' : '';
 
 export const API_BASE_URL = `${configuredBaseUrl}/api`;
-export const ACTUATOR_BASE_URL = `${configuredBaseUrl}/actuator`;
 
 /** Must match com.rag.springai.insuranceai.infrastructure.observability.TraceIdFilter exactly. */
 export const TRACE_ID_HEADER = 'X-Trace-Id';

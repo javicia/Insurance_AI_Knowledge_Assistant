@@ -1,4 +1,9 @@
-<article class="citation-card">
+<a
+  class="citation-card"
+  routerLink="/documents"
+  [queryParams]="{ document: source().documentId }"
+  [attr.aria-label]="'Show ' + source().document + ' in Documents'"
+>
   <mat-icon class="citation-card__icon" fontSet="material-symbols-rounded" aria-hidden="true">description</mat-icon>
   <div class="citation-card__body">
     <p class="citation-card__document">{{ source().document }}</p>
@@ -12,4 +17,5 @@
       <p class="citation-card__section">{{ source().section }}</p>
     }
   </div>
-</article>
+  <mat-icon class="citation-card__open" fontSet="material-symbols-rounded" aria-hidden="true">chevron_right</mat-icon>
+</a>

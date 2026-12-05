@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { provideRouter } from '@angular/router';
 
 import { MessageBubble } from './message-bubble';
 import type { AssistantMessage, UserMessage } from '../../models/chat-message.model';
@@ -10,7 +11,8 @@ describe('MessageBubble', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [MessageBubble],
-      providers: [provideNoopAnimations()],
+      // FASE 34 (F33-018): a grounded answer's citation cards are RouterLinks now.
+      providers: [provideNoopAnimations(), provideRouter([])],
     }).compileComponents();
     fixture = TestBed.createComponent(MessageBubble);
   });

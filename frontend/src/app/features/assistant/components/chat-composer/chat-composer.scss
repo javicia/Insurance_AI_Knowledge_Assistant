@@ -32,6 +32,14 @@
     }
   }
 
+  &__remaining {
+    flex-shrink: 0;
+    align-self: center;
+    font-size: 12px;
+    color: var(--app-color-text-muted);
+    white-space: nowrap;
+  }
+
   &__send {
     flex-shrink: 0;
     display: inline-flex;

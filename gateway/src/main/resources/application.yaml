@@ -17,7 +17,12 @@ spring:
         webflux:
           httpclient:
             connect-timeout: 5000
-            response-timeout: 30s
+            # FASE 34 (F33-001): 30s predates the real chat model. A local CPU model needs tens of
+            # seconds per answer (cold load measured at 73.6s), and this is the middle hop of
+            # WAF -> gateway -> backend: if it expires first the backend's work is discarded and
+            # its own error handling never reaches the browser. Kept aligned with the WAF's
+            # `proxy_read_timeout` in waf/conf/default.conf.template.
+            response-timeout: ${INSURANCE_AI_GATEWAY_RESPONSE_TIMEOUT:180s}
           # Explicit routes only  - the gateway knows route paths,
           # allowed methods, and technical policy, never Document/RAG/Governance/Audit domain
           # concepts. Every route also caps request size (RequestSize filter) - a deliberately
@@ -33,6 +38,23 @@ spring:
           # authenticated, syntactically valid ones) returned 404 with no error logged anywhere.
           # Caught by manually curling every route end-to-end through the real gateway container.
           routes:
+            # FASE 34 (F33-003). The frontend polled `/actuator/health`, which the WAF routes to
+            # `location /` - the Angular app - so it got `index.html` with HTTP 200 and the health
+            # badge read "AI System Unavailable" permanently even with a healthy backend. There
+            # was no gateway route to the backend's actuator at all.
+            #
+            # Published as `/api/health` rather than `/actuator/**` on purpose: that keeps the
+            # whole actuator surface unroutable from the edge and exposes exactly one endpoint.
+            # The rewrite maps it onto the backend's own `/actuator/health`, whose body is already
+            # reduced to `{"status":"UP"}` by `show-details: never`, so no internal component
+            # detail leaves the backend.
+            - id: health
+              uri: ${INSURANCE_AI_BACKEND_URI:http://localhost:8080}
+              predicates:
+                - Path=/api/health
+                - Method=GET
+              filters:
+                - RewritePath=/api/health,/actuator/health
             - id: chat
               uri: ${INSURANCE_AI_BACKEND_URI:http://localhost:8080}
               predicates:

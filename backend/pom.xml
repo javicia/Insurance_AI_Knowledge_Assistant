@@ -42,6 +42,16 @@
             <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
         <dependency>
+            <!-- FASE 34 (F33-006/F33-016): Jakarta Bean Validation, so request-DTO constraints
+                 are enforced by the framework before a controller method body runs and surface as
+                 the 400 that GlobalExceptionHandler already maps. The project previously shipped
+                 no validation provider at all, so the only input checks were constructor guards
+                 deep in the domain - which reach the client as 500. The audit reproduced exactly
+                 that with an empty question. -->
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        <dependency>
             <!-- FASE 11 (Observability): health checks (DB/Kafka, auto-configured from the
                  already-present DataSource/KafkaAdmin beans) and a metrics registry
                  (MeterRegistry) for the custom RAG-stage latency timers - see

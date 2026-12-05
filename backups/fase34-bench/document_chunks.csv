@@ -1,0 +1,897 @@
+id,document_id,document_version_id,chunk_index,content,page,chapter,section,paragraph,created_at
+6dd85d5e-638b-4668-8fe8-f9893e437a41,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,0,PÓLIZA GENERAL DE SEGURO DE AUTOMÓVIL,1,,,1,2026-08-14 11:26:46.393161+00
+ccb43ca3-fc8d-474d-bee3-0660b988b554,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,1,"Compañía: IBERIA SEGUROS FICTICIA, S.A.",1,,,2,2026-08-14 11:26:46.393161+00
+70362272-e8d8-4743-808e-bbfae96397a4,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,2,Código de documento: POL-GEN-AUTO-01,1,,,3,2026-08-14 11:26:46.393161+00
+6357b7a8-5148-42c6-9abb-88eaebb354e5,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,3,Versión: 3.1,1,,,4,2026-08-14 11:26:46.393161+00
+c43d91a6-caef-40e0-8e5b-34a415ce4dd9,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,4,Fecha de entrada en vigor: 2026-01-01,1,,,5,2026-08-14 11:26:46.393161+00
+dadb50c4-0961-4bb4-b26c-9476803a5147,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,5,Ramo: Vehículos terrestres a motor,1,,,6,2026-08-14 11:26:46.393161+00
+be2cf5d7-b6cc-4905-8354-13d6541d6f5c,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,6,"Documentos relacionados: CG-AUTO-V2, COB-ROBO-01, MOD-TER-BAS-01, MOD-TER-AMP-02, 
+ MOD-TER-LUN-03, MOD-TR-FRQ-04, MOD-TR-SIN-05",1,,,7,2026-08-14 11:26:46.393161+00
+66185bcc-40a2-4a8e-9fd8-c56e66c504ce,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,7,"DOCUMENTACIÓN FICTICIA PARA PRUEBAS FUNCIONALES. NO REPRESENTA CONDICIONES 
+ REALES DE NINGUNA ASEGURADORA.",1,,,8,2026-08-14 11:26:46.393161+00
+95e71bcf-07d7-4b69-8b4d-54e99685a066,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,8,1. Objeto del seguro,1,,,9,2026-08-14 11:26:46.393161+00
+62c3eefe-9006-4b19-a7d5-9f42d6a20215,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,9,"El presente documento constituye el marco contractual general del seguro de automóvil suscrito entre 
+ IBERIA SEGUROS FICTICIA, S.A. (en adelante, la Aseguradora) y el Tomador identificado en las 
+ Condiciones Particulares. Por virtud de este contrato, la Aseguradora se obliga, mediante el cobro de la 
+ prima convenida, a indemnizar dentro de los límites pactados las consecuencias económicas de los 
+ siniestros amparados por la modalidad contratada y las garantías adicionales expresamente señaladas en la 
+ póliza.",1,,1.1 Finalidad del contrato,11,2026-08-14 11:26:46.393161+00
+998173cd-edf1-4b67-9bad-46752b6dd8cf,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,10,"El contrato se compone de la solicitud, el cuestionario de declaración del riesgo, las Condiciones 
+ Particulares, las Condiciones Especiales de la modalidad contratada, las Condiciones Generales vigentes 
+ (CG-AUTO-V2) y los suplementos emitidos durante la vida de la póliza. En caso de discrepancia 
+ prevalecerán las Condiciones Particulares sobre las Especiales, y estas sobre las Generales.",1,,1.2 Documentos que integran el contrato,13,2026-08-14 11:26:46.393161+00
+0f3da221-d910-45ff-abed-c74a13f5a5a0,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,11,"La Aseguradora comercializa cuatro modalidades: Terceros Básico (MOD-TER-BAS-01), Terceros Ampliado 
+ (MOD-TER-AMP-02), Terceros Ampliado con Lunas (MOD-TER-LUN-03) y Todo Riesgo, en variante con 
+ franquicia (MOD-TR-FRQ-04) o sin franquicia (MOD-TR-SIN-05).",1,,1.3 Modalidades comercializadas,15,2026-08-14 11:26:46.393161+00
+e19cd305-b7a3-4f08-9228-b029cef5a9fe,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,12,2. Ámbito territorial,1,,1.3 Modalidades comercializadas,16,2026-08-14 11:26:46.393161+00
+38382194-3c4e-4bb2-bc8f-d1f56fafe5ae,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,13,"La cobertura del seguro se extiende y produce efecto en España, los Estados miembros de la Unión 
+ Europea, los países del Espacio Económico Europeo (EEE), Reino Unido, Suiza y Andorra. En dichos 
+ territorios la póliza opera en las mismas condiciones y con los mismos límites que en territorio español, sin 
+ recargo de prima ni comunicación previa a la Aseguradora.",1,,2.1 Territorios incluidos,18,2026-08-14 11:26:46.393161+00
+208c8921-3615-42c8-837e-2d5b4d5653b7,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,14,"La circulación por Marruecos y Turquía únicamente queda amparada si el Tomador solicita y obtiene, con 
+ carácter previo al viaje, la Carta Verde o certificado internacional de seguro. La solicitud debe cursarse con 
+ una antelación mínima de 5 días hábiles. Fuera de los territorios enumerados en los apartados 2.1 y 2.2 no 
+ existe cobertura alguna, ni siquiera de responsabilidad civil obligatoria.",1,,2.2 Territorios con carta verde,20,2026-08-14 11:26:46.393161+00
+0c102a4b-036f-4cf2-88c7-7e383adcc7b8,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,15,"3. Duración, renovación y extinción",1,,2.2 Territorios con carta verde,21,2026-08-14 11:26:46.393161+00
+ed923ea0-7b1c-42f4-b092-3c0db4bb1c76,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,16,"La póliza se emite por un periodo inicial de doce meses, salvo pacto expreso de duración inferior recogido 
+ en Condiciones Particulares. La cobertura comienza a las 00:00 horas de la fecha de efecto indicada, 
+ siempre que se haya satisfecho el primer recibo de prima.",2,,3.1 Duración inicial,2,2026-08-14 11:26:46.393161+00
+46bdca65-010e-4659-ba69-e7825652b12b,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,17,"Al vencimiento del periodo inicial el contrato se prorrogará tácitamente por periodos anuales sucesivos. 
+ Cualquiera de las partes puede oponerse a la prórroga mediante notificación escrita: el Tomador con al 
+ menos 1 mes de antelación al vencimiento, y la Aseguradora con al menos 2 meses. La oposición debe 
+ remitirse por medio que permita acreditar fecha y recepción.",2,,3.2 Prórroga tácita,4,2026-08-14 11:26:46.393161+00
+a4b0de2d-a841-4a18-82be-3a8a86b57c2d,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,18,"Son causas de extinción anticipada la transmisión del vehículo sin subrogación del adquirente, su baja 
+ definitiva en el Registro de Vehículos, la declaración de siniestro total con indemnización a valor total y el 
+ acuerdo mutuo de las partes. En caso de baja definitiva se devolverá la prima no consumida en un plazo 
+ máximo de 30 días.",2,,3.3 Causas de extinción anticipada,6,2026-08-14 11:26:46.393161+00
+14238660-7d6c-43bd-9f08-ec0fbd2afdef,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,19,4. Pago de primas,2,,3.3 Causas de extinción anticipada,7,2026-08-14 11:26:46.393161+00
+5b745a7f-ded4-45d8-8e76-1f09a85a2395,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,20,"La primera prima es exigible una vez firmado el contrato. Si no hubiera sido pagada por culpa del Tomador, 
+ la Aseguradora tiene derecho a resolver el contrato o a exigir el pago en vía ejecutiva. Las primas sucesivas 
+ se entienden vencidas en la fecha de renovación y se giran al medio de pago designado en Condiciones 
+ Particulares.",2,,4.1 Primera prima y primas sucesivas,9,2026-08-14 11:26:46.393161+00
+b87529be-89d2-4197-9ab8-a6b426ef2cc8,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,21,"En caso de impago de una prima sucesiva, la cobertura queda suspendida transcurrido 1 mes desde el 
+ vencimiento. Si la Aseguradora no reclama el pago en los 6 meses siguientes, el contrato quedará 
+ extinguido. La cobertura vuelve a surtir efecto a las 24 horas del día en que el Tomador pague la prima 
+ pendiente.",2,,4.2 Impago de primas sucesivas,11,2026-08-14 11:26:46.393161+00
+1a0e93de-b28c-40b5-b682-b83ea551490e,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,22,"Se admite el fraccionamiento semestral, trimestral y mensual con los recargos que figuren en la tarifa 
+ vigente. El fraccionamiento no altera la anualidad del contrato: en caso de siniestro con indemnización total, 
+ la Aseguradora podrá descontar de la indemnización las fracciones de prima pendientes hasta completar la 
+ anualidad en curso.",2,,4.3 Fraccionamiento,13,2026-08-14 11:26:46.393161+00
+29c7ac50-b95d-46a2-89e9-cabd3e481399,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,23,5. Vehículos asegurables,2,,4.3 Fraccionamiento,14,2026-08-14 11:26:46.393161+00
+66f78962-a655-4b16-ac3c-e8bb4926eaf0,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,24,"Son asegurables bajo esta póliza los turismos, todoterrenos, furgonetas de hasta 3.500 kg de masa máxima 
+ autorizada, motocicletas y ciclomotores, con matrícula española y en estado de circulación legal. Los 
+ vehículos deben contar con la Inspección Técnica de Vehículos en vigor cuando esta sea legalmente 
+ exigible.",2,,5.1 Categorías admitidas,16,2026-08-14 11:26:46.393161+00
+41b9cfbf-3904-410e-aa26-0d7c3b5e47c2,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,25,"No se admiten los vehículos destinados a alquiler sin conductor, autoescuelas, servicio público de viajeros 
+ (taxi y VTC), mercancías peligrosas, competición, ni los de antigüedad superior a 25 años salvo suplemento 
+ de vehículo clásico.",2,,5.2 Vehículos no asegurables,18,2026-08-14 11:26:46.393161+00
+29021df3-d4ce-4fd9-a976-783e2e8a6c17,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,26,"Si el vehículo asegurado se halla inmovilizado en taller por siniestro o avería, las coberturas se extienden 
+ automáticamente al vehículo de sustitución facilitado por la Aseguradora, por un máximo de 10 días en las 
+ modalidades de Todo Riesgo y de 5 días en Terceros Ampliado. Terceros Básico no incluye vehículo de 
+ sustitución.",3,,5.3 Vehículo de sustitución temporal,2,2026-08-14 11:26:46.393161+00
+4879a037-b70a-4cf0-9bae-41d28f42ba95,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,27,6. Conductores,3,,5.3 Vehículo de sustitución temporal,3,2026-08-14 11:26:46.393161+00
+c7e55640-e8d2-42e4-8842-e248dd1c0bc2,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,28,"Es conductor habitual la persona designada como tal en Condiciones Particulares, que utiliza el vehículo con 
+ mayor frecuencia. La póliza ampara también a los conductores ocasionales autorizados por el Tomador que 
+ posean permiso en vigor adecuado a la categoría del vehículo.",3,,6.1 Conductor habitual y conductores ocasionales,5,2026-08-14 11:26:46.393161+00
+a30b2559-89d5-4896-856d-7b5bf085a5be,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,29,"Se considera conductor joven o novel a todo conductor menor de 25 años o con menos de 2 años de 
+ antigüedad en el permiso de conducción. Su conducción habitual debe declararse expresamente; su omisión 
+ constituye reserva o inexactitud a los efectos del apartado 9. En caso de siniestro con conductor joven no 
+ declarado se aplicará una franquicia adicional de 300 € sobre los daños propios.",3,,6.2 Conductor joven o novel,7,2026-08-14 11:26:46.393161+00
+7e1b9f87-6c44-430c-a705-877bf9cfc5bd,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,30,"Los siniestros ocurridos cuando el conductor carezca de permiso en vigor, lo tenga retirado o no sea válido 
+ para la categoría del vehículo quedan excluidos de las coberturas de daños propios. La Aseguradora 
+ atenderá la responsabilidad civil obligatoria, con derecho de repetición contra el conductor.",3,,6.3 Conducción sin permiso,9,2026-08-14 11:26:46.393161+00
+7b5335b7-61d7-41c8-a58f-967ce2e5bcb7,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,31,7. Definiciones,3,,6.3 Conducción sin permiso,10,2026-08-14 11:26:46.393161+00
+c0f98703-eaf7-454c-8c1a-ce3d4cc87213,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,32,"Tomador: persona física o jurídica que suscribe el contrato y asume las obligaciones derivadas del mismo, 
+ salvo las que correspondan al Asegurado.",3,,7.1 Partes del contrato,12,2026-08-14 11:26:46.393161+00
+697774e1-b5fe-4c9a-bd2b-ab498ddc6447,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,33,"Asegurado: titular del interés objeto del seguro, generalmente el propietario del vehículo.",3,,7.1 Partes del contrato,13,2026-08-14 11:26:46.393161+00
+d6fc7d98-07b6-4d05-961c-1d1c0aad1971,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,34,Beneficiario: persona designada para percibir la indemnización en las garantías de accidentes del conductor.,3,,7.1 Partes del contrato,14,2026-08-14 11:26:46.393161+00
+b6b879b7-b151-4396-a723-682dbd67be7b,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,35,"Siniestro: todo hecho súbito, accidental e imprevisto cuyas consecuencias estén cubiertas por la póliza. El 
+ conjunto de daños derivados de una misma causa constituye un único siniestro.",3,,7.2 Conceptos técnicos,16,2026-08-14 11:26:46.393161+00
+9025d47d-d866-4dfd-a3d5-8bb5ae4e9ba9,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,36,Franquicia: cantidad en euros que queda a cargo del Asegurado en cada siniestro de daños propios.,3,,7.2 Conceptos técnicos,17,2026-08-14 11:26:46.393161+00
+e6998eac-84e6-46f6-848c-00889f4c2114,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,37,"Valor venal: precio de mercado del vehículo inmediatamente antes del siniestro, atendiendo a marca, 
+ modelo, antigüedad, kilometraje y estado.",3,,7.2 Conceptos técnicos,18,2026-08-14 11:26:46.393161+00
+256d3e77-b48a-4434-a71b-7232e73c43f9,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,38,"Prima: precio del seguro, incluidos recargos e impuestos repercutibles.",3,,7.2 Conceptos técnicos,19,2026-08-14 11:26:46.393161+00
+21c34d5b-e963-4fe1-85c1-3f8d05f33d02,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,39,8. Obligaciones del Asegurado y del Tomador,3,,7.2 Conceptos técnicos,20,2026-08-14 11:26:46.393161+00
+8619ded8-f45a-405c-8ae2-fb22d3cf5689,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,40,"El Tomador, el Asegurado o el Beneficiario deben comunicar el siniestro a la Aseguradora en el plazo 
+ máximo de 7 días naturales desde que tuvieron conocimiento del mismo. El incumplimiento de este plazo 
+ faculta a la Aseguradora para reclamar los daños y perjuicios causados por la falta de declaración, salvo que 
+ se demuestre que tuvo conocimiento del siniestro por otro medio.",3,,8.1 Deber de comunicación del siniestro,22,2026-08-14 11:26:46.393161+00
+b7d390db-f21b-4af9-8844-fc10d3a65856,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,41,"El Asegurado debe emplear los medios a su alcance para aminorar las consecuencias del siniestro, sin que 
+ ello suponga reconocimiento de responsabilidad. Los gastos razonables incurridos serán por cuenta de la 
+ Aseguradora, aun cuando resulten infructuosos.",4,,8.2 Deber de aminorar las consecuencias,2,2026-08-14 11:26:46.393161+00
+9f644942-f76b-49aa-bd08-43183f97d03c,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,42,"El Asegurado facilitará información sobre las circunstancias del siniestro, permitirá el acceso del perito al 
+ vehículo y aportará atestados, denuncias, partes amistosos y facturas. La aportación deliberadamente falsa 
+ de documentos determinará la pérdida del derecho a la indemnización.",4,,8.3 Deber de información y colaboración,4,2026-08-14 11:26:46.393161+00
+1b5f1ff7-3f5d-4c2f-88fb-0924584072ee,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,43,"9. Declaración, modificación y agravación del riesgo",4,,8.3 Deber de información y colaboración,5,2026-08-14 11:26:46.393161+00
+cbe21a86-1a8f-430f-8d11-459516a9adb3,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,44,"El Tomador debe declarar, antes de la conclusión del contrato y conforme al cuestionario que le someta la 
+ Aseguradora, todas las circunstancias que puedan influir en la valoración del riesgo: uso, kilometraje anual, 
+ estacionamiento habitual, conductores, siniestralidad previa y modificaciones técnicas.",4,,9.1 Declaración inicial,7,2026-08-14 11:26:46.393161+00
+9cbe957b-bbf3-4314-a337-53bac463302e,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,45,"Durante la vigencia del contrato, el Tomador debe comunicar a la Aseguradora, tan pronto como le sea 
+ posible, toda circunstancia que agrave el riesgo. Se consideran agravaciones relevantes el cambio de uso a 
+ profesional, la instalación de preparaciones mecánicas que aumenten la potencia, el traslado del 
+ estacionamiento habitual de garaje cerrado a vía pública y la incorporación de un conductor joven.",4,,9.2 Agravación del riesgo,9,2026-08-14 11:26:46.393161+00
+8ac633db-db29-4912-afe3-eb6f6ecd9c7f,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,46,"Si el siniestro sobreviene antes de que la Aseguradora haya hecho declaración alguna sobre la agravación, 
+ la prestación se reducirá proporcionalmente a la diferencia entre la prima convenida y la que se hubiera 
+ aplicado de conocerse la verdadera entidad del riesgo. Si hubiera mediado dolo o culpa grave del Tomador, 
+ la Aseguradora quedará liberada de la prestación.",4,,9.3 Consecuencias de la falta de comunicación,11,2026-08-14 11:26:46.393161+00
+b7ba12a6-c94a-4666-a7ec-3e97c5be9052,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,47,10. Comunicación de cambios y notificaciones,4,,9.3 Consecuencias de la falta de comunicación,12,2026-08-14 11:26:46.393161+00
+33c91638-d826-4647-b579-d1ad9bbd92df,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,48,"Deben notificarse por escrito, en un plazo máximo de 15 días naturales: el cambio de titularidad del vehículo, 
+ el cambio de domicilio del Tomador, la sustitución del conductor habitual, la baja del vehículo y la instalación 
+ de dispositivos antirrobo homologados.",4,,10.1 Cambios que deben notificarse,14,2026-08-14 11:26:46.393161+00
+50a3d661-bc00-4cd3-b990-75b4ed16c9ab,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,49,"Las comunicaciones podrán efectuarse por el área privada de cliente, correo electrónico, teléfono con 
+ grabación o correo postal certificado. La Aseguradora emitirá acuse de recibo con número de referencia en 
+ 48 horas hábiles.",4,,10.2 Medios válidos,16,2026-08-14 11:26:46.393161+00
+9058e945-31d7-4d74-8b5b-550403393594,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,50,"El Tomador de la póliza PL-FICT-000123, titular del vehículo con matrícula 0000-XXX, traslada su residencia 
+ y pasa a estacionar en vía pública. Debe comunicarlo en 15 días naturales. Si no lo hace y se produce un 
+ robo, la indemnización podrá reducirse proporcionalmente conforme al apartado 9.3, sin perjuicio de las 
+ condiciones específicas del documento COB-ROBO-01.",4,,10.3 Ejemplo práctico,18,2026-08-14 11:26:46.393161+00
+045751da-114e-4782-a7cd-a9056b9856e2,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,51,11. Obligaciones de la Aseguradora,4,,10.3 Ejemplo práctico,19,2026-08-14 11:26:46.393161+00
+cfaa60a6-81fb-49bb-9d22-dc0083efd77a,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,52,"La Aseguradora se obliga a tramitar el siniestro con diligencia, designar perito en un plazo máximo de 5 días 
+ hábiles desde la declaración, informar del estado del expediente y abonar la indemnización conforme a 
+ CG-AUTO-V2.",5,,11.1 Prestación de servicios,1,2026-08-14 11:26:46.393161+00
+676ad4b8-98a1-4dd3-96b0-53daf5e7854d,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,53,"La Aseguradora abonará el importe mínimo de lo que pueda deber dentro de los 40 días siguientes a la 
+ declaración del siniestro. El pago definitivo se realizará en los 10 días siguientes a la aceptación del informe 
+ pericial.",5,,11.2 Pago de la indemnización,3,2026-08-14 11:26:46.393161+00
+bcddab65-3568-46cd-8583-802f5a04845b,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,54,"El Asegurado puede dirigirse al Servicio de Atención al Cliente, que resolverá en el plazo máximo de 1 mes.",5,,11.3 Reclamaciones,5,2026-08-14 11:26:46.393161+00
+db8b0e40-2483-4346-a2ad-a03e2119046b,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,55,"Nota final: léase conjuntamente con las Condiciones Generales en vigor (CG-AUTO-V2). El robo se detalla 
+ en COB-ROBO-01.",5,,11.3 Reclamaciones,6,2026-08-14 11:26:46.393161+00
+d4504dd7-5d87-47fa-81b0-cfc9eb76173d,1a49e222-5f96-4a7e-87b4-c75cd691c37a,41ebed8c-0df1-42f5-9b18-3705c0deaae8,56,Identificador único de ejecución de benchmark: 1786706789871-poliza-general-auto.,5,,11.3 Reclamaciones,7,2026-08-14 11:26:46.393161+00
+ad03abab-7c78-4e28-8399-f76c322fa8a2,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,0,PÓLIZA GENERAL DE SEGURO DE AUTOMÓVIL,1,,,1,2026-08-14 11:27:14.69103+00
+ee63cfe5-b415-4b80-85b6-52f0e40b6572,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,1,"Compañía: IBERIA SEGUROS FICTICIA, S.A.",1,,,2,2026-08-14 11:27:14.69103+00
+e25716e9-2807-4872-b850-72e0c9e1a8a4,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,2,Código de documento: POL-GEN-AUTO-01,1,,,3,2026-08-14 11:27:14.69103+00
+94dae3bb-cc4a-4616-8465-8d3f8f7cc88a,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,3,Versión: 3.1,1,,,4,2026-08-14 11:27:14.69103+00
+5a7a973d-60cf-4be1-96ed-6acf8cf4307c,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,4,Fecha de entrada en vigor: 2026-01-01,1,,,5,2026-08-14 11:27:14.69103+00
+30617a59-364b-4c0b-b3a7-c49ce3bdb6a7,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,5,Ramo: Vehículos terrestres a motor,1,,,6,2026-08-14 11:27:14.69103+00
+954a8251-1a10-49ec-8912-767b601289ce,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,6,"Documentos relacionados: CG-AUTO-V2, COB-ROBO-01, MOD-TER-BAS-01, MOD-TER-AMP-02, 
+ MOD-TER-LUN-03, MOD-TR-FRQ-04, MOD-TR-SIN-05",1,,,7,2026-08-14 11:27:14.69103+00
+f2d4841c-c340-4ff2-becb-50a0a0dbadb9,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,7,"DOCUMENTACIÓN FICTICIA PARA PRUEBAS FUNCIONALES. NO REPRESENTA CONDICIONES 
+ REALES DE NINGUNA ASEGURADORA.",1,,,8,2026-08-14 11:27:14.69103+00
+617070b6-d2fb-43e9-b115-88c4fa4933f9,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,8,1. Objeto del seguro,1,,,9,2026-08-14 11:27:14.69103+00
+5f0eceee-0402-410e-87d6-fe199b71f72b,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,9,"El presente documento constituye el marco contractual general del seguro de automóvil suscrito entre 
+ IBERIA SEGUROS FICTICIA, S.A. (en adelante, la Aseguradora) y el Tomador identificado en las 
+ Condiciones Particulares. Por virtud de este contrato, la Aseguradora se obliga, mediante el cobro de la 
+ prima convenida, a indemnizar dentro de los límites pactados las consecuencias económicas de los 
+ siniestros amparados por la modalidad contratada y las garantías adicionales expresamente señaladas en la 
+ póliza.",1,,1.1 Finalidad del contrato,11,2026-08-14 11:27:14.69103+00
+96875894-d8ff-467a-b454-84f868cd298b,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,10,"El contrato se compone de la solicitud, el cuestionario de declaración del riesgo, las Condiciones 
+ Particulares, las Condiciones Especiales de la modalidad contratada, las Condiciones Generales vigentes 
+ (CG-AUTO-V2) y los suplementos emitidos durante la vida de la póliza. En caso de discrepancia 
+ prevalecerán las Condiciones Particulares sobre las Especiales, y estas sobre las Generales.",1,,1.2 Documentos que integran el contrato,13,2026-08-14 11:27:14.69103+00
+199be554-95b0-4144-bb8b-252532067bc8,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,11,"La Aseguradora comercializa cuatro modalidades: Terceros Básico (MOD-TER-BAS-01), Terceros Ampliado 
+ (MOD-TER-AMP-02), Terceros Ampliado con Lunas (MOD-TER-LUN-03) y Todo Riesgo, en variante con 
+ franquicia (MOD-TR-FRQ-04) o sin franquicia (MOD-TR-SIN-05).",1,,1.3 Modalidades comercializadas,15,2026-08-14 11:27:14.69103+00
+56a7f46a-0a1d-4ef6-8c57-da70c768653f,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,12,2. Ámbito territorial,1,,1.3 Modalidades comercializadas,16,2026-08-14 11:27:14.69103+00
+0ef37a3f-f198-420b-98f7-61c2bcc3aeb3,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,13,"La cobertura del seguro se extiende y produce efecto en España, los Estados miembros de la Unión 
+ Europea, los países del Espacio Económico Europeo (EEE), Reino Unido, Suiza y Andorra. En dichos 
+ territorios la póliza opera en las mismas condiciones y con los mismos límites que en territorio español, sin 
+ recargo de prima ni comunicación previa a la Aseguradora.",1,,2.1 Territorios incluidos,18,2026-08-14 11:27:14.69103+00
+1499cf8c-5ce2-4ba1-8c88-c874990b3d18,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,14,"La circulación por Marruecos y Turquía únicamente queda amparada si el Tomador solicita y obtiene, con 
+ carácter previo al viaje, la Carta Verde o certificado internacional de seguro. La solicitud debe cursarse con 
+ una antelación mínima de 5 días hábiles. Fuera de los territorios enumerados en los apartados 2.1 y 2.2 no 
+ existe cobertura alguna, ni siquiera de responsabilidad civil obligatoria.",1,,2.2 Territorios con carta verde,20,2026-08-14 11:27:14.69103+00
+c8be35f4-9ea5-4f1d-a4b6-a98f67dd26d3,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,15,"3. Duración, renovación y extinción",1,,2.2 Territorios con carta verde,21,2026-08-14 11:27:14.69103+00
+6ccac84e-3a57-4953-af85-9a3088cef667,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,16,"La póliza se emite por un periodo inicial de doce meses, salvo pacto expreso de duración inferior recogido 
+ en Condiciones Particulares. La cobertura comienza a las 00:00 horas de la fecha de efecto indicada, 
+ siempre que se haya satisfecho el primer recibo de prima.",2,,3.1 Duración inicial,2,2026-08-14 11:27:14.69103+00
+348a3e9f-9892-4599-a17d-59fcab6bc1da,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,17,"Al vencimiento del periodo inicial el contrato se prorrogará tácitamente por periodos anuales sucesivos. 
+ Cualquiera de las partes puede oponerse a la prórroga mediante notificación escrita: el Tomador con al 
+ menos 1 mes de antelación al vencimiento, y la Aseguradora con al menos 2 meses. La oposición debe 
+ remitirse por medio que permita acreditar fecha y recepción.",2,,3.2 Prórroga tácita,4,2026-08-14 11:27:14.69103+00
+669803cf-5737-40f6-a7e9-d29e26c9cdfa,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,18,"Son causas de extinción anticipada la transmisión del vehículo sin subrogación del adquirente, su baja 
+ definitiva en el Registro de Vehículos, la declaración de siniestro total con indemnización a valor total y el 
+ acuerdo mutuo de las partes. En caso de baja definitiva se devolverá la prima no consumida en un plazo 
+ máximo de 30 días.",2,,3.3 Causas de extinción anticipada,6,2026-08-14 11:27:14.69103+00
+71da1c25-a6b2-4b80-8c2c-28a675f65c32,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,19,4. Pago de primas,2,,3.3 Causas de extinción anticipada,7,2026-08-14 11:27:14.69103+00
+61e427d7-aa61-413f-a9fe-9cd28941dba3,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,20,"La primera prima es exigible una vez firmado el contrato. Si no hubiera sido pagada por culpa del Tomador, 
+ la Aseguradora tiene derecho a resolver el contrato o a exigir el pago en vía ejecutiva. Las primas sucesivas 
+ se entienden vencidas en la fecha de renovación y se giran al medio de pago designado en Condiciones 
+ Particulares.",2,,4.1 Primera prima y primas sucesivas,9,2026-08-14 11:27:14.69103+00
+2157138a-d708-4afe-ac75-b0d29a22cb32,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,21,"En caso de impago de una prima sucesiva, la cobertura queda suspendida transcurrido 1 mes desde el 
+ vencimiento. Si la Aseguradora no reclama el pago en los 6 meses siguientes, el contrato quedará 
+ extinguido. La cobertura vuelve a surtir efecto a las 24 horas del día en que el Tomador pague la prima 
+ pendiente.",2,,4.2 Impago de primas sucesivas,11,2026-08-14 11:27:14.69103+00
+f93d6554-fafa-4e8f-958d-283d59c486d0,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,22,"Se admite el fraccionamiento semestral, trimestral y mensual con los recargos que figuren en la tarifa 
+ vigente. El fraccionamiento no altera la anualidad del contrato: en caso de siniestro con indemnización total, 
+ la Aseguradora podrá descontar de la indemnización las fracciones de prima pendientes hasta completar la 
+ anualidad en curso.",2,,4.3 Fraccionamiento,13,2026-08-14 11:27:14.69103+00
+dcb263da-8f3c-4da7-a2c1-52caa5111f2c,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,23,5. Vehículos asegurables,2,,4.3 Fraccionamiento,14,2026-08-14 11:27:14.69103+00
+673bd71a-82b7-4d20-983c-a664e38c0296,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,24,"Son asegurables bajo esta póliza los turismos, todoterrenos, furgonetas de hasta 3.500 kg de masa máxima 
+ autorizada, motocicletas y ciclomotores, con matrícula española y en estado de circulación legal. Los 
+ vehículos deben contar con la Inspección Técnica de Vehículos en vigor cuando esta sea legalmente 
+ exigible.",2,,5.1 Categorías admitidas,16,2026-08-14 11:27:14.69103+00
+ac2a0bfa-d1f8-4fc5-a226-33c51aeccf4b,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,25,"No se admiten los vehículos destinados a alquiler sin conductor, autoescuelas, servicio público de viajeros 
+ (taxi y VTC), mercancías peligrosas, competición, ni los de antigüedad superior a 25 años salvo suplemento 
+ de vehículo clásico.",2,,5.2 Vehículos no asegurables,18,2026-08-14 11:27:14.69103+00
+b21dacd2-f075-47ed-87a8-7556eff2cb5d,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,26,"Si el vehículo asegurado se halla inmovilizado en taller por siniestro o avería, las coberturas se extienden 
+ automáticamente al vehículo de sustitución facilitado por la Aseguradora, por un máximo de 10 días en las 
+ modalidades de Todo Riesgo y de 5 días en Terceros Ampliado. Terceros Básico no incluye vehículo de 
+ sustitución.",3,,5.3 Vehículo de sustitución temporal,2,2026-08-14 11:27:14.69103+00
+29b63de7-47bb-44fa-91f1-4a5283f3bbb1,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,27,6. Conductores,3,,5.3 Vehículo de sustitución temporal,3,2026-08-14 11:27:14.69103+00
+64eee817-80a4-4af8-8c40-38003bee95cc,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,28,"Es conductor habitual la persona designada como tal en Condiciones Particulares, que utiliza el vehículo con 
+ mayor frecuencia. La póliza ampara también a los conductores ocasionales autorizados por el Tomador que 
+ posean permiso en vigor adecuado a la categoría del vehículo.",3,,6.1 Conductor habitual y conductores ocasionales,5,2026-08-14 11:27:14.69103+00
+700c02fa-82b0-44e0-9b3a-d42389a1f1f4,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,29,"Se considera conductor joven o novel a todo conductor menor de 25 años o con menos de 2 años de 
+ antigüedad en el permiso de conducción. Su conducción habitual debe declararse expresamente; su omisión 
+ constituye reserva o inexactitud a los efectos del apartado 9. En caso de siniestro con conductor joven no 
+ declarado se aplicará una franquicia adicional de 300 € sobre los daños propios.",3,,6.2 Conductor joven o novel,7,2026-08-14 11:27:14.69103+00
+282d7958-f627-4d37-a18b-2b1c197b3eb3,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,30,"Los siniestros ocurridos cuando el conductor carezca de permiso en vigor, lo tenga retirado o no sea válido 
+ para la categoría del vehículo quedan excluidos de las coberturas de daños propios. La Aseguradora 
+ atenderá la responsabilidad civil obligatoria, con derecho de repetición contra el conductor.",3,,6.3 Conducción sin permiso,9,2026-08-14 11:27:14.69103+00
+9ffd0e42-6c2c-4f48-aba7-d3d5983b599d,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,31,7. Definiciones,3,,6.3 Conducción sin permiso,10,2026-08-14 11:27:14.69103+00
+edc005f5-3974-4c6e-9a3c-0350752d40e0,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,32,"Tomador: persona física o jurídica que suscribe el contrato y asume las obligaciones derivadas del mismo, 
+ salvo las que correspondan al Asegurado.",3,,7.1 Partes del contrato,12,2026-08-14 11:27:14.69103+00
+73fae905-2b69-4fb5-8991-8d86c67a837e,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,33,"Asegurado: titular del interés objeto del seguro, generalmente el propietario del vehículo.",3,,7.1 Partes del contrato,13,2026-08-14 11:27:14.69103+00
+273e2bd8-45c0-48ce-ae71-dc7fbe26a2a8,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,34,Beneficiario: persona designada para percibir la indemnización en las garantías de accidentes del conductor.,3,,7.1 Partes del contrato,14,2026-08-14 11:27:14.69103+00
+d19c07a0-dfc9-4cdc-9b38-aba766dd9ed0,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,35,"Siniestro: todo hecho súbito, accidental e imprevisto cuyas consecuencias estén cubiertas por la póliza. El 
+ conjunto de daños derivados de una misma causa constituye un único siniestro.",3,,7.2 Conceptos técnicos,16,2026-08-14 11:27:14.69103+00
+6a3c868a-57b9-4e48-8621-80ce5f00c674,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,36,Franquicia: cantidad en euros que queda a cargo del Asegurado en cada siniestro de daños propios.,3,,7.2 Conceptos técnicos,17,2026-08-14 11:27:14.69103+00
+a55712ed-deae-483c-83c7-b3efd91502f5,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,37,"Valor venal: precio de mercado del vehículo inmediatamente antes del siniestro, atendiendo a marca, 
+ modelo, antigüedad, kilometraje y estado.",3,,7.2 Conceptos técnicos,18,2026-08-14 11:27:14.69103+00
+e8e9ddeb-bf0e-4fef-8976-08b5af2b53cf,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,38,"Prima: precio del seguro, incluidos recargos e impuestos repercutibles.",3,,7.2 Conceptos técnicos,19,2026-08-14 11:27:14.69103+00
+389745c0-5c1d-48d1-a07b-331f650d1bb5,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,39,8. Obligaciones del Asegurado y del Tomador,3,,7.2 Conceptos técnicos,20,2026-08-14 11:27:14.69103+00
+bd8b6617-2c57-4d87-9ec9-be15963e478e,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,40,"El Tomador, el Asegurado o el Beneficiario deben comunicar el siniestro a la Aseguradora en el plazo 
+ máximo de 7 días naturales desde que tuvieron conocimiento del mismo. El incumplimiento de este plazo 
+ faculta a la Aseguradora para reclamar los daños y perjuicios causados por la falta de declaración, salvo que 
+ se demuestre que tuvo conocimiento del siniestro por otro medio.",3,,8.1 Deber de comunicación del siniestro,22,2026-08-14 11:27:14.69103+00
+fc83cb42-6531-4e56-93db-d152d62b07b1,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,41,"El Asegurado debe emplear los medios a su alcance para aminorar las consecuencias del siniestro, sin que 
+ ello suponga reconocimiento de responsabilidad. Los gastos razonables incurridos serán por cuenta de la 
+ Aseguradora, aun cuando resulten infructuosos.",4,,8.2 Deber de aminorar las consecuencias,2,2026-08-14 11:27:14.69103+00
+f13529b1-a7ab-489d-80a1-ac7b18456918,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,42,"El Asegurado facilitará información sobre las circunstancias del siniestro, permitirá el acceso del perito al 
+ vehículo y aportará atestados, denuncias, partes amistosos y facturas. La aportación deliberadamente falsa 
+ de documentos determinará la pérdida del derecho a la indemnización.",4,,8.3 Deber de información y colaboración,4,2026-08-14 11:27:14.69103+00
+5e1eb979-8cee-437c-af1e-0b0c92d755f0,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,43,"9. Declaración, modificación y agravación del riesgo",4,,8.3 Deber de información y colaboración,5,2026-08-14 11:27:14.69103+00
+2155dfd1-a7bf-4895-9a17-4b1858bfe747,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,44,"El Tomador debe declarar, antes de la conclusión del contrato y conforme al cuestionario que le someta la 
+ Aseguradora, todas las circunstancias que puedan influir en la valoración del riesgo: uso, kilometraje anual, 
+ estacionamiento habitual, conductores, siniestralidad previa y modificaciones técnicas.",4,,9.1 Declaración inicial,7,2026-08-14 11:27:14.69103+00
+dea80f3d-72d2-4842-8636-4284fa83cc86,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,45,"Durante la vigencia del contrato, el Tomador debe comunicar a la Aseguradora, tan pronto como le sea 
+ posible, toda circunstancia que agrave el riesgo. Se consideran agravaciones relevantes el cambio de uso a 
+ profesional, la instalación de preparaciones mecánicas que aumenten la potencia, el traslado del 
+ estacionamiento habitual de garaje cerrado a vía pública y la incorporación de un conductor joven.",4,,9.2 Agravación del riesgo,9,2026-08-14 11:27:14.69103+00
+90a584a0-2dd1-4a96-b555-89c9be9bb3df,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,46,"Si el siniestro sobreviene antes de que la Aseguradora haya hecho declaración alguna sobre la agravación, 
+ la prestación se reducirá proporcionalmente a la diferencia entre la prima convenida y la que se hubiera 
+ aplicado de conocerse la verdadera entidad del riesgo. Si hubiera mediado dolo o culpa grave del Tomador, 
+ la Aseguradora quedará liberada de la prestación.",4,,9.3 Consecuencias de la falta de comunicación,11,2026-08-14 11:27:14.69103+00
+f7e4521b-5ee9-4bac-ae61-af3b02572c17,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,47,10. Comunicación de cambios y notificaciones,4,,9.3 Consecuencias de la falta de comunicación,12,2026-08-14 11:27:14.69103+00
+20e470fd-9633-4d78-854e-d96e9d8cf474,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,48,"Deben notificarse por escrito, en un plazo máximo de 15 días naturales: el cambio de titularidad del vehículo, 
+ el cambio de domicilio del Tomador, la sustitución del conductor habitual, la baja del vehículo y la instalación 
+ de dispositivos antirrobo homologados.",4,,10.1 Cambios que deben notificarse,14,2026-08-14 11:27:14.69103+00
+5d651f66-df13-4b57-857f-04d2e56b6e52,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,49,"Las comunicaciones podrán efectuarse por el área privada de cliente, correo electrónico, teléfono con 
+ grabación o correo postal certificado. La Aseguradora emitirá acuse de recibo con número de referencia en 
+ 48 horas hábiles.",4,,10.2 Medios válidos,16,2026-08-14 11:27:14.69103+00
+69a0e362-42ef-4c6e-b641-286a93071d69,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,50,"El Tomador de la póliza PL-FICT-000123, titular del vehículo con matrícula 0000-XXX, traslada su residencia 
+ y pasa a estacionar en vía pública. Debe comunicarlo en 15 días naturales. Si no lo hace y se produce un 
+ robo, la indemnización podrá reducirse proporcionalmente conforme al apartado 9.3, sin perjuicio de las 
+ condiciones específicas del documento COB-ROBO-01.",4,,10.3 Ejemplo práctico,18,2026-08-14 11:27:14.69103+00
+7176bff8-68e3-4837-8c91-1dd60ab5c5c1,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,51,11. Obligaciones de la Aseguradora,4,,10.3 Ejemplo práctico,19,2026-08-14 11:27:14.69103+00
+da6ac192-c13f-422f-a7b9-1f13446acff3,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,52,"La Aseguradora se obliga a tramitar el siniestro con diligencia, designar perito en un plazo máximo de 5 días 
+ hábiles desde la declaración, informar del estado del expediente y abonar la indemnización conforme a 
+ CG-AUTO-V2.",5,,11.1 Prestación de servicios,1,2026-08-14 11:27:14.69103+00
+49abe9d1-42be-4864-a411-a0dd9e5adcee,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,53,"La Aseguradora abonará el importe mínimo de lo que pueda deber dentro de los 40 días siguientes a la 
+ declaración del siniestro. El pago definitivo se realizará en los 10 días siguientes a la aceptación del informe 
+ pericial.",5,,11.2 Pago de la indemnización,3,2026-08-14 11:27:14.69103+00
+c503ee7c-7ce2-4596-b788-e7672847d545,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,54,"El Asegurado puede dirigirse al Servicio de Atención al Cliente, que resolverá en el plazo máximo de 1 mes.",5,,11.3 Reclamaciones,5,2026-08-14 11:27:14.69103+00
+e913c267-48ee-4f43-900a-47093a91cac0,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,55,"Nota final: léase conjuntamente con las Condiciones Generales en vigor (CG-AUTO-V2). El robo se detalla 
+ en COB-ROBO-01.",5,,11.3 Reclamaciones,6,2026-08-14 11:27:14.69103+00
+8d7c936b-f76c-487b-af31-30a7b1e6f156,6394c1fa-a12c-496a-afb9-a68e5dad6743,614b5a2d-0efc-4aef-a3fb-64e09e1bcda2,56,Identificador único de ejecución de benchmark: 1786706831407-poliza-general-auto.,5,,11.3 Reclamaciones,7,2026-08-14 11:27:14.69103+00
+212339cf-6f97-4e61-ba7f-a42f62d7158d,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,0,PÓLIZA GENERAL DE SEGURO DE AUTOMÓVIL,1,,,1,2026-08-14 11:27:43.62276+00
+8f9147f1-79dc-4e09-83d9-f72a449d23b8,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,1,"Compañía: IBERIA SEGUROS FICTICIA, S.A.",1,,,2,2026-08-14 11:27:43.62276+00
+92160a7d-c05f-4cc4-b596-22436b3fd31f,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,2,Código de documento: POL-GEN-AUTO-01,1,,,3,2026-08-14 11:27:43.62276+00
+25324dcd-58f9-4e0a-af71-bf67f3472c66,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,3,Versión: 3.1,1,,,4,2026-08-14 11:27:43.62276+00
+1984ca58-43bd-4d41-9ffc-4abe5722a783,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,4,Fecha de entrada en vigor: 2026-01-01,1,,,5,2026-08-14 11:27:43.62276+00
+6590fc84-4d8e-4980-bd37-a748fad2c8ae,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,5,Ramo: Vehículos terrestres a motor,1,,,6,2026-08-14 11:27:43.62276+00
+ec810988-b4ae-4fcf-97e4-a07da91ff0be,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,6,"Documentos relacionados: CG-AUTO-V2, COB-ROBO-01, MOD-TER-BAS-01, MOD-TER-AMP-02, 
+ MOD-TER-LUN-03, MOD-TR-FRQ-04, MOD-TR-SIN-05",1,,,7,2026-08-14 11:27:43.62276+00
+cb2eab2f-faef-4541-ab61-1ad1b64f9b64,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,7,"DOCUMENTACIÓN FICTICIA PARA PRUEBAS FUNCIONALES. NO REPRESENTA CONDICIONES 
+ REALES DE NINGUNA ASEGURADORA.",1,,,8,2026-08-14 11:27:43.62276+00
+d066d480-7b26-4e7d-ba02-3e934b1b542a,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,8,1. Objeto del seguro,1,,,9,2026-08-14 11:27:43.62276+00
+9d6836a2-8622-4f16-b754-fbbe124f63aa,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,9,"El presente documento constituye el marco contractual general del seguro de automóvil suscrito entre 
+ IBERIA SEGUROS FICTICIA, S.A. (en adelante, la Aseguradora) y el Tomador identificado en las 
+ Condiciones Particulares. Por virtud de este contrato, la Aseguradora se obliga, mediante el cobro de la 
+ prima convenida, a indemnizar dentro de los límites pactados las consecuencias económicas de los 
+ siniestros amparados por la modalidad contratada y las garantías adicionales expresamente señaladas en la 
+ póliza.",1,,1.1 Finalidad del contrato,11,2026-08-14 11:27:43.62276+00
+fbad050a-7a7c-424f-8b23-5cf33bedacd2,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,10,"El contrato se compone de la solicitud, el cuestionario de declaración del riesgo, las Condiciones 
+ Particulares, las Condiciones Especiales de la modalidad contratada, las Condiciones Generales vigentes 
+ (CG-AUTO-V2) y los suplementos emitidos durante la vida de la póliza. En caso de discrepancia 
+ prevalecerán las Condiciones Particulares sobre las Especiales, y estas sobre las Generales.",1,,1.2 Documentos que integran el contrato,13,2026-08-14 11:27:43.62276+00
+2cda7952-3839-47ac-beb1-afbe47257e0c,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,11,"La Aseguradora comercializa cuatro modalidades: Terceros Básico (MOD-TER-BAS-01), Terceros Ampliado 
+ (MOD-TER-AMP-02), Terceros Ampliado con Lunas (MOD-TER-LUN-03) y Todo Riesgo, en variante con 
+ franquicia (MOD-TR-FRQ-04) o sin franquicia (MOD-TR-SIN-05).",1,,1.3 Modalidades comercializadas,15,2026-08-14 11:27:43.62276+00
+9fbdd9ca-89e7-488b-a950-08c653295edc,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,12,2. Ámbito territorial,1,,1.3 Modalidades comercializadas,16,2026-08-14 11:27:43.62276+00
+1e7a1d48-a9a7-4aef-a6e7-5463a551a0ce,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,13,"La cobertura del seguro se extiende y produce efecto en España, los Estados miembros de la Unión 
+ Europea, los países del Espacio Económico Europeo (EEE), Reino Unido, Suiza y Andorra. En dichos 
+ territorios la póliza opera en las mismas condiciones y con los mismos límites que en territorio español, sin 
+ recargo de prima ni comunicación previa a la Aseguradora.",1,,2.1 Territorios incluidos,18,2026-08-14 11:27:43.62276+00
+3892b035-9a67-446b-9424-944a943e0a92,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,14,"La circulación por Marruecos y Turquía únicamente queda amparada si el Tomador solicita y obtiene, con 
+ carácter previo al viaje, la Carta Verde o certificado internacional de seguro. La solicitud debe cursarse con 
+ una antelación mínima de 5 días hábiles. Fuera de los territorios enumerados en los apartados 2.1 y 2.2 no 
+ existe cobertura alguna, ni siquiera de responsabilidad civil obligatoria.",1,,2.2 Territorios con carta verde,20,2026-08-14 11:27:43.62276+00
+a2b062d5-d703-46f8-9238-e03a37d00e84,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,15,"3. Duración, renovación y extinción",1,,2.2 Territorios con carta verde,21,2026-08-14 11:27:43.62276+00
+33f2667f-9623-42f8-8435-ddf02ebb33fb,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,16,"La póliza se emite por un periodo inicial de doce meses, salvo pacto expreso de duración inferior recogido 
+ en Condiciones Particulares. La cobertura comienza a las 00:00 horas de la fecha de efecto indicada, 
+ siempre que se haya satisfecho el primer recibo de prima.",2,,3.1 Duración inicial,2,2026-08-14 11:27:43.62276+00
+f783e2c1-eb84-4a9c-a710-05f02564b0d1,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,17,"Al vencimiento del periodo inicial el contrato se prorrogará tácitamente por periodos anuales sucesivos. 
+ Cualquiera de las partes puede oponerse a la prórroga mediante notificación escrita: el Tomador con al 
+ menos 1 mes de antelación al vencimiento, y la Aseguradora con al menos 2 meses. La oposición debe 
+ remitirse por medio que permita acreditar fecha y recepción.",2,,3.2 Prórroga tácita,4,2026-08-14 11:27:43.62276+00
+17773a2a-d1fc-40a0-a07b-227e914b9e18,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,18,"Son causas de extinción anticipada la transmisión del vehículo sin subrogación del adquirente, su baja 
+ definitiva en el Registro de Vehículos, la declaración de siniestro total con indemnización a valor total y el 
+ acuerdo mutuo de las partes. En caso de baja definitiva se devolverá la prima no consumida en un plazo 
+ máximo de 30 días.",2,,3.3 Causas de extinción anticipada,6,2026-08-14 11:27:43.62276+00
+641ba7c5-7a88-4af2-b11e-6cc2f3153ef9,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,19,4. Pago de primas,2,,3.3 Causas de extinción anticipada,7,2026-08-14 11:27:43.62276+00
+5f702042-8f3c-4f4b-b078-c8937fed8217,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,20,"La primera prima es exigible una vez firmado el contrato. Si no hubiera sido pagada por culpa del Tomador, 
+ la Aseguradora tiene derecho a resolver el contrato o a exigir el pago en vía ejecutiva. Las primas sucesivas 
+ se entienden vencidas en la fecha de renovación y se giran al medio de pago designado en Condiciones 
+ Particulares.",2,,4.1 Primera prima y primas sucesivas,9,2026-08-14 11:27:43.62276+00
+5250e89f-81d6-4829-9836-b4daece8152e,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,21,"En caso de impago de una prima sucesiva, la cobertura queda suspendida transcurrido 1 mes desde el 
+ vencimiento. Si la Aseguradora no reclama el pago en los 6 meses siguientes, el contrato quedará 
+ extinguido. La cobertura vuelve a surtir efecto a las 24 horas del día en que el Tomador pague la prima 
+ pendiente.",2,,4.2 Impago de primas sucesivas,11,2026-08-14 11:27:43.62276+00
+7f745821-c56e-4eb8-88ff-a6c8a9c7c327,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,22,"Se admite el fraccionamiento semestral, trimestral y mensual con los recargos que figuren en la tarifa 
+ vigente. El fraccionamiento no altera la anualidad del contrato: en caso de siniestro con indemnización total, 
+ la Aseguradora podrá descontar de la indemnización las fracciones de prima pendientes hasta completar la 
+ anualidad en curso.",2,,4.3 Fraccionamiento,13,2026-08-14 11:27:43.62276+00
+9e714ad5-4756-44ef-a064-1eb59f808115,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,23,5. Vehículos asegurables,2,,4.3 Fraccionamiento,14,2026-08-14 11:27:43.62276+00
+ef0aa1b7-841a-42b1-aa27-05dec435d6c0,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,24,"Son asegurables bajo esta póliza los turismos, todoterrenos, furgonetas de hasta 3.500 kg de masa máxima 
+ autorizada, motocicletas y ciclomotores, con matrícula española y en estado de circulación legal. Los 
+ vehículos deben contar con la Inspección Técnica de Vehículos en vigor cuando esta sea legalmente 
+ exigible.",2,,5.1 Categorías admitidas,16,2026-08-14 11:27:43.62276+00
+1dae812b-a027-4523-8e37-c60bfe33b22f,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,5,Condicionado general aplicable: CG-AUTO-V2,1,,,6,2026-08-14 11:31:10.901701+00
+7f03ab11-cfee-40ae-9713-9f1eeb08dd3c,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,6,Marco contractual: POL-GEN-AUTO-01,1,,,7,2026-08-14 11:31:10.901701+00
+124522b7-ef7e-43b0-b1a3-dd0a080ad05e,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,25,"No se admiten los vehículos destinados a alquiler sin conductor, autoescuelas, servicio público de viajeros 
+ (taxi y VTC), mercancías peligrosas, competición, ni los de antigüedad superior a 25 años salvo suplemento 
+ de vehículo clásico.",2,,5.2 Vehículos no asegurables,18,2026-08-14 11:27:43.62276+00
+9eca2771-d98a-4d2e-b054-05969abc8d71,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,26,"Si el vehículo asegurado se halla inmovilizado en taller por siniestro o avería, las coberturas se extienden 
+ automáticamente al vehículo de sustitución facilitado por la Aseguradora, por un máximo de 10 días en las 
+ modalidades de Todo Riesgo y de 5 días en Terceros Ampliado. Terceros Básico no incluye vehículo de 
+ sustitución.",3,,5.3 Vehículo de sustitución temporal,2,2026-08-14 11:27:43.62276+00
+f89554aa-332b-4593-ba42-4d2a85c686c3,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,27,6. Conductores,3,,5.3 Vehículo de sustitución temporal,3,2026-08-14 11:27:43.62276+00
+23eb8d42-66e3-4c8f-b097-6abb6523d03b,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,28,"Es conductor habitual la persona designada como tal en Condiciones Particulares, que utiliza el vehículo con 
+ mayor frecuencia. La póliza ampara también a los conductores ocasionales autorizados por el Tomador que 
+ posean permiso en vigor adecuado a la categoría del vehículo.",3,,6.1 Conductor habitual y conductores ocasionales,5,2026-08-14 11:27:43.62276+00
+1f1f8d36-515f-4aed-926f-951b4d505c8f,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,29,"Se considera conductor joven o novel a todo conductor menor de 25 años o con menos de 2 años de 
+ antigüedad en el permiso de conducción. Su conducción habitual debe declararse expresamente; su omisión 
+ constituye reserva o inexactitud a los efectos del apartado 9. En caso de siniestro con conductor joven no 
+ declarado se aplicará una franquicia adicional de 300 € sobre los daños propios.",3,,6.2 Conductor joven o novel,7,2026-08-14 11:27:43.62276+00
+b9e9d55e-383e-48a9-9417-0ad92796d87e,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,30,"Los siniestros ocurridos cuando el conductor carezca de permiso en vigor, lo tenga retirado o no sea válido 
+ para la categoría del vehículo quedan excluidos de las coberturas de daños propios. La Aseguradora 
+ atenderá la responsabilidad civil obligatoria, con derecho de repetición contra el conductor.",3,,6.3 Conducción sin permiso,9,2026-08-14 11:27:43.62276+00
+92d6a562-0d35-4c87-82f1-1652edde20ee,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,31,7. Definiciones,3,,6.3 Conducción sin permiso,10,2026-08-14 11:27:43.62276+00
+26c777cb-24ce-4667-aacf-0a6772d684e1,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,32,"Tomador: persona física o jurídica que suscribe el contrato y asume las obligaciones derivadas del mismo, 
+ salvo las que correspondan al Asegurado.",3,,7.1 Partes del contrato,12,2026-08-14 11:27:43.62276+00
+a291ebbc-e432-491c-b6c6-022def91d388,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,33,"Asegurado: titular del interés objeto del seguro, generalmente el propietario del vehículo.",3,,7.1 Partes del contrato,13,2026-08-14 11:27:43.62276+00
+4354911f-ba1c-426e-9ef4-21ad1876696e,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,34,Beneficiario: persona designada para percibir la indemnización en las garantías de accidentes del conductor.,3,,7.1 Partes del contrato,14,2026-08-14 11:27:43.62276+00
+a34c0d7c-ddbc-45b5-89a3-e3307bcc527c,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,35,"Siniestro: todo hecho súbito, accidental e imprevisto cuyas consecuencias estén cubiertas por la póliza. El 
+ conjunto de daños derivados de una misma causa constituye un único siniestro.",3,,7.2 Conceptos técnicos,16,2026-08-14 11:27:43.62276+00
+f625ac97-f710-43ac-a9df-1c803a7fde25,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,36,Franquicia: cantidad en euros que queda a cargo del Asegurado en cada siniestro de daños propios.,3,,7.2 Conceptos técnicos,17,2026-08-14 11:27:43.62276+00
+e36ac1ac-929e-4648-8803-3b9a0d9b5a6e,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,37,"Valor venal: precio de mercado del vehículo inmediatamente antes del siniestro, atendiendo a marca, 
+ modelo, antigüedad, kilometraje y estado.",3,,7.2 Conceptos técnicos,18,2026-08-14 11:27:43.62276+00
+c7749899-c192-45ed-a50c-a9879eea9251,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,38,"Prima: precio del seguro, incluidos recargos e impuestos repercutibles.",3,,7.2 Conceptos técnicos,19,2026-08-14 11:27:43.62276+00
+222f3409-4b75-43c3-ad60-2bdd39a646f0,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,39,8. Obligaciones del Asegurado y del Tomador,3,,7.2 Conceptos técnicos,20,2026-08-14 11:27:43.62276+00
+fc13b5b6-fe01-4d30-a001-71dbfe72549e,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,40,"El Tomador, el Asegurado o el Beneficiario deben comunicar el siniestro a la Aseguradora en el plazo 
+ máximo de 7 días naturales desde que tuvieron conocimiento del mismo. El incumplimiento de este plazo 
+ faculta a la Aseguradora para reclamar los daños y perjuicios causados por la falta de declaración, salvo que 
+ se demuestre que tuvo conocimiento del siniestro por otro medio.",3,,8.1 Deber de comunicación del siniestro,22,2026-08-14 11:27:43.62276+00
+c6143c8d-7cf3-43f6-8693-5a0cd4cf5327,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,41,"El Asegurado debe emplear los medios a su alcance para aminorar las consecuencias del siniestro, sin que 
+ ello suponga reconocimiento de responsabilidad. Los gastos razonables incurridos serán por cuenta de la 
+ Aseguradora, aun cuando resulten infructuosos.",4,,8.2 Deber de aminorar las consecuencias,2,2026-08-14 11:27:43.62276+00
+eda28dff-9bd0-4e50-b6c6-0babd5cf25a6,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,42,"El Asegurado facilitará información sobre las circunstancias del siniestro, permitirá el acceso del perito al 
+ vehículo y aportará atestados, denuncias, partes amistosos y facturas. La aportación deliberadamente falsa 
+ de documentos determinará la pérdida del derecho a la indemnización.",4,,8.3 Deber de información y colaboración,4,2026-08-14 11:27:43.62276+00
+3dd2f87f-3165-4394-9d37-91414a1b5ee9,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,43,"9. Declaración, modificación y agravación del riesgo",4,,8.3 Deber de información y colaboración,5,2026-08-14 11:27:43.62276+00
+10f4cacd-3fc5-41e5-a9f6-64e9744efd75,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,44,"El Tomador debe declarar, antes de la conclusión del contrato y conforme al cuestionario que le someta la 
+ Aseguradora, todas las circunstancias que puedan influir en la valoración del riesgo: uso, kilometraje anual, 
+ estacionamiento habitual, conductores, siniestralidad previa y modificaciones técnicas.",4,,9.1 Declaración inicial,7,2026-08-14 11:27:43.62276+00
+e421db76-071f-4fe4-bc3e-4b1c4819766f,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,45,"Durante la vigencia del contrato, el Tomador debe comunicar a la Aseguradora, tan pronto como le sea 
+ posible, toda circunstancia que agrave el riesgo. Se consideran agravaciones relevantes el cambio de uso a 
+ profesional, la instalación de preparaciones mecánicas que aumenten la potencia, el traslado del 
+ estacionamiento habitual de garaje cerrado a vía pública y la incorporación de un conductor joven.",4,,9.2 Agravación del riesgo,9,2026-08-14 11:27:43.62276+00
+9d0af2e2-7df9-4bae-b19b-dd09238e5b27,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,46,"Si el siniestro sobreviene antes de que la Aseguradora haya hecho declaración alguna sobre la agravación, 
+ la prestación se reducirá proporcionalmente a la diferencia entre la prima convenida y la que se hubiera 
+ aplicado de conocerse la verdadera entidad del riesgo. Si hubiera mediado dolo o culpa grave del Tomador, 
+ la Aseguradora quedará liberada de la prestación.",4,,9.3 Consecuencias de la falta de comunicación,11,2026-08-14 11:27:43.62276+00
+a60434c5-c9f4-47f2-9411-32457d45e45a,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,47,10. Comunicación de cambios y notificaciones,4,,9.3 Consecuencias de la falta de comunicación,12,2026-08-14 11:27:43.62276+00
+0cb21f35-7738-4e0b-8b56-dc40be56d9d3,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,48,"Deben notificarse por escrito, en un plazo máximo de 15 días naturales: el cambio de titularidad del vehículo, 
+ el cambio de domicilio del Tomador, la sustitución del conductor habitual, la baja del vehículo y la instalación 
+ de dispositivos antirrobo homologados.",4,,10.1 Cambios que deben notificarse,14,2026-08-14 11:27:43.62276+00
+b0a9576f-7c6e-4295-abbe-a477b928e5cd,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,49,"Las comunicaciones podrán efectuarse por el área privada de cliente, correo electrónico, teléfono con 
+ grabación o correo postal certificado. La Aseguradora emitirá acuse de recibo con número de referencia en 
+ 48 horas hábiles.",4,,10.2 Medios válidos,16,2026-08-14 11:27:43.62276+00
+cb456c86-6318-4a7e-88a2-1056e8b386e2,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,50,"El Tomador de la póliza PL-FICT-000123, titular del vehículo con matrícula 0000-XXX, traslada su residencia 
+ y pasa a estacionar en vía pública. Debe comunicarlo en 15 días naturales. Si no lo hace y se produce un 
+ robo, la indemnización podrá reducirse proporcionalmente conforme al apartado 9.3, sin perjuicio de las 
+ condiciones específicas del documento COB-ROBO-01.",4,,10.3 Ejemplo práctico,18,2026-08-14 11:27:43.62276+00
+2fed6b6e-6abd-43cf-b420-b4493afa3f30,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,51,11. Obligaciones de la Aseguradora,4,,10.3 Ejemplo práctico,19,2026-08-14 11:27:43.62276+00
+10b82ab5-1898-45a9-89b7-54243eb7288c,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,52,"La Aseguradora se obliga a tramitar el siniestro con diligencia, designar perito en un plazo máximo de 5 días 
+ hábiles desde la declaración, informar del estado del expediente y abonar la indemnización conforme a 
+ CG-AUTO-V2.",5,,11.1 Prestación de servicios,1,2026-08-14 11:27:43.62276+00
+2ea12b16-f075-40cb-950b-9e91aff7bd42,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,53,"La Aseguradora abonará el importe mínimo de lo que pueda deber dentro de los 40 días siguientes a la 
+ declaración del siniestro. El pago definitivo se realizará en los 10 días siguientes a la aceptación del informe 
+ pericial.",5,,11.2 Pago de la indemnización,3,2026-08-14 11:27:43.62276+00
+01714569-928f-436e-88c9-98f95bd10529,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,54,"El Asegurado puede dirigirse al Servicio de Atención al Cliente, que resolverá en el plazo máximo de 1 mes.",5,,11.3 Reclamaciones,5,2026-08-14 11:27:43.62276+00
+f6c92414-071a-4737-bf46-44d6e2658190,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,55,"Nota final: léase conjuntamente con las Condiciones Generales en vigor (CG-AUTO-V2). El robo se detalla 
+ en COB-ROBO-01.",5,,11.3 Reclamaciones,6,2026-08-14 11:27:43.62276+00
+095f854b-69d1-4537-b2a4-6ab8c5f77500,d6604479-88af-4ac5-a3c7-84b01bd12199,507ae6f9-fa9f-4d9f-bcab-7e8d5868ca4e,56,Identificador único de ejecución de benchmark: 1786706859398-poliza-general-auto.,5,,11.3 Reclamaciones,7,2026-08-14 11:27:43.62276+00
+703645f9-83e0-4571-bd32-f7476c4906f0,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,0,"CONDICIONES GENERALES DEL SEGURO DE AUTOMÓVIL — VERSIÓN 1.0 (DOCUMENTO 
+ HISTÓRICO)",1,,,1,2026-08-14 11:29:28.188103+00
+bacc1d92-7707-4fda-8870-8fa99f917e7e,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,1,"Compañía: IBERIA SEGUROS FICTICIA, S.A.",1,,,2,2026-08-14 11:29:28.188103+00
+30dbe38b-3af7-461f-a479-f1b776bfb4cb,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,2,Código de documento: CG-AUTO-V1,1,,,3,2026-08-14 11:29:28.188103+00
+9786a7e6-3442-4d96-8819-2a36b37ecb7b,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,3,Versión: 1.0,1,,,4,2026-08-14 11:29:28.188103+00
+de558de0-7812-4f98-b27e-4cf8cd1a78c3,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,4,Fecha de entrada en vigor: 2025-01-01,1,,,5,2026-08-14 11:29:28.188103+00
+c859e0ec-fd06-4700-84c6-ddbf64e8114c,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,5,Fecha de fin de vigencia: 2025-12-31,1,,,6,2026-08-14 11:29:28.188103+00
+e2e4786f-6242-483d-8cf2-7bb7a4c4d73a,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,6,"Estado: DOCUMENTO HISTÓRICO SUSTITUIDO — NO APLICABLE A SINIESTROS POSTERIORES AL 
+ 31/12/2025",1,,,7,2026-08-14 11:29:28.188103+00
+0c1db7ed-93c4-4f18-88c3-3075ef021172,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,7,"Sustituido por: CG-AUTO-V2 (versión 2.0, en vigor desde 2026-01-01)",1,,,8,2026-08-14 11:29:28.188103+00
+4217f9db-b428-4b37-961f-7791391de3e7,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,8,"DOCUMENTACIÓN FICTICIA PARA PRUEBAS FUNCIONALES. NO REPRESENTA CONDICIONES 
+ REALES DE NINGUNA ASEGURADORA.",1,,,9,2026-08-14 11:29:28.188103+00
+db9d9960-015b-4cae-aa5d-09f2c4ade49f,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,9,1. Naturaleza histórica de este documento,1,,,10,2026-08-14 11:29:28.188103+00
+3f45cd40-41a3-42ce-b988-a28dfd557b02,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,10,"Este documento recoge el condicionado general aplicable a las pólizas de automóvil de IBERIA SEGUROS 
+ FICTICIA, S.A. durante la anualidad 2025. Fue sustituido por las Condiciones Generales versión 2.0 
+ (documento CG-AUTO-V2) con efectos 1 de enero de 2026. Se conserva y publica exclusivamente a efectos 
+ de consulta y de tramitación de siniestros ocurridos dentro de su periodo de vigencia.",1,,1.1 Advertencia de vigencia,12,2026-08-14 11:29:28.188103+00
+ae16084d-d3d7-4706-b646-e8f1de5e5913,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,11,"El condicionado aplicable a cada siniestro es el que estuviera en vigor en la fecha de ocurrencia del hecho 
+ dañoso. Por tanto, cualquier siniestro acaecido entre el 1 de enero y el 31 de diciembre de 2025 se tramita 
+ conforme a este documento, con independencia de la fecha en que se declare o se liquide, incluso si la 
+ liquidación se produce en 2026 o años posteriores.",1,,1.2 Regla de aplicación temporal,14,2026-08-14 11:29:28.188103+00
+eeea9094-9017-4a68-943a-6d8b47d55bf0,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,12,"Las diferencias más significativas frente al condicionado vigente son: el límite de la garantía de granizo, 
+ fijado aquí en 3.000 € frente a los 5.000 € de la v2.0; el plazo de declaración de siniestro, entonces de 5 días 
+ naturales; la ausencia de cobertura territorial automática en Reino Unido; la asistencia en carretera desde 15 
+ km del domicilio en modalidad ampliada; y el vehículo de sustitución limitado a 7 días en Todo Riesgo.",1,,1.3 Diferencias relevantes con la versión 2.0,16,2026-08-14 11:29:28.188103+00
+7bd8da9d-f602-42e2-9f3e-81a6ab79f21b,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,13,2. Definiciones utilizadas en esta versión,1,,1.3 Diferencias relevantes con la versión 2.0,17,2026-08-14 11:29:28.188103+00
+263901d4-f72d-409f-9033-9c275724182a,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,14,"Los conceptos de Tomador, Asegurado, Beneficiario y conductor habitual se emplean en esta versión con el 
+ mismo alcance que en el marco contractual general (documento POL-GEN-AUTO-01). El conductor joven se 
+ definía ya entonces como el menor de 25 años o con menos de 2 años de antigüedad de permiso.",1,,2.1 Sujetos del contrato,19,2026-08-14 11:29:28.188103+00
+f249b92c-da14-47ef-90b4-35e8a5e87e74,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,15,"Valor venal: valor de mercado del vehículo inmediatamente antes del hecho dañoso. Valor venal mejorado: 
+ valor venal incrementado en un 15 % en esta versión, porcentaje que la v2.0 elevó al 20 %. Franquicia: 
+ importe fijo soportado por el Asegurado. Pérdida total: reparación superior al 75 % del valor venal.",1,,2.2 Conceptos indemnizatorios,21,2026-08-14 11:29:28.188103+00
+19bce121-b90e-46fa-9d22-62981a6c4284,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,16,3. Coberturas de responsabilidad,1,,2.2 Conceptos indemnizatorios,22,2026-08-14 11:29:28.188103+00
+b23472b1-4739-4bd4-9061-9ea01cf3d6d9,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,17,"Cubría los daños corporales y materiales causados a terceros en la circulación, hasta los límites legalmente 
+ establecidos durante el ejercicio 2025. Se aplicaba a todas las modalidades sin excepción y sin posibilidad 
+ de franquicia.",2,,3.1 Responsabilidad civil obligatoria,2,2026-08-14 11:29:28.188103+00
+72bea23c-8389-4490-834a-060fcbe8e15a,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,7,"DOCUMENTACIÓN FICTICIA PARA PRUEBAS FUNCIONALES. NO REPRESENTA CONDICIONES 
+ REALES DE NINGUNA ASEGURADORA.",1,,,8,2026-08-14 11:31:10.901701+00
+f282cc2d-d6e8-475b-bc78-e97167e394f5,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,18,"El límite conjunto por siniestro en esta versión era de 30.000.000 €, importe que la versión 2.0 elevó a 
+ 50.000.000 €. Amparaba igualmente los daños causados en aparcamientos privados de uso público y los 
+ que excedieran de los límites obligatorios.",2,,3.2 Responsabilidad civil voluntaria,4,2026-08-14 11:29:28.188103+00
+f609259f-6e07-4311-b693-30cdd366bc8a,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,19,"El límite de libre elección de abogado se situaba en 2.000 € por siniestro. La Aseguradora asumía la 
+ dirección jurídica salvo comunicación expresa en contrario del Asegurado antes del inicio de las 
+ actuaciones.",2,,3.3 Defensa jurídica,6,2026-08-14 11:29:28.188103+00
+0eb30283-6065-4de4-b719-a59e09c81b0e,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,20,"Se garantizaban 24.000 € por fallecimiento y hasta 48.000 € por invalidez permanente absoluta, con 
+ asistencia sanitaria en centros concertados durante los 18 meses siguientes al accidente.",2,,3.4 Accidentes del conductor,8,2026-08-14 11:29:28.188103+00
+88ebcab9-5cd5-424b-a475-a7838eb2afd3,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,21,4. Garantías de daños propios,2,,3.4 Accidentes del conductor,9,2026-08-14 11:29:28.188103+00
+107cb787-f316-4a35-a215-c430dd7e63eb,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,22,"En modalidad Todo Riesgo se cubrían los daños del vehículo asegurado por colisión, vuelco o salida de vía, 
+ con independencia de la culpa. Las franquicias comercializadas durante 2025 fueron las mismas que en la 
+ versión vigente: 150 €, 300 € y 600 €.",2,,4.1 Colisión y vuelco,11,2026-08-14 11:29:28.188103+00
+102c4aa1-7515-4bbd-a5b8-e11c676cdeda,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,23,"Se amparaban los daños por incendio, explosión y caída de rayo, incluidos los ocasionados por cortocircuito 
+ de la instalación eléctrica y los derivados de las tareas de extinción, con el límite del valor venal del vehículo.",2,,4.2 Incendio y explosión,13,2026-08-14 11:29:28.188103+00
+41fe8544-89bc-4509-a85e-5fbb444ddc24,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,24,"El robo se regulaba conforme al documento COB-ROBO-01 en su redacción entonces vigente. El plazo de 
+ denuncia policial era ya de 48 horas. La indemnización por robo total requería el transcurso de 30 días sin 
+ recuperación del vehículo.",2,,4.3 Robo,15,2026-08-14 11:29:28.188103+00
+9dd55eae-1b52-4e68-b5ae-8b6b1faa8c19,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,25,"La garantía de lunas comprendía parabrisas, luneta trasera y ventanillas laterales. Los retrovisores 
+ exteriores no se consideraban lunas y quedaban excluidos de esta garantía, criterio que se mantuvo en la 
+ versión posterior.",2,,4.4 Lunas,17,2026-08-14 11:29:28.188103+00
+60c41319-0a25-472d-b35d-86b11a834569,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,26,5. Fenómenos atmosféricos,2,,4.4 Lunas,18,2026-08-14 11:29:28.188103+00
+5ef1586b-63a9-4e1f-81aa-fb369280aa2e,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,27,"Se cubrían los daños directos causados por viento, lluvia, pedrisco, nieve, inundación de carácter ordinario, 
+ desprendimiento de terreno y caída de árboles por efecto del viento, siempre que el fenómeno alcanzara 
+ intensidad anormal acreditada mediante informe meteorológico oficial.",2,,5.1 Riesgos comprendidos,20,2026-08-14 11:29:28.188103+00
+24b5fc52-a492-48ac-ae61-edd4e554a80c,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,28,"El límite máximo de indemnización por daños de granizo en esta versión 1.0 de las Condiciones Generales 
+ es de 3.000 € por siniestro y anualidad. Este importe comprende la totalidad de los daños de chapa, pintura, 
+ lunas y elementos exteriores derivados del mismo episodio de pedrisco.",3,,5.2 Cobertura de granizo,1,2026-08-14 11:29:28.188103+00
+dd4256bc-664b-486e-8512-16ad1bb2ff02,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,29,"Superado dicho límite, el exceso quedaba a cargo del Asegurado, salvo que la valoración determinara 
+ pérdida total, en cuyo caso se aplicaba el régimen del apartado 8 con el límite del valor venal mejorado del 
+ 15 %.",3,,5.2 Cobertura de granizo,2,2026-08-14 11:29:28.188103+00
+a5468398-3be6-455c-b613-f066a0468a3d,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,30,"Advertencia: el límite de 3.000 € solo resulta aplicable a siniestros de granizo ocurridos entre el 1 de enero y 
+ el 31 de diciembre de 2025. Para siniestros posteriores debe consultarse el apartado 5.2 del documento 
+ CG-AUTO-V2, que fija el límite en 5.000 €.",3,,5.2 Cobertura de granizo,3,2026-08-14 11:29:28.188103+00
+77b6014e-df66-4fe1-95cd-7e19044c076a,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,31,"Los fenómenos declarados extraordinarios por la autoridad competente, así como el terrorismo y los 
+ tumultos populares, quedaban excluidos de este condicionado y eran atendidos por el organismo público 
+ competente conforme a su propia normativa.",3,,5.3 Riesgos extraordinarios,5,2026-08-14 11:29:28.188103+00
+be16f4b5-100d-4a3d-a55d-fcdaf43f3c10,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,32,6. Exclusiones generales de la versión 1.0,3,,5.3 Riesgos extraordinarios,6,2026-08-14 11:29:28.188103+00
+8a248774-b385-4776-a070-ad93780a56f5,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,33,"Se excluían los siniestros ocurridos bajo los efectos del alcohol o de sustancias estupefacientes, con dolo o 
+ culpa grave, durante la comisión de un delito, sin permiso de conducción válido y en competiciones o 
+ pruebas de velocidad de cualquier naturaleza.",3,,6.1 Exclusiones relativas al conductor,8,2026-08-14 11:29:28.188103+00
+91b8804c-ce85-4ed2-938b-133a4bf7db06,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,34,"Quedaban fuera de cobertura los siniestros producidos con uso distinto del declarado, con exceso de 
+ ocupantes, con remolque no autorizado, con la ITV caducada más de 90 días o con modificaciones técnicas 
+ no homologadas ni comunicadas a la Aseguradora.",3,,6.2 Exclusiones relativas al vehículo,10,2026-08-14 11:29:28.188103+00
+985167d8-e85c-4744-a70a-e20549a28931,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,35,"No se indemnizaban el desgaste, la avería mecánica, la depreciación posterior a la reparación, la privación 
+ de uso, el lucro cesante, las sanciones administrativas ni los daños exclusivos a neumáticos.",3,,6.3 Exclusiones relativas al daño,12,2026-08-14 11:29:28.188103+00
+e1e611d0-6e0c-4e4f-a4d7-30348cc321a4,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,36,7. Procedimiento de siniestros en la versión 1.0,3,,6.3 Exclusiones relativas al daño,13,2026-08-14 11:29:28.188103+00
+e8f767ac-d018-451c-9f77-c5fd976c508a,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,37,"El plazo de comunicación del siniestro en este condicionado era de 5 días naturales desde su conocimiento. 
+ La versión 2.0 amplió dicho plazo a 7 días naturales. Para siniestros de 2025 rige el plazo de 5 días aquí 
+ establecido.",3,,7.1 Plazo de declaración,15,2026-08-14 11:29:28.188103+00
+ea2ef7c2-137e-4c37-8562-e19c06b1fb59,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,38,"La documentación exigible coincidía sustancialmente con la del condicionado vigente. El plazo de 
+ designación de perito era de 7 días hábiles, reducido posteriormente a 5 días hábiles en la versión 2.0. La 
+ peritación contradictoria se regulaba en términos equivalentes.",3,,7.2 Documentación y peritación,17,2026-08-14 11:29:28.188103+00
+eb56e0e7-d5b2-46ac-99f9-2d48c551917a,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,39,"Durante 2025 la asistencia en carretera se prestaba desde 15 km del domicilio en la modalidad de Terceros 
+ Ampliado y desde el kilómetro 0 únicamente en Todo Riesgo. En Terceros Básico el umbral era de 25 km, 
+ sin variación respecto de la versión posterior.",3,,7.3 Asistencia en carretera,19,2026-08-14 11:29:28.188103+00
+0e9f1548-6760-4c58-b8c5-7c01433c2105,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,40,8. Valoración de daños y pérdida total,3,,7.3 Asistencia en carretera,20,2026-08-14 11:29:28.188103+00
+6506f1a5-4791-4f63-86be-d84c47740d87,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,8,1. Objeto y estructura de la modalidad,1,,,9,2026-08-14 11:31:10.901701+00
+bed78264-1088-445f-882b-0ef74f85cb0e,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,41,"Los daños se valoraban a precio de reparación conforme a los baremos del fabricante. Las piezas se 
+ tasaban a precio de recambio original en vehículos de hasta 4 años de antigüedad, umbral que la versión 
+ 2.0 amplió a 5 años.",4,,8.1 Criterios de peritación,2,2026-08-14 11:29:28.188103+00
+01da89e1-3216-41fa-a30c-4281c59c344e,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,42,"Se declaraba la pérdida total cuando el coste de reparación superaba el 75 % del valor venal previo al 
+ siniestro, o cuando el vehículo resultaba técnicamente irrecuperable. Este umbral no ha variado en la 
+ versión vigente.",4,,8.2 Umbral de pérdida total,4,2026-08-14 11:29:28.188103+00
+ff89ca90-a9c0-430c-bf68-5e8f1c97c077,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,43,"La indemnización en pérdida total era el valor venal incrementado en un 15 % durante los dos primeros años 
+ de antigüedad. Para vehículos de hasta 18 meses y primer titular podía aplicarse el valor de nuevo, plazo 
+ que la versión 2.0 amplió a 24 meses.",4,,8.3 Importe indemnizable,6,2026-08-14 11:29:28.188103+00
+ca620124-77b1-4264-9542-026a5ba54b72,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,44,"Vehículo con matrícula 0000-XXX y póliza PL-FICT-000123 afectado por granizo el 15 de agosto de 2025 
+ con daños peritados en 4.100 €. Bajo este condicionado la indemnización máxima era de 3.000 €, quedando 
+ 1.100 € a cargo del Asegurado. El mismo siniestro ocurrido en 2026 se habría indemnizado íntegramente 
+ hasta el límite de 5.000 € de CG-AUTO-V2.",4,,8.4 Ejemplo comparativo,8,2026-08-14 11:29:28.188103+00
+a23dd68f-ee98-4d90-8ff3-9d9910bd181e,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,45,9. Reparación y pago,4,,8.4 Ejemplo comparativo,9,2026-08-14 11:29:28.188103+00
+43d86ae6-cffe-46d4-a3a1-a0ded6674d9e,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,46,"La red concertada ofrecía garantía de 12 meses sobre la reparación, ampliada a 24 meses en la versión 2.0. 
+ La reparación en taller libre era admisible con abono del importe peritado previa factura.",4,,9.1 Red de talleres,11,2026-08-14 11:29:28.188103+00
+45488c22-a0ca-4920-aa03-b98ade27cefa,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,47,"El importe mínimo indiscutido se abonaba en los 40 días siguientes a la declaración, y la liquidación 
+ definitiva en los 15 días posteriores a la aceptación del informe pericial, plazo posteriormente reducido a 10 
+ días.",4,,9.2 Plazos de abono,13,2026-08-14 11:29:28.188103+00
+02450b47-ab6c-49f2-ba8a-baac26a0f134,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,48,"El Servicio de Atención al Cliente resolvía en el plazo de 2 meses, plazo reducido a 1 mes en el 
+ condicionado vigente. Las reclamaciones sobre siniestros de 2025 se rigen por los plazos aquí indicados.",4,,9.3 Régimen de reclamaciones,15,2026-08-14 11:29:28.188103+00
+90ba1107-9d64-4a85-842b-664947326cc1,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,49,"Nota final: documento conservado únicamente con finalidad histórica y probatoria. Para pólizas y siniestros a 
+ partir del 1 de enero de 2026 debe aplicarse exclusivamente el documento CG-AUTO-V2. Referencias 
+ complementarias: POL-GEN-AUTO-01, COB-ROBO-01, MOD-TER-BAS-01, MOD-TER-AMP-02, 
+ MOD-TER-LUN-03, MOD-TR-FRQ-04, MOD-TR-SIN-05.",4,,9.3 Régimen de reclamaciones,16,2026-08-14 11:29:28.188103+00
+f1c0b59f-f775-4940-84ce-91971e5c9393,9aa21ffc-8fbd-4ffd-89da-f728849e419b,8813d786-19b3-4573-932c-1b9b5ee0a291,50,Identificador único de ejecución de benchmark: 1786706859420-condiciones-generales-auto-v1.,4,,9.3 Régimen de reclamaciones,17,2026-08-14 11:29:28.188103+00
+4cd010ad-ac7a-4dfe-bb94-b0acb5ec410a,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,0,CONDICIONES GENERALES DEL SEGURO DE AUTOMÓVIL — VERSIÓN 2.0,1,,,1,2026-08-14 11:30:07.173345+00
+664ba09c-343c-41a5-803a-ec39bb53bf9f,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,1,"Compañía: IBERIA SEGUROS FICTICIA, S.A.",1,,,2,2026-08-14 11:30:07.173345+00
+bdd41984-95fa-4e76-bfd9-97189abcd781,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,2,Código de documento: CG-AUTO-V2,1,,,3,2026-08-14 11:30:07.173345+00
+0cb48b5e-050e-4a15-bc3a-dababcfd5756,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,3,Versión: 2.0,1,,,4,2026-08-14 11:30:07.173345+00
+ca67e3fd-0f29-44ef-a37e-1bde212b30bc,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,4,Fecha de entrada en vigor: 2026-01-01,1,,,5,2026-08-14 11:30:07.173345+00
+fea03032-2ae6-4729-91fd-0d4711267e5b,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,5,Estado: VIGENTE,1,,,6,2026-08-14 11:30:07.173345+00
+f3a239fe-ac91-49f2-bb20-1a47ea85f3d3,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,6,"Sustituye a: CG-AUTO-V1 (versión 1.0, vigente del 2025-01-01 al 2025-12-31)",1,,,7,2026-08-14 11:30:07.173345+00
+5f7f1f90-6f19-4fef-9e12-7ae0d42986d2,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,7,"DOCUMENTACIÓN FICTICIA PARA PRUEBAS FUNCIONALES. NO REPRESENTA CONDICIONES 
+ REALES DE NINGUNA ASEGURADORA.",1,,,8,2026-08-14 11:30:07.173345+00
+578e73a5-4234-4556-88e1-42f39f8b9673,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,8,1. Alcance y régimen transitorio,1,,,9,2026-08-14 11:30:07.173345+00
+e791ecc5-d11a-4ec8-9e1d-8147b01a9be5,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,9,"Las presentes Condiciones Generales, versión 2.0, entran en vigor el 1 de enero de 2026 y sustituyen 
+ íntegramente a las Condiciones Generales versión 1.0 (documento CG-AUTO-V1), que estuvieron vigentes 
+ desde el 1 de enero de 2025 hasta el 31 de diciembre de 2025. Toda referencia contenida en pólizas, 
+ suplementos o comunicaciones a las Condiciones Generales v1.0 se entenderá hecha a la presente versión 
+ a partir de la fecha de renovación de cada contrato.",1,,1.1 Documento que sustituye,11,2026-08-14 11:30:07.173345+00
+14b14c3a-9b3d-4333-85bc-57a0ea9c5e72,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,10,"El régimen aplicable a un siniestro es el vigente en la fecha de ocurrencia del hecho, no en la de su 
+ declaración. Un siniestro ocurrido el 20 de diciembre de 2025 y declarado en enero de 2026 se rige por 
+ CG-AUTO-V1. Un siniestro de 2026 se rige por esta versión 2.0, aunque la póliza se emitiera en 2025.",1,,1.2 Aplicación temporal,13,2026-08-14 11:30:07.173345+00
+9e51aec9-c8de-4845-a18c-d70f7fd7657b,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,11,"Las modificaciones sustantivas son: elevación del límite de granizo de 3.000 € a 5.000 €; ampliación del 
+ plazo de comunicación de siniestro a 7 días naturales; extensión del ámbito territorial a Reino Unido sin 
+ recargo; asistencia desde el kilómetro 0 en modalidades ampliada y todo riesgo; y vehículo de sustitución en 
+ Todo Riesgo hasta 10 días.",1,,1.3 Principales modificaciones respecto de la v1.0,15,2026-08-14 11:30:07.173345+00
+5eb481b9-c5e4-42dc-918a-b32930e7bd63,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,12,2. Definiciones aplicables,1,,1.3 Principales modificaciones respecto de la v1.0,16,2026-08-14 11:30:07.173345+00
+f30e9eac-766a-4f00-a6e9-ac719a08a3cb,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,13,"Se entiende por siniestro todo acontecimiento súbito, accidental y ajeno a la voluntad del Asegurado cuyas 
+ consecuencias dañosas estén cubiertas. Es daño propio el sufrido por el vehículo asegurado y daño a 
+ tercero el causado a personas o bienes ajenos. La peritación es la valoración técnica del daño por 
+ profesional designado.",1,,2.1 Terminología del siniestro,18,2026-08-14 11:30:07.173345+00
+d565dd5f-5e30-4c42-9166-75a55d060ddf,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,14,"Suma asegurada: límite máximo de la prestación en cada garantía. Franquicia: importe a cargo del 
+ Asegurado. Valor venal: valor de mercado del vehículo antes del siniestro. Valor de nuevo: precio de tarifa 
+ de un vehículo idéntico a estrenar.",1,,2.2 Terminología económica,20,2026-08-14 11:30:07.173345+00
+2ee5aa2b-9660-457e-bd6c-e7c37ed9e95c,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,15,3. Coberturas comprendidas,1,,2.2 Terminología económica,21,2026-08-14 11:30:07.173345+00
+d766fe20-e65b-4e7d-a514-af78d7d07e74,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,16,"Garantiza la reparación de los daños corporales y materiales causados a terceros con motivo de la 
+ circulación, hasta los límites fijados por la normativa vigente. Es común a todas las modalidades y no admite 
+ franquicia ni sublímite convencional.",2,,3.1 Responsabilidad civil obligatoria,1,2026-08-14 11:30:07.173345+00
+19296075-fc68-4691-b1f2-3bffedc487cc,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,17,"Complementa a la anterior elevando el límite conjunto por siniestro hasta 50.000.000 €. Ampara igualmente 
+ los daños que excedan de los límites obligatorios y los causados en recintos privados de uso público, como 
+ aparcamientos de centros comerciales o estaciones de servicio.",2,,3.2 Responsabilidad civil voluntaria,3,2026-08-14 11:30:07.173345+00
+4df07ada-b534-466d-b388-3f077045e5eb,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,18,"La Aseguradora asume la defensa del Asegurado ante reclamaciones de terceros y la reclamación de los 
+ daños sufridos frente a los responsables, con un límite de 3.000 € por siniestro cuando el Asegurado 
+ designe libremente abogado.",2,,3.3 Defensa jurídica y reclamación de daños,5,2026-08-14 11:30:07.173345+00
+354f652c-5306-4d02-b980-6f1553c56477,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,19,"Garantiza 30.000 € en caso de fallecimiento y hasta 60.000 € por invalidez permanente absoluta del 
+ conductor asegurado, más la asistencia sanitaria en centros concertados durante los 24 meses posteriores 
+ al accidente.",2,,3.4 Accidentes del conductor,7,2026-08-14 11:30:07.173345+00
+598e0d54-2594-4846-bb11-03ba59d2ab8b,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,20,4. Garantías de daños propios,2,,3.4 Accidentes del conductor,8,2026-08-14 11:30:07.173345+00
+d38ac451-8b3e-46fc-869b-40baf0255b14,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,21,"En las modalidades de Todo Riesgo se cubren los daños materiales sufridos por el vehículo asegurado a 
+ consecuencia de colisión con otro vehículo, objeto fijo o móvil, vuelco o salida de la vía, con independencia 
+ de la culpa del conductor. El régimen de franquicias se detalla en el documento MOD-TR-FRQ-04.",2,,"4.1 Daños por colisión, vuelco y salida de vía",10,2026-08-14 11:30:07.173345+00
+d755f582-b526-4e15-847e-a3173cd5080b,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,22,"Se cubren los daños por incendio, explosión o caída directa de rayo, incluidos los originados por 
+ cortocircuito de la instalación eléctrica. Quedan comprendidos los gastos de extinción y los daños causados 
+ por el agua o los agentes empleados, hasta el valor venal del vehículo.",2,,"4.2 Incendio, explosión y caída de rayo",12,2026-08-14 11:30:07.173345+00
+170541ed-5c35-409e-833e-0dbd6940f8c2,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,23,"El robo total, el robo parcial y el intento de robo se regulan de forma detallada en el documento 
+ COB-ROBO-01, que forma parte integrante de estas Condiciones Generales. Es requisito indispensable la 
+ denuncia policial dentro de las 48 horas siguientes al conocimiento del hecho.",2,,4.3 Robo,14,2026-08-14 11:30:07.173345+00
+4e6b3189-0196-4799-a72a-82c5db0e3027,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,24,"Ampara la reparación o sustitución del parabrisas, luneta trasera y ventanillas laterales por causa accidental. 
+ La cobertura ampliada se desarrolla en el documento MOD-TER-LUN-03. El techo solar panorámico 
+ requiere garantía expresa en Condiciones Particulares.",2,,4.4 Rotura de lunas,16,2026-08-14 11:30:07.173345+00
+a4336e36-4e84-4493-8ffa-80757b2fc160,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,25,5. Fenómenos atmosféricos y de la naturaleza,2,,4.4 Rotura de lunas,17,2026-08-14 11:30:07.173345+00
+4b9ce38a-45d4-4af9-a4e6-0de415c417b9,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,26,"Se garantizan los daños directos ocasionados al vehículo por lluvia, viento, pedrisco, nieve, inundación no 
+ declarada extraordinaria, desprendimiento de tierras y caída de árboles por efecto del viento, siempre que el 
+ fenómeno alcance intensidad anormal acreditable mediante informe meteorológico oficial.",2,,5.1 Alcance general,19,2026-08-14 11:30:07.173345+00
+726cae9a-0726-4e8b-b9aa-3b419b18cce5,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,27,"El límite máximo de indemnización por daños de granizo es de 5.000 € por siniestro y anualidad de seguro 
+ en la presente versión 2.0 de las Condiciones Generales. Este límite se aplica al conjunto de daños de 
+ chapa, pintura, lunas y elementos exteriores producidos por el mismo episodio de granizo. La cobertura 
+ opera sin franquicia en las modalidades de Todo Riesgo sin franquicia y en Terceros Ampliado.",3,,5.2 Cobertura de granizo,1,2026-08-14 11:30:07.173345+00
+060e1e49-d6dc-4bfb-9926-2e535f88525a,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,28,"Cuando el coste de reparación de los daños de granizo supere los 5.000 €, la Aseguradora abonará dicho 
+ límite y el exceso quedará a cargo del Asegurado, salvo que la valoración conduzca a pérdida total conforme 
+ al apartado 8, en cuyo caso se aplicará el régimen de pérdida total con el límite del valor venal.",3,,5.2 Cobertura de granizo,2,2026-08-14 11:30:07.173345+00
+73d623db-6bea-464e-a5fe-3a1408ddba8e,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,29,"Nota importante: este límite fue de 3.000 € en la versión anterior de estas Condiciones Generales 
+ (CG-AUTO-V1), aplicable a siniestros ocurridos durante 2025. La elevación a 5.000 € solo produce efectos 
+ para siniestros acaecidos a partir del 1 de enero de 2026.",3,,5.2 Cobertura de granizo,3,2026-08-14 11:30:07.173345+00
+b68bf81a-5a9c-4487-902a-c2e71ba8a9c9,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,30,"Los daños por fenómenos declarados extraordinarios, así como los derivados de terrorismo, motín o tumulto 
+ popular, quedan fuera de esta póliza y son cubiertos por el organismo público correspondiente.",3,,5.3 Riesgos extraordinarios,5,2026-08-14 11:30:07.173345+00
+975e408e-9d0d-4385-b446-a685f0587015,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,31,6. Exclusiones generales,3,,5.3 Riesgos extraordinarios,6,2026-08-14 11:30:07.173345+00
+6d63d916-0e64-4446-8a84-a68b09a3b384,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,32,"Quedan excluidos de las garantías de daños propios los siniestros ocurridos: en estado de embriaguez o 
+ bajo influencia de drogas; con dolo o culpa grave; en la comisión o huida de un acto delictivo; conduciendo 
+ sin permiso válido; y en pruebas de velocidad, apuestas o desafíos.",3,,6.1 Exclusiones por conducta del conductor,8,2026-08-14 11:30:07.173345+00
+a2599baa-9906-49f1-8adc-aced06c87fc4,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,33,"No se cubren los siniestros ocurridos cuando el vehículo se destine a un uso distinto del declarado, 
+ transporte más ocupantes de los autorizados, arrastre remolque no autorizado o circule por vías no aptas.",3,,6.2 Exclusiones por uso del vehículo,10,2026-08-14 11:30:07.173345+00
+fa1d839f-7e67-438e-997c-c0c0d83f13e9,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,34,"Quedan excluidos el desgaste natural, la avería mecánica o eléctrica no derivada de siniestro cubierto, los 
+ defectos de mantenimiento, la depreciación tras la reparación, la pérdida de uso, el lucro cesante, las multas 
+ y los daños exclusivos a neumáticos.",3,,6.3 Exclusiones por naturaleza del daño,12,2026-08-14 11:30:07.173345+00
+e83f1555-f06f-43c7-8df2-c1c162dd318f,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,35,"No se cubren los daños causados por las mercancías o efectos transportados, por su carga y descarga, ni 
+ los producidos por sustancias inflamables, corrosivas o explosivas transportadas en el vehículo, salvo 
+ cantidades de uso doméstico permitidas.",3,,6.4 Exclusiones por transporte de mercancías,14,2026-08-14 11:30:07.173345+00
+c3d1538e-d911-4bab-97c4-b53aa03b3f63,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,36,7. Procedimiento de siniestros,3,,6.4 Exclusiones por transporte de mercancías,15,2026-08-14 11:30:07.173345+00
+b2b80274-6d98-40f9-9e57-6032c71ee34d,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,37,"El siniestro debe comunicarse en el plazo máximo de 7 días naturales desde que el Asegurado tuvo 
+ conocimiento del mismo, por cualquiera de los canales habilitados. En la comunicación se indicará: fecha, 
+ hora y lugar del hecho, matrícula, descripción de lo ocurrido, datos de terceros implicados, testigos y 
+ existencia o no de atestado policial.",3,,7.1 Comunicación del siniestro,17,2026-08-14 11:30:07.173345+00
+f854620a-ce37-4c5a-aeef-57ae3f9278c3,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,38,"Según la naturaleza del siniestro podrá requerirse: parte amistoso, atestado o denuncia, permiso de 
+ circulación, ficha técnica, permiso de conducción, presupuesto o factura de taller, informe médico y 
+ justificantes de gastos. Debe aportarse en un plazo máximo de 15 días desde el requerimiento.",3,,7.2 Documentación requerida,19,2026-08-14 11:30:07.173345+00
+5813f9cb-70fd-4a71-9d01-2de4babfee62,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,39,"La Aseguradora designará perito en un plazo máximo de 5 días hábiles desde la declaración. El vehículo 
+ debe permanecer a su disposición y no podrá iniciarse la reparación sin autorización, salvo reparaciones de 
+ urgencia imprescindibles para la seguridad.",4,,7.3 Designación de perito,2,2026-08-14 11:30:07.173345+00
+a1faaa0e-a11f-4572-845f-cac7fe590d40,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,40,"En las modalidades de Terceros Ampliado y Todo Riesgo la asistencia opera desde el kilómetro 0, esto es, 
+ desde el propio domicilio del Asegurado. En Terceros Básico solo se presta a partir de los 25 km del 
+ domicilio habitual, conforme a MOD-TER-BAS-01.",4,,7.4 Asistencia en carretera,4,2026-08-14 11:30:07.173345+00
+1d56bc51-99ee-4c3d-a1d7-7caf671a8204,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,41,8. Valoración de daños y pérdida total,4,,7.4 Asistencia en carretera,5,2026-08-14 11:30:07.173345+00
+63f777d4-2800-4865-8985-ce5059701832,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,42,"La valoración se realiza a precio de reparación en taller, con los baremos de tiempos del fabricante y los 
+ precios de mano de obra de la provincia del Asegurado. Las piezas se valoran a recambio original hasta 5 
+ años de antigüedad y a recambio equivalente homologado a partir de esa edad.",4,,8.1 Criterios de valoración,7,2026-08-14 11:30:07.173345+00
+7fc5007c-175d-4ab6-ba61-e5d33f866436,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,43,"Se declara la pérdida total cuando el importe de la reparación supera el 75 % del valor venal del vehículo 
+ inmediatamente anterior al siniestro, cuando el vehículo resulte irrecuperable por razones técnicas o de 
+ seguridad, o cuando así lo determine la autoridad competente.",4,,8.2 Declaración de pérdida total,9,2026-08-14 11:30:07.173345+00
+d9fda525-1977-4a5e-be48-ab917828f4b3,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,44,"La indemnización será el valor venal incrementado en un 20 % durante los dos primeros años de 
+ antigüedad, criterio conocido como valor venal mejorado. Para vehículos de hasta 2 años y primer titular 
+ podrá aplicarse el valor de nuevo, conforme a MOD-TR-SIN-05.",4,,8.3 Indemnización en pérdida total,11,2026-08-14 11:30:07.173345+00
+9e678ec3-73be-401e-8f57-4d4d0284682d,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,45,"Los restos quedan a disposición del Asegurado, salvo cesión a la Aseguradora, en cuyo caso su valor no se 
+ descuenta de la indemnización. La cesión implica entregar la documentación completa y tramitar la baja.",4,,8.4 Restos del vehículo,13,2026-08-14 11:30:07.173345+00
+a0d1e693-8c04-4a65-b86b-3a5d17fe7b3e,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,46,9. Reparación e indemnización,4,,8.4 Restos del vehículo,14,2026-08-14 11:30:07.173345+00
+5d5f8edc-b9f1-4459-8dbb-41b54b6eb2e4,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,47,"La reparación en taller concertado garantiza el adelanto del importe sin desembolso del Asegurado, la 
+ garantía de 24 meses sobre la reparación y la gestión directa con el perito. La reparación en taller libre es 
+ siempre posible, abonándose el importe peritado previa factura.",4,,9.1 Talleres concertados,16,2026-08-14 11:30:07.173345+00
+9059f2f7-3aba-4a1a-ae49-edda31a5d935,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,48,"La Aseguradora abonará el importe mínimo indiscutido dentro de los 40 días siguientes a la declaración. La 
+ liquidación definitiva se efectuará en los 10 días siguientes a la aceptación del informe pericial. La demora 
+ injustificada devengará los intereses legalmente previstos.",4,,9.2 Plazos de pago,18,2026-08-14 11:30:07.173345+00
+92f5c983-7b98-463e-aa14-2ef97bfa7f2e,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,49,"Si el Asegurado no aceptara la valoración del perito de la Aseguradora, podrá designar perito propio. Si 
+ ambos no alcanzaran acuerdo en 8 días, se designará un tercer perito cuyo dictamen será vinculante. Los 
+ honorarios del tercer perito se satisfacen por mitad.",4,,9.3 Peritación contradictoria,20,2026-08-14 11:30:07.173345+00
+60245d55-bc07-478a-a6d5-32ac361040ce,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,50,"Vehículo con matrícula 0000-XXX, póliza PL-FICT-000123, modalidad Todo Riesgo sin franquicia. Episodio 
+ de granizo en junio de 2026 con daños peritados en 6.200 € y valor venal de 14.000 €. No procede pérdida 
+ total, pues 6.200 € no supera el 75 % de 14.000 € (10.500 €). La indemnización se limita a 5.000 € conforme 
+ al apartado 5.2, quedando 1.200 € a cargo del Asegurado.",5,,9.4 Ejemplo práctico de aplicación,1,2026-08-14 11:30:07.173345+00
+4c90a3f6-d429-4c05-b987-8ebb3546e4c0,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,51,"Referencias: POL-GEN-AUTO-01, COB-ROBO-01, MOD-TER-BAS-01, MOD-TER-AMP-02, 
+ MOD-TER-LUN-03, MOD-TR-FRQ-04, MOD-TR-SIN-05. Versión derogada: CG-AUTO-V1.",5,,9.4 Ejemplo práctico de aplicación,2,2026-08-14 11:30:07.173345+00
+c92705fa-ae9c-4bb9-9a52-ba505a80e1ff,f89d8c2a-2220-4f73-8b19-0566fe643448,d0461762-5d37-45b2-aed9-53f3a0be2458,52,Identificador único de ejecución de benchmark: 1786706859439-condiciones-generales-auto-v2.,5,,9.4 Ejemplo práctico de aplicación,3,2026-08-14 11:30:07.173345+00
+3c5db214-cf29-42e2-b9ee-de3bb9efdf81,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,0,CONDICIONES ESPECIALES — MODALIDAD TERCEROS AMPLIADO CON LUNAS,1,,,1,2026-08-14 11:30:46.099251+00
+eeee4424-38ad-46aa-b858-7f56620e1778,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,1,"Compañía: IBERIA SEGUROS FICTICIA, S.A.",1,,,2,2026-08-14 11:30:46.099251+00
+9b34dfd5-80b9-43db-82d6-73465e196aff,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,2,Código de documento: MOD-TER-LUN-03,1,,,3,2026-08-14 11:30:46.099251+00
+3d39f55e-0a15-4e14-b29f-9fbd8977621c,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,3,Versión: 2.0,1,,,4,2026-08-14 11:30:46.099251+00
+3cda4006-a9fc-4058-9b3a-c08d0843037e,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,4,Fecha de entrada en vigor: 2026-01-01,1,,,5,2026-08-14 11:30:46.099251+00
+05ecbb6e-8b5c-41dd-9bd8-9ea8e5fdf9fa,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,5,Condicionado general aplicable: CG-AUTO-V2,1,,,6,2026-08-14 11:30:46.099251+00
+bf3632d0-980d-409d-8e98-32137b49e9c4,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,6,Modalidad base: MOD-TER-AMP-02,1,,,7,2026-08-14 11:30:46.099251+00
+287c7822-5759-4415-8500-05583b4b048a,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,7,"DOCUMENTACIÓN FICTICIA PARA PRUEBAS FUNCIONALES. NO REPRESENTA CONDICIONES 
+ REALES DE NINGUNA ASEGURADORA.",1,,,8,2026-08-14 11:30:46.099251+00
+a5d9d4f7-bb33-4c55-b09a-0e774b5307fd,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,8,1. Naturaleza de la variante,1,,,9,2026-08-14 11:30:46.099251+00
+d53c9a5c-4080-4497-8576-d5da97b352cf,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,9,"Esta variante toma como base íntegra la modalidad Terceros Ampliado (documento MOD-TER-AMP-02), 
+ manteniendo sin alteración las garantías de robo, incendio, fenómenos meteorológicos, animales cinegéticos 
+ e intento de robo, y sustituye su apartado 4 por el régimen reforzado de acristalamiento que se desarrolla a 
+ continuación. En todo lo no previsto expresamente aquí se aplica MOD-TER-AMP-02.",1,,1.1 Relación con la modalidad base,11,2026-08-14 11:30:46.099251+00
+c67594b6-a55b-4643-ba99-059f037c4def,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,10,"El parque automovilístico actual incorpora acristalamientos con funciones activas: cámaras de asistencia a la 
+ conducción montadas sobre el parabrisas, sensores de lluvia y luminosidad, antenas integradas, calefacción 
+ por resistencias serigrafiadas, capas acústicas y tratamientos atérmicos. El coste de sustitución de estos 
+ parabrisas puede multiplicar por cinco el de una luna convencional, lo que justifica una garantía diferenciada.",1,,1.2 Justificación técnica,13,2026-08-14 11:30:46.099251+00
+d8ea87ca-1d9c-4114-8e0a-5de45b473920,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,11,"Se recomienda esta variante a vehículos de menos de 8 años con sistemas ADAS, techo panorámico, 
+ parabrisas acústico o proyección head-up display, así como a conductores con kilometraje anual elevado en 
+ vías rápidas, donde el impacto de gravilla es estadísticamente más frecuente.",1,,1.3 Perfil recomendado,15,2026-08-14 11:30:46.099251+00
+a4bcd552-0f10-4baa-b196-4102abb8aa64,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,12,2. Elementos amparados por la garantía de lunas ampliada,1,,1.3 Perfil recomendado,16,2026-08-14 11:30:46.099251+00
+bf73aff2-c90d-4fc4-beaa-66b15aa64b3b,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,13,"Quedan cubiertos el parabrisas delantero, la luneta trasera, las ventanillas laterales de puertas delanteras y 
+ traseras, los cristales fijos de custodia y los deflectores de cristal. La cobertura comprende tanto la rotura 
+ total como la fisura o impacto que comprometa la visibilidad o la integridad estructural del cristal.",1,,2.1 Acristalamiento principal,18,2026-08-14 11:30:46.099251+00
+2a3be879-ece0-429a-b643-c305d7069462,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,14,"A diferencia de la modalidad base, esta variante incluye el techo solar convencional y el techo panorámico 
+ de cristal, con un sublímite de 3.000 € por siniestro. Se comprenden los mecanismos de guiado y las juntas 
+ de estanqueidad cuando su sustitución sea necesaria como consecuencia de la rotura del cristal.",1,,2.2 Techo solar y panorámico,20,2026-08-14 11:30:46.099251+00
+da14f3f7-1e77-41f5-b274-2a03255eb067,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,15,"Se incluyen los elementos solidarios al acristalamiento cuya sustitución resulte técnicamente inevitable: 
+ molduras, embellecedores, sensores de lluvia y luz, cámaras frontales, soportes de espejo interior, antenas 
+ integradas y adhesivos de fijación homologados.",1,,2.3 Elementos asociados,22,2026-08-14 11:30:46.099251+00
+c2c25b70-8c2a-4038-be4e-da45710ca943,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,16,"Continúan excluidos los espejos retrovisores exteriores e interiores, los faros y pilotos de iluminación, las 
+ pantallas interiores del sistema de infoentretenimiento y las lonas de vehículos descapotables. Los faros de 
+ tecnología LED o matricial pueden incluirse mediante suplemento expreso con sublímite de 1.200 € por 
+ siniestro.",2,,2.4 Elementos excluidos,2,2026-08-14 11:30:46.099251+00
+ebae75c1-5264-4803-8857-d576d5da0f35,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,17,3. Régimen de franquicia,2,,2.4 Elementos excluidos,3,2026-08-14 11:30:46.099251+00
+86f49faa-1ac4-4710-841f-b8bc8cbf04a5,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,18,"La reparación del impacto mediante inyección de resina en taller concertado se realiza sin franquicia alguna 
+ y sin límite en el número de intervenciones por anualidad. Esta modalidad de intervención es preferente 
+ siempre que el daño sea técnicamente reparable conforme a los criterios del apartado 4.",2,,3.1 Reparación sin franquicia,5,2026-08-14 11:30:46.099251+00
+97f57818-7204-4507-a6ac-3ae465b6a4f2,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,19,"La sustitución completa del cristal está sujeta a una franquicia de 60 € por siniestro cuando se realice en 
+ taller concertado, y de 120 € por siniestro cuando se realice en taller libre. La franquicia se aplica una sola 
+ vez por siniestro, aunque deban sustituirse varios cristales del mismo vehículo por un mismo hecho.",2,,3.2 Sustitución con franquicia,7,2026-08-14 11:30:46.099251+00
+42447e6b-680e-492e-8b72-52e3b0e39299,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,20,"La franquicia de sustitución queda automáticamente suprimida en tres supuestos: cuando la rotura sea 
+ consecuencia de un siniestro de granizo cubierto conforme al apartado 5.2 de CG-AUTO-V2; cuando derive 
+ de un intento de robo acreditado; y cuando el impacto se hubiera intentado reparar previamente por resina 
+ sin éxito en los 30 días anteriores.",2,,3.3 Supresión de la franquicia de sustitución,9,2026-08-14 11:30:46.099251+00
+027792ca-be35-4e5d-bc00-ae580f872a71,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,21,"Vehículo con matrícula 0000-XXX, póliza PL-FICT-000321. Impacto de gravilla reparable por resina en taller 
+ concertado: coste 90 €, aportación del Asegurado 0 €. Si el impacto fuera irreparable y exigiera sustitución 
+ de parabrisas con ADAS por importe de 1.450 € en taller concertado, el Asegurado abonaría únicamente los 
+ 60 € de franquicia y la Aseguradora los 1.390 € restantes.",2,,3.4 Ejemplo de aplicación,11,2026-08-14 11:30:46.099251+00
+3f931cc2-81d7-4260-8f69-e83acbad7fcb,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,22,4. Criterios técnicos de reparación frente a sustitución,2,,3.4 Ejemplo de aplicación,12,2026-08-14 11:30:46.099251+00
+97a65cb6-08f4-4b17-9eee-e6ac52f9b041,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,23,"El impacto se considera reparable cuando su diámetro no supera los 25 mm, no se localiza en el campo de 
+ visión directa del conductor, no alcanza la capa interior del laminado y no presenta ramificaciones superiores 
+ a 50 mm. Fuera de estos parámetros procede la sustitución.",2,,4.1 Criterio de reparabilidad,14,2026-08-14 11:30:46.099251+00
+965d2643-3523-407f-8dbb-bcd06ea11547,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,24,"Se denomina zona crítica el área del parabrisas situada frente al conductor, delimitada por el barrido del 
+ limpiaparabrisas y una altura de 290 mm. Los impactos en esta zona se sustituyen siempre, aunque sean 
+ técnicamente reparables, por razones de seguridad vial y de superación de la inspección técnica.",2,,4.2 Zona crítica del conductor,16,2026-08-14 11:30:46.099251+00
+aef915c5-34cc-4cdb-b23b-e61566d208b9,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,25,"El taller concertado debe realizar la reparación por resina en un plazo máximo de 24 horas desde la 
+ solicitud, y la sustitución en un plazo máximo de 48 horas cuando el cristal esté disponible en almacén. Si el 
+ cristal debe pedirse al fabricante, el plazo se amplía hasta 7 días hábiles, informando al Asegurado.",2,,4.3 Plazo de intervención,18,2026-08-14 11:30:46.099251+00
+85815345-f386-475d-8063-a032b78f4adb,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,26,"Se advierte al Asegurado de que la demora en la reparación de un impacto puede provocar su propagación 
+ por efecto de las variaciones térmicas o de las vibraciones. Si el impacto reparable se convierte en 
+ irreparable por una demora superior a 30 días imputable al Asegurado, se aplicará la franquicia de 
+ sustitución sin posibilidad de supresión.",3,,4.4 Advertencia sobre demora,1,2026-08-14 11:30:46.099251+00
+3cad6402-f371-4759-8443-1870a21d55ad,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,27,5. Talleres concertados y recalibración,3,,4.4 Advertencia sobre demora,2,2026-08-14 11:30:46.099251+00
+8c808186-d1e6-4e09-8694-8a68734984fa,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,28,"La Aseguradora dispone de una red específica de talleres de acristalamiento con cobertura nacional y 
+ servicio móvil a domicilio o centro de trabajo, sin coste adicional. La cita se gestiona a través del teléfono de 
+ siniestros o del área privada de cliente, con confirmación en un máximo de 4 horas laborables.",3,,5.1 Red concertada de acristalamiento,4,2026-08-14 11:30:46.099251+00
+47aa31f5-c46c-42d8-ab56-72670ac87ca0,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,29,"La reparación en taller concertado comporta: ausencia de desembolso salvo franquicia, garantía de 36 
+ meses sobre la intervención frente a los 24 meses de la garantía general, cristal homologado con marcado 
+ de conformidad, servicio móvil incluido y gestión directa del expediente sin necesidad de peritación previa.",3,,5.2 Ventajas de la red concertada,6,2026-08-14 11:30:46.099251+00
+4d7559a1-292b-48d4-87e9-c56d6f897386,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,30,"Cuando el vehículo disponga de sistemas avanzados de asistencia a la conducción con cámara montada en 
+ el parabrisas, la sustitución exige recalibración estática o dinámica del sistema. Esta operación está 
+ íntegramente cubierta por la garantía, con un límite de 400 € por siniestro, y debe realizarse antes de la 
+ entrega del vehículo.",3,,5.3 Recalibración de sistemas ADAS,8,2026-08-14 11:30:46.099251+00
+fa3d342c-3144-4269-a8b3-f30ce4517f0f,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,31,"El Asegurado puede acudir a taller no concertado. En tal caso deberá abonar la factura y solicitar el 
+ reembolso aportando factura desglosada, certificado de homologación del cristal y, si procede, certificado de 
+ recalibración ADAS. La franquicia aplicable será de 120 € y el reembolso se limitará al importe que hubiera 
+ correspondido en taller concertado.",3,,5.4 Taller libre,10,2026-08-14 11:30:46.099251+00
+0049e678-d67c-4813-a68c-3d9a0b9be3c5,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,32,6. Límites y sublímites de la garantía,3,,5.4 Taller libre,11,2026-08-14 11:30:46.099251+00
+a747ac19-d4c2-4cf3-9aa7-5f671dad3f74,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,33,Elemento | Límite por siniestro | Franquicia,3,,6.1 Cuadro de límites,13,2026-08-14 11:30:46.099251+00
+6a8a74af-9f81-499b-b5a9-96642cd9728a,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,34,"Parabrisas, luneta y ventanillas | Sin límite (valor de sustitución) | 60 € concertado / 120 € libre",3,,6.1 Cuadro de límites,14,2026-08-14 11:30:46.099251+00
+f6aa54f5-fc23-47b5-af04-686981dbeead,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,35,Techo solar y panorámico | 3.000 € | 60 € concertado,3,,6.1 Cuadro de límites,15,2026-08-14 11:30:46.099251+00
+0e1f20b8-2478-4163-89c0-5ee0c122d8e1,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,36,Recalibración ADAS | 400 € | Sin franquicia,3,,6.1 Cuadro de límites,16,2026-08-14 11:30:46.099251+00
+4a749f5f-b4a9-4c8c-b927-dbbd21a3a5e8,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,37,Faros LED (con suplemento) | 1.200 € | 120 €,3,,6.1 Cuadro de límites,17,2026-08-14 11:30:46.099251+00
+f202f0e5-7768-4b1a-acc1-76dc8eb872ad,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,38,"No existe límite en el número de reparaciones por resina. Las sustituciones completas quedan limitadas a 3 
+ por anualidad de seguro; a partir de la cuarta, la Aseguradora podrá aplicar una franquicia incrementada de 
+ 200 € o condicionar la renovación de la garantía.",3,,6.2 Número de siniestros por anualidad,19,2026-08-14 11:30:46.099251+00
+6db112dc-a186-481b-a9af-8ceb8524f24a,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,39,"Cuando el granizo dañe simultáneamente chapa y acristalamiento, el conjunto de la indemnización queda 
+ sujeto al límite único de 5.000 € del apartado 5.2 de CG-AUTO-V2, sin que el sublímite de techo panorámico 
+ opere de forma acumulativa sobre aquel importe.",3,,6.3 Interacción con la garantía de granizo,21,2026-08-14 11:30:46.099251+00
+e152212c-41d3-46d9-9572-f588853b47af,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,40,7. Exclusiones específicas de la garantía de lunas,4,,6.3 Interacción con la garantía de granizo,1,2026-08-14 11:30:46.099251+00
+93755c4b-2fc7-4960-86de-7d5ff236062b,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,41,"No se cubren los impactos, fisuras o roturas existentes con anterioridad a la fecha de efecto de la póliza o 
+ del suplemento de ampliación. La Aseguradora podrá exigir reportaje fotográfico del acristalamiento en el 
+ momento de la contratación de esta variante.",4,,7.1 Daños preexistentes,3,2026-08-14 11:30:46.099251+00
+89dd4ee6-bee3-4ca2-951b-9231d9948d2d,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,42,"Quedan excluidos el rayado superficial por el uso de las escobillas, el desgaste de los tratamientos 
+ hidrofóbicos, la delaminación por antigüedad, el desprendimiento de láminas tintadas no homologadas y los 
+ daños derivados de una instalación defectuosa previa.",4,,7.2 Rayado y desgaste,5,2026-08-14 11:30:46.099251+00
+9c3c3b71-2768-4d85-bbe2-27eae6ddf29c,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,43,"No se indemnizan las roturas atribuibles a defecto de fabricación del cristal o del montaje, que deben 
+ reclamarse al fabricante o al instalador en garantía, ni las producidas por tensiones derivadas de 
+ deformaciones de carrocería no reparadas de un siniestro anterior.",4,,7.3 Roturas sin causa externa,7,2026-08-14 11:30:46.099251+00
+a66e6d4e-6300-49d5-b58e-e7a095c864cf,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,44,"Se excluyen los daños causados por transporte de carga sobresaliente sin sujeción adecuada, por lavado 
+ con maquinaria no apta, por aplicación de productos químicos abrasivos y por la circulación con el cristal ya 
+ roto tras haberse notificado la necesidad de sustitución.",4,,7.4 Uso indebido,9,2026-08-14 11:30:46.099251+00
+258a6506-38be-4e3a-a6b0-3863dee42a48,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,45,8. Tramitación del siniestro de lunas,4,,7.4 Uso indebido,10,2026-08-14 11:30:46.099251+00
+8e24ec72-b660-4a32-8671-0a5d6efae8b4,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,46,"El siniestro de lunas puede declararse por el canal telefónico, la aplicación móvil o el área privada, con 
+ aportación de una fotografía del daño. No es necesaria peritación previa cuando la intervención se realice en 
+ taller concertado y el importe no supere los 1.800 €.",4,,8.1 Declaración simplificada,12,2026-08-14 11:30:46.099251+00
+91688581-3b49-4924-ac2f-3287b188d1dc,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,47,"Rige el plazo general de 7 días naturales desde el conocimiento del daño previsto en el apartado 7.1 de 
+ CG-AUTO-V2. En daños de granizo con afectación simultánea de chapa y lunas, la declaración debe ser 
+ única para todo el siniestro.",4,,8.2 Plazo de comunicación,14,2026-08-14 11:30:46.099251+00
+42e52c48-1636-470f-a815-fddef1ae8049,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,48,"Los siniestros de la garantía de lunas no computan a efectos de pérdida de bonificación por no 
+ siniestralidad, salvo que en la misma anualidad se superen las tres sustituciones completas previstas en el 
+ apartado 6.2.",4,,8.3 Efecto sobre la bonificación,16,2026-08-14 11:30:46.099251+00
+c490daf5-f7a4-4002-a985-35a1218e5163,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,49,"Referencias cruzadas: MOD-TER-AMP-02 (modalidad base), CG-AUTO-V2 (condicionado general), 
+ POL-GEN-AUTO-01 (marco contractual), COB-ROBO-01 (roturas por intento de robo), MOD-TR-SIN-05 y 
+ MOD-TR-FRQ-04 (modalidades de Todo Riesgo, que incorporan esta garantía de lunas ampliada de serie).",4,,8.3 Efecto sobre la bonificación,17,2026-08-14 11:30:46.099251+00
+0260142e-7192-47a8-a660-a724bdc63bc0,ee379044-0ff8-4b8d-b1c3-b56844de582c,6bdf03db-02f3-42e6-ae5e-b50d2050cd13,50,Identificador único de ejecución de benchmark: 1786706859460-terceros-ampliado-lunas.,4,,8.3 Efecto sobre la bonificación,18,2026-08-14 11:30:46.099251+00
+0932d96b-9a8b-4b27-853e-311f241d98c4,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,0,CONDICIONES ESPECIALES — MODALIDAD TERCEROS AMPLIADO,1,,,1,2026-08-14 11:31:10.901701+00
+757357dc-61d3-4dc5-9583-99d4371f44b1,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,1,"Compañía: IBERIA SEGUROS FICTICIA, S.A.",1,,,2,2026-08-14 11:31:10.901701+00
+2c447d76-ec95-4f3b-87d2-71af9d9b2911,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,2,Código de documento: MOD-TER-AMP-02,1,,,3,2026-08-14 11:31:10.901701+00
+25e1a8c9-5fea-4e3d-a229-7981103a79c5,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,3,Versión: 2.0,1,,,4,2026-08-14 11:31:10.901701+00
+90153224-9a6e-47ca-aee9-5dfdd574d2c5,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,4,Fecha de entrada en vigor: 2026-01-01,1,,,5,2026-08-14 11:31:10.901701+00
+fc6697d0-df6e-496c-a911-502ed25682ae,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,9,"La modalidad Terceros Ampliado incorpora, sobre la base de responsabilidad civil descrita en el documento 
+ MOD-TER-BAS-01, un conjunto cerrado de garantías de daños propios: robo, incendio, rotura de lunas, 
+ fenómenos meteorológicos, colisión con animales cinegéticos y daños derivados de intento de robo. Fuera 
+ de ese conjunto no existe cobertura de daños propios.",1,,1.1 Contenido,11,2026-08-14 11:31:10.901701+00
+2c8890d2-6de1-4beb-b9fb-6ce740b5af62,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,10,"Esta modalidad no cubre los daños del vehículo asegurado por colisión, vuelco o salida de vía cuando el 
+ Asegurado sea responsable o no exista tercero identificado. Tampoco cubre los actos vandálicos aislados 
+ no asociados a intento de robo. Para esos supuestos es necesaria una modalidad de Todo Riesgo 
+ (MOD-TR-FRQ-04 o MOD-TR-SIN-05).",1,,1.2 Lo que sigue sin estar cubierto,13,2026-08-14 11:31:10.901701+00
+ec3cf20e-602e-4d8e-ac19-fc8834c17949,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,11,"La modalidad incluye asistencia en carretera desde el kilómetro 0, es decir, desde el propio domicilio del 
+ Asegurado, y vehículo de sustitución por un máximo de 5 días cuando el vehículo asegurado quede 
+ inmovilizado por siniestro cubierto en taller concertado.",1,,1.3 Prestaciones adicionales de servicio,15,2026-08-14 11:31:10.901701+00
+40fc02e5-5623-4fa2-8c1c-1786e3e45316,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,12,2. Garantía de robo,1,,1.3 Prestaciones adicionales de servicio,16,2026-08-14 11:31:10.901701+00
+56805e9c-f6fc-484e-85eb-368a8926f7ab,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,13,"Se garantiza la sustracción ilegítima del vehículo asegurado, de sus piezas fijas y de los accesorios 
+ instalados de fábrica, con el límite del valor venal del vehículo en el momento del siniestro. El desarrollo 
+ completo de la garantía, incluidos supuestos de robo parcial y recuperación, se contiene en el documento 
+ COB-ROBO-01.",1,,2.1 Alcance en esta modalidad,18,2026-08-14 11:31:10.901701+00
+f18f18a5-664c-4105-9102-7f9ab30d5a85,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,14,"Es requisito inexcusable la presentación de denuncia ante la autoridad policial competente dentro de las 48 
+ horas siguientes al conocimiento del hecho, así como la comunicación a la Aseguradora en el plazo general 
+ de 7 días naturales. La falta de denuncia en plazo faculta a la Aseguradora para rechazar la prestación.",1,,2.2 Requisitos formales,20,2026-08-14 11:31:10.901701+00
+d4ab98e0-259e-47d6-a10d-87bf2b8b764a,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,15,"La indemnización por robo total no se abona hasta transcurridos 30 días naturales desde la fecha de la 
+ denuncia sin que el vehículo haya sido recuperado. Si el vehículo aparece después del pago, el Asegurado 
+ dispone de 15 días para optar entre reintegrar la indemnización y recuperar el vehículo, o mantener la 
+ indemnización cediendo la propiedad a la Aseguradora.",1,,2.3 Plazo de indemnización por robo total,22,2026-08-14 11:31:10.901701+00
+fbb2cc9f-4097-41b0-bfa7-2ec5e04636e7,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,16,"Los accesorios no instalados de fábrica (equipos de sonido, sistemas de navegación portátiles, 
+ portabicicletas, cofres de techo) solo quedan cubiertos si fueron declarados y valorados en Condiciones 
+ Particulares, con un sublímite conjunto de 1.500 € por siniestro.",2,,2.4 Accesorios no de serie,2,2026-08-14 11:31:10.901701+00
+c5431a33-ac5b-474d-971e-0e5d45ae36ae,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,17,3. Garantía de incendio,2,,2.4 Accesorios no de serie,3,2026-08-14 11:31:10.901701+00
+4ccc04fc-840c-4a7c-ba3a-0ed304c82054,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,18,"Se cubren los daños materiales sufridos por el vehículo asegurado a consecuencia de incendio, explosión, 
+ combustión espontánea y caída directa de rayo, tanto si el vehículo se encuentra en circulación como 
+ estacionado en vía pública o en garaje.",2,,3.1 Riesgos comprendidos,5,2026-08-14 11:31:10.901701+00
+833a9b18-c94f-4f54-a34c-730a93fd7a7e,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,19,"Se comprenden los gastos razonables de extinción, los daños causados por el agua, la espuma o los 
+ productos empleados por los servicios de emergencia, los gastos de retirada del vehículo del lugar del 
+ siniestro y los de custodia hasta la peritación, con un límite de 600 € por siniestro.",2,,3.2 Gastos accesorios cubiertos,7,2026-08-14 11:31:10.901701+00
+1b2ec309-26d4-49c3-af9a-599e0b05ac14,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,20,"Quedan excluidos los daños por incendio provocado dolosamente por el Asegurado, el conductor o 
+ personas que convivan con ellos; los derivados de la manipulación no profesional de la instalación eléctrica; 
+ los producidos por transporte de sustancias inflamables no autorizadas; y los causados por el simple 
+ recalentamiento de elementos mecánicos sin llama.",2,,3.3 Exclusiones de la garantía de incendio,9,2026-08-14 11:31:10.901701+00
+a4be49ee-c5dd-4fb4-80cd-b4c2cfe94f19,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,21,4. Garantía de lunas,2,,3.3 Exclusiones de la garantía de incendio,10,2026-08-14 11:31:10.901701+00
+84735b24-a698-475f-873e-7a320cd046fc,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,22,"Se cubre la rotura accidental del parabrisas delantero, la luneta trasera y las ventanillas laterales, incluidas 
+ las de las puertas y los cristales fijos de custodia. La reparación o sustitución se realiza en taller concertado 
+ sin desembolso para el Asegurado.",2,,4.1 Elementos amparados,12,2026-08-14 11:31:10.901701+00
+2eca636f-20e0-4da5-a62c-96d939c845e0,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,23,"No se consideran lunas a efectos de esta garantía los espejos retrovisores exteriores e interiores, los faros y 
+ pilotos, el techo solar convencional, las lunas de vehículos con carrocería descapotable en su parte de lona 
+ y las pantallas o displays interiores. El techo solar panorámico requiere garantía expresa con sobreprima.",2,,4.2 Elementos no amparados,14,2026-08-14 11:31:10.901701+00
+9206ea41-6ffc-439f-bade-40c1a2d01d88,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,24,"La modalidad Terceros Ampliado con Lunas (documento MOD-TER-LUN-03) amplía esta garantía 
+ incorporando el techo solar panorámico, los faros de tecnología LED o matricial y la recalibración de 
+ sistemas ADAS. Se recomienda dicha variante en vehículos con asistentes a la conducción montados sobre 
+ el parabrisas.",2,,4.3 Remisión a la variante con lunas ampliadas,16,2026-08-14 11:31:10.901701+00
+3a0bc31e-d8fd-4296-9ddc-917189fd36fa,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,25,5. Fenómenos meteorológicos,2,,4.3 Remisión a la variante con lunas ampliadas,17,2026-08-14 11:31:10.901701+00
+8588990d-49e3-4370-8cc8-4f2b3dc3b04a,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,26,"Se garantizan los daños directos causados al vehículo asegurado por viento, lluvia, pedrisco o granizo, 
+ nieve, inundación de carácter ordinario, desprendimiento de terreno y caída de árboles, ramas, farolas o 
+ elementos de mobiliario urbano por efecto del viento, siempre que el fenómeno alcance intensidad anormal.",2,,5.1 Riesgos cubiertos,19,2026-08-14 11:31:10.901701+00
+78fe7b7b-1622-4bec-89bf-9d57171356dd,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,27,"El límite máximo de indemnización por daños de granizo es de 5.000 € por siniestro y anualidad de seguro, 
+ conforme al apartado 5.2 del documento CG-AUTO-V2. Esta garantía opera sin franquicia en la modalidad 
+ Terceros Ampliado. El límite comprende conjuntamente los daños de chapa, pintura, lunas y elementos 
+ exteriores del mismo episodio.",3,,5.2 Cobertura de granizo,1,2026-08-14 11:31:10.901701+00
+ed6c1ded-a30b-4ff3-8d98-4bf719c9db70,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,28,"La Aseguradora podrá exigir informe de la agencia meteorológica estatal que acredite la ocurrencia del 
+ fenómeno en la fecha, hora y localidad declaradas. En episodios de granizo generalizados con múltiples 
+ afectados, la Aseguradora podrá habilitar centros de peritación colectiva, comunicándolo a los Asegurados 
+ afectados.",3,,5.3 Acreditación del fenómeno,3,2026-08-14 11:31:10.901701+00
+5f1926cd-c007-4db8-ace6-f64d7c46739f,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,29,"Vehículo con matrícula 0000-XXX, póliza PL-FICT-000789, modalidad Terceros Ampliado. Tormenta de 
+ granizo en 2026 con daños de chapa peritados en 3.800 €. La indemnización es de 3.800 €, íntegra, por no 
+ superar el límite de 5.000 € y no aplicarse franquicia. Si los daños ascendieran a 6.400 €, la indemnización 
+ quedaría limitada a 5.000 €.",3,,5.4 Ejemplo práctico,5,2026-08-14 11:31:10.901701+00
+5638a5c5-453b-4fd2-a852-cec554912855,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,30,6. Animales cinegéticos y animales domésticos,3,,5.4 Ejemplo práctico,6,2026-08-14 11:31:10.901701+00
+caea67c9-6b96-4fbf-a98d-cc70a3c59140,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,31,"Se cubren los daños materiales sufridos por el vehículo asegurado a consecuencia de colisión con especies 
+ cinegéticas (jabalí, corzo, ciervo, gamo, zorro y demás especies objeto de caza) en vías públicas, sin 
+ aplicación de franquicia y con el límite del valor venal del vehículo.",3,,6.1 Colisión con especies cinegéticas,8,2026-08-14 11:31:10.901701+00
+c344a983-897e-49dc-8b88-e8cbb3c4bfdb,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,32,"El Asegurado debe aportar atestado de la Guardia Civil de Tráfico o de la policía autonómica competente, o 
+ en su defecto declaración detallada con fotografías del lugar y de los daños. La Aseguradora podrá reclamar 
+ el importe abonado al titular del aprovechamiento cinegético o al titular de la vía cuando proceda.",3,,6.2 Requisitos de acreditación,10,2026-08-14 11:31:10.901701+00
+ee7588a3-05d5-4260-8a96-a5db62b2fc8c,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,33,"Los daños causados por animales domésticos o de granja sin dueño identificado quedan cubiertos en los 
+ mismos términos. Si el animal tuviera propietario identificado, la Aseguradora indemnizará al Asegurado y se 
+ subrogará en sus derechos frente al responsable.",3,,6.3 Animales domésticos y semovientes,12,2026-08-14 11:31:10.901701+00
+45d67d6d-6dfa-41fa-93c8-11737cdc00b6,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,34,"Se cubren los daños al cableado y a los conductos del vano motor causados por roedores o martas, con un 
+ sublímite de 800 € por siniestro y anualidad, siempre que se acredite mediante informe de taller la causa del 
+ daño.",3,,6.4 Daños causados por roedores,14,2026-08-14 11:31:10.901701+00
+a6bf35f7-6440-4748-8855-72e10a245267,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,35,7. Daños por intento de robo,3,,6.4 Daños causados por roedores,15,2026-08-14 11:31:10.901701+00
+310630e7-bacb-460e-bcc9-a3eaf1662976,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,36,"Se cubren los desperfectos causados al vehículo asegurado en un intento de sustracción frustrado: 
+ forzamiento de cerraduras, rotura de bombines, daños en el contacto o la columna de dirección, rotura de 
+ lunas para acceder al habitáculo y daños en la carrocería producidos por las herramientas empleadas.",3,,7.1 Alcance,17,2026-08-14 11:31:10.901701+00
+a51859a9-d8bb-4694-9f3b-38e7c0ee734c,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,37,"Esta garantía opera sin franquicia. La reparación se realiza en taller concertado y comprende la 
+ reprogramación de llaves y mandos cuando resulte técnicamente necesaria por razones de seguridad, con 
+ un sublímite de 500 € para llaves y sistemas de arranque.",3,,7.2 Ausencia de franquicia,19,2026-08-14 11:31:10.901701+00
+2db71c06-c310-4bac-85e7-e9941ad45fa6,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,38,"No se consideran intento de robo los daños causados por vandalismo puro, como el rayado intencionado de 
+ la carrocería, la rotura de retrovisores o el pinchazo de neumáticos, cuando no exista indicio de intención de 
+ sustraer el vehículo o su contenido. Estos daños requieren modalidad Todo Riesgo.",4,,7.3 Delimitación frente al vandalismo,2,2026-08-14 11:31:10.901701+00
+247f2cb9-b056-4503-95a8-8c898b31191f,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,39,8. Exclusiones específicas de la modalidad,4,,7.3 Delimitación frente al vandalismo,3,2026-08-14 11:31:10.901701+00
+99f98d44-fc87-46ec-bf4a-4304df49cc08,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,40,"Se excluyen expresamente los daños del vehículo asegurado derivados de colisión, alcance, vuelco, salida 
+ de vía, choque con obstáculo fijo y maniobras de aparcamiento, salvo que exista tercero responsable 
+ identificado y asegurado, en cuyo caso se tramita como reclamación de daños frente a su compañía.",4,,8.1 Daños propios por colisión,5,2026-08-14 11:31:10.901701+00
+41202917-0c55-444f-8e09-a3c9bb627770,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,41,"En la garantía de robo, la Aseguradora podrá reducir o rechazar la prestación cuando el vehículo se hubiera 
+ dejado con las llaves puestas, las puertas sin cerrar, las ventanillas abiertas o con la documentación 
+ completa en su interior, conforme al apartado correspondiente de COB-ROBO-01.",4,,8.2 Exclusiones por estacionamiento,7,2026-08-14 11:31:10.901701+00
+dc162008-3788-4624-a596-76fb1abc73cd,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,42,"Son de aplicación íntegra las exclusiones generales del apartado 6 de CG-AUTO-V2, así como las 
+ exclusiones por conducta del conductor, uso indebido del vehículo y naturaleza del daño allí recogidas.",4,,8.3 Exclusiones generales,9,2026-08-14 11:31:10.901701+00
+0342ed1d-a161-4f1a-9cec-faba0e84b8ed,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,43,9. Prestaciones de asistencia,4,,8.3 Exclusiones generales,10,2026-08-14 11:31:10.901701+00
+0c5a1bc3-6441-4373-b9d8-6b9a831b1930,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,44,"La asistencia en carretera se presta desde el kilómetro 0, incluyendo la avería o inmovilización en el propio 
+ domicilio del Asegurado. Comprende remolque hasta taller concertado sin límite de kilometraje dentro del 
+ territorio nacional y reparación in situ cuando sea viable.",4,,9.1 Asistencia desde kilómetro 0,12,2026-08-14 11:31:10.901701+00
+99a20747-aa1b-4613-8560-0c715f07937b,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,45,"Se facilita vehículo de sustitución de categoría equivalente durante un máximo de 5 días naturales cuando el 
+ vehículo asegurado quede inmovilizado en taller concertado por siniestro cubierto. En las modalidades de 
+ Todo Riesgo este plazo se amplía a 10 días.",4,,9.2 Vehículo de sustitución,14,2026-08-14 11:31:10.901701+00
+731cf159-2e35-4e2e-bb31-b2e079c10e15,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,46,"Dentro del ámbito territorial definido en el apartado 2 de POL-GEN-AUTO-01 (España, UE, EEE, Reino 
+ Unido, Suiza y Andorra) se incluyen gastos de estancia por un máximo de 3 noches y 90 € por persona y 
+ noche, así como repatriación del vehículo cuando la reparación exceda de 5 días hábiles.",4,,9.3 Asistencia en el extranjero,16,2026-08-14 11:31:10.901701+00
+90ea17bd-9925-46f5-870f-07992387d63c,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,47,"Se cubre el envío urgente de piezas de recambio no disponibles en la localidad donde se encuentre el 
+ vehículo, asumiendo la Aseguradora los gastos de transporte y aduanas, pero no el coste de las piezas.",4,,9.4 Envío de recambios,18,2026-08-14 11:31:10.901701+00
+8a3f0533-55f9-4b54-82fa-5535b6854525,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,48,"Referencias cruzadas: CG-AUTO-V2 (condicionado general), POL-GEN-AUTO-01 (marco contractual), 
+ COB-ROBO-01 (garantía de robo), MOD-TER-BAS-01 (modalidad inferior), MOD-TER-LUN-03 (variante con 
+ lunas ampliadas), MOD-TR-FRQ-04 y MOD-TR-SIN-05 (modalidades de Todo Riesgo).",4,,9.4 Envío de recambios,19,2026-08-14 11:31:10.901701+00
+ab08f6c5-a5a2-44b3-bf68-8ceb299c4bfd,270f852f-65b8-46be-9809-f8db23ec8e16,9c1cc4f9-b550-4a02-a4ef-6f1d5edbd965,49,Identificador único de ejecución de benchmark: 1786706859478-terceros-ampliado.,4,,9.4 Envío de recambios,20,2026-08-14 11:31:10.901701+00

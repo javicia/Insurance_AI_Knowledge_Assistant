@@ -41,6 +41,33 @@ const FALLBACK_MESSAGES: Readonly<Record<number, string>> = {
 };
 
 /**
+ * FASE 34 (F33-012). Two very different 403s were indistinguishable to a user. The backend's own
+ * body carries an accurate but developer-facing sentence ("authenticated principal does not have
+ * the required authority..."), which was shown verbatim; a request stopped by ModSecurity at the
+ * edge never reaches the backend and so has no JSON body at all, fell to the generic fallback, and
+ * read "You do not have permission to perform this action" - blaming the user's role for what was
+ * a rejected payload. The presence of the backend's own error contract is what distinguishes them.
+ */
+function forbiddenError(body: unknown, headerTraceId: string | null): ApiError {
+  if (isErrorResponseShape(body)) {
+    return {
+      status: 403,
+      code: body.code,
+      message: 'Your role does not grant access to this. Nothing was changed.',
+      traceId: body.traceId,
+    };
+  }
+  return {
+    status: 403,
+    code: 'EDGE_REQUEST_BLOCKED',
+    message:
+      'The request was blocked by the security filter before reaching the application. This is '
+      + 'about the content of the request, not about your permissions.',
+    traceId: headerTraceId,
+  };
+}
+
+/**
  * Normalizes every failed HTTP call into an {@link ApiError} - never
  * a raw stack trace, Java exception name, or SQL error reaches a component, whether the failure
  * came from GlobalExceptionHandler's real {@link ErrorResponse} contract or a transport-level
@@ -66,14 +93,16 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
       const headerTraceId = error.headers.get(TRACE_ID_HEADER);
       const body: unknown = error.error;
 
-      const apiError: ApiError = isErrorResponseShape(body)
-        ? { status: error.status, code: body.code, message: body.message, traceId: body.traceId }
-        : {
-            status: error.status,
-            code: error.status === 0 ? 'NETWORK_ERROR' : `HTTP_${error.status}`,
-            message: FALLBACK_MESSAGES[error.status] ?? 'Something went wrong.',
-            traceId: headerTraceId,
-          };
+      const apiError: ApiError = error.status === 403 ? forbiddenError(body, headerTraceId) : {
+        ...(isErrorResponseShape(body)
+            ? { code: body.code, message: body.message, traceId: body.traceId }
+            : {
+                code: error.status === 0 ? 'NETWORK_ERROR' : `HTTP_${error.status}`,
+                message: FALLBACK_MESSAGES[error.status] ?? 'Something went wrong.',
+                traceId: headerTraceId,
+              }),
+        status: error.status,
+      };
 
       traceContext.record(apiError.traceId);
       return throwError(() => apiError);

@@ -17,4 +17,10 @@
   &__content {
     background: var(--app-color-background);
   }
+
+  // The landmark element must not introduce a layout box of its own: the routed pages were
+  // written as the direct child of the scroll container and size themselves against it.
+  &__main {
+    display: contents;
+  }
 }

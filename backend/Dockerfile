@@ -62,6 +62,18 @@ EXPOSE 8080
 # already container-memory-aware) and can be overridden per deployment without rebuilding.
 ENV JAVA_OPTS=""
 
+# FASE 34 (Block A): the image records which source it was built from and reports it at
+# /actuator/info (DeploymentIdentityContributor). The FASE 33 audit could not establish whether
+# the running container held the code the repository contained - and it was right to be
+# suspicious, because it did not. Baked into the runtime stage so the coordinates travel with the
+# image instead of depending on how it is later run. Defaults are `unknown`, never a guess.
+ARG BUILD_VERSION=unknown
+ARG BUILD_COMMIT=unknown
+ARG BUILD_TIME=unknown
+ENV INSURANCE_AI_BUILD_VERSION=${BUILD_VERSION} \
+    INSURANCE_AI_BUILD_COMMIT=${BUILD_COMMIT} \
+    INSURANCE_AI_BUILD_TIME=${BUILD_TIME}
+
 HEALTHCHECK --interval=15s --timeout=5s --start-period=90s --retries=5 \
     CMD curl --fail --silent http://localhost:8080/actuator/health | grep -q '"status":"UP"' || exit 1
 

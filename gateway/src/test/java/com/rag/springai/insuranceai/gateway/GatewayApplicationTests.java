@@ -31,9 +31,14 @@ class GatewayApplicationTests {
      * test asserts the route table directly so a repeat of that specific mistake fails the build.
      */
     @Test
-    void allFiveExplicitRoutesAreRegistered() {
+    void everyExplicitRouteIsRegistered() {
         List<Route> routes = routeLocator.getRoutes().collectList().block();
         Set<String> ids = routes.stream().map(Route::getId).collect(Collectors.toSet());
-        assertThat(ids).containsExactlyInAnyOrder("chat", "documents", "governance", "audit", "evaluation");
+        // `health` was added in FASE 34 (F33-003): the health badge polled a path no edge route
+        // matched, so it received the Angular index.html with HTTP 200 and read "AI System
+        // Unavailable" permanently. Asserted exactly, not as a subset, so a route silently
+        // disappearing still fails this test.
+        assertThat(ids).containsExactlyInAnyOrder("health", "chat", "documents", "governance", "audit",
+                "evaluation");
     }
 }

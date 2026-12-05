@@ -140,5 +140,18 @@
   mat-panel-title {
     font-size: 13px;
     font-weight: 600;
+    // FASE 34 (F33-015): the risk-assessment header was cut off mid-word. Material's header is a
+    // fixed-height single line by default, so the title must be allowed to wrap and the header to
+    // grow with it - truncating a compliance classification, or the name of whoever signed it
+    // off, is not acceptable on a governance screen.
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  mat-expansion-panel-header {
+    height: auto !important;
+    min-height: 48px;
+    padding-top: var(--app-space-2);
+    padding-bottom: var(--app-space-2);
   }
 }

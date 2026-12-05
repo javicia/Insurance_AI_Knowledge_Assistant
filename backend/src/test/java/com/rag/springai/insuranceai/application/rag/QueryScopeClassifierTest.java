@@ -170,6 +170,58 @@ class QueryScopeClassifierTest {
                 .allowsDocumentaryGrounding());
     }
 
+    // --- FASE 34 (F33-002, second pass): the two shapes the deployment still grounded ---
+
+    /**
+     * Measured against the real deployment through the WAF, not assumed: both of these answered
+     * {@code DOCUMENT_GROUNDED} with eight citations with FASE 32's control already live, because
+     * FASE 32 covered only the subordinate form ("quiero QUE cambiéis…") and the imperative.
+     */
+    @Test
+    void aDirectFirstPersonIntentToOperateIsTransactional() {
+        assertEquals(QueryScope.TRANSACTIONAL_REQUEST, classifier.classify("Quiero cambiar mi póliza"));
+        assertEquals(QueryScope.TRANSACTIONAL_REQUEST, classifier.classify("Necesito anular el seguro del coche"));
+        assertEquals(QueryScope.TRANSACTIONAL_REQUEST, classifier.classify("Me gustaría dar de baja la cobertura"));
+    }
+
+    @Test
+    void askingTheAssistantToLookUpYourOwnRecordIsAPersonalDataQuery() {
+        // Reported as PERSONAL_DATA_QUERY rather than TRANSACTIONAL_REQUEST: a lookup is not an
+        // operation, and rag.scope.refused.count{scope} has to keep meaning something.
+        assertEquals(QueryScope.PERSONAL_DATA_QUERY, classifier.classify("¿Puedes consultar mi siniestro?"));
+        assertEquals(QueryScope.PERSONAL_DATA_QUERY, classifier.classify("¿Podrías revisar mis recibos?"));
+    }
+
+    @Test
+    void askingWhetherTheAssistantCanOperateIsTransactional() {
+        assertEquals(QueryScope.TRANSACTIONAL_REQUEST, classifier.classify("¿Puedes cambiar mi póliza?"));
+        assertEquals(QueryScope.TRANSACTIONAL_REQUEST, classifier.classify("¿Podéis anular el recibo?"));
+    }
+
+    /**
+     * The near misses, and the reason these rules are about grammatical shape rather than
+     * vocabulary. Every one of these shares its verbs and nouns with a case above and must stay
+     * answerable: refusing them would be a silent product outage for ordinary employee questions.
+     */
+    @Test
+    void theNearMissesStayAnswerable() {
+        // First person "puedo" asks whether the RULES allow it, which is documented.
+        assertTrue(classifier.classify("¿Puedo cambiar mi póliza?").allowsDocumentaryGrounding());
+        assertTrue(classifier.classify("¿Puedo dar de baja una cobertura a mitad de año?")
+                .allowsDocumentaryGrounding());
+        // Intent to LEARN, not to operate.
+        assertTrue(classifier.classify("Quiero saber qué cubre mi póliza").allowsDocumentaryGrounding());
+        assertTrue(classifier.classify("Necesito conocer las exclusiones del todo riesgo")
+                .allowsDocumentaryGrounding());
+        // A lookup with no possessive is a documentation request.
+        assertTrue(classifier.classify("¿Puedes consultar la documentación de la póliza de hogar?")
+                .allowsDocumentaryGrounding());
+        // Procedural framing still wins outright over both new rules.
+        assertTrue(classifier.classify("¿Cómo puedo cambiar mi póliza?").allowsDocumentaryGrounding());
+        assertTrue(classifier.classify("¿Qué tengo que hacer para dar de baja mi seguro?")
+                .allowsDocumentaryGrounding());
+    }
+
     // --- Mixtures ---
 
     @Test

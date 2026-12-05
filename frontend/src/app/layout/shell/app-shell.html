@@ -12,7 +12,12 @@
     </mat-sidenav>
 
     <mat-sidenav-content class="app-shell__content">
-      <router-outlet />
+      <!-- FASE 34 (F33-014): the routed view is the page's main landmark. Without it no screen
+           had one, so assistive technology had no primary-content target and every screen
+           presented as undifferentiated generic containers. -->
+      <main class="app-shell__main">
+        <router-outlet />
+      </main>
     </mat-sidenav-content>
   </mat-sidenav-container>
 </div>

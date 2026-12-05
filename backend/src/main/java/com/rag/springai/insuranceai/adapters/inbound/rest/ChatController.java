@@ -10,6 +10,7 @@ import com.rag.springai.insuranceai.domain.shared.TraceId;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.slf4j.MDC;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -46,10 +47,12 @@ class ChatController {
                                     + "response - see grounding.status in the body"),
                     @ApiResponse(responseCode = "502", description = "The configured LLM provider rejected the "
                             + "request (invalid credentials, malformed request) - not retry-safe"),
+                    @ApiResponse(responseCode = "400",
+                            description = "The question is absent, blank, or longer than 2000 characters"),
                     @ApiResponse(responseCode = "503",
                             description = "A transient infrastructure failure (LLM timeout, retrieval outage) - "
                                     + "retrying later may succeed") })
-    ResponseEntity<RagAnswer> ask(@RequestBody ChatRequest request) {
+    ResponseEntity<RagAnswer> ask(@Valid @RequestBody ChatRequest request) {
         AskInsuranceKnowledgeCommand command = new AskInsuranceKnowledgeCommand(request.question(),
                 toRetrievalFilter(request.filters()), currentTraceId());
         RagAnswer answer = askInsuranceKnowledgeUseCase.ask(command);

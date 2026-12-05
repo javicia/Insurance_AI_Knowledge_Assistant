@@ -1,6 +1,6 @@
 <nav class="sidebar" aria-label="Primary">
   <ul class="sidebar__nav">
-    @for (item of navItems; track item.path) {
+    @for (item of navItems(); track item.path) {
       <li>
         <a
           class="sidebar__link"

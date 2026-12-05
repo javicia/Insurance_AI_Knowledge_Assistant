@@ -9,7 +9,11 @@
     (input)="value.set($any($event.target).value)"
     (keydown)="onKeydown($event)"
     aria-label="Ask a question"
+    [attr.maxlength]="maxLength"
   ></textarea>
+  @if (showsRemaining()) {
+    <span class="chat-composer__remaining" aria-live="polite">{{ remaining() }} characters left</span>
+  }
   <button
     type="button"
     mat-flat-button

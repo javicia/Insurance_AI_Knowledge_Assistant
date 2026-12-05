@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import os
 import subprocess
 import sys
 import time
@@ -341,7 +342,32 @@ def _unique_pdf(source: Path) -> Path:
 def ingestion_benchmark() -> dict:
     """Uploads freshly-generated PDFs and times the whole asynchronous path to EMBEDDED."""
     import urllib.request
-    base_url = CONFIG["topologies"]["waf"]["base_url"]
+    # FASE 34 (F33-008). This benchmark must no longer default to the production stack.
+    #
+    # It uploads five freshly generated PDFs per run and nothing ever removes them, so every run
+    # permanently enlarged the corpus the product answers from. Measured on the main database
+    # before this guard: 7 of 44 documents are named `Bench ...`, and they account for 376 of the
+    # 2.037 chunks - 18 % of the corpus - duplicating the content of the real documents. The FASE
+    # 33 audit saw the consequence in the UI directly: "Poliza General Auto" and "Bench
+    # poliza-general-auto" cited side by side, duplicates taking up to three of the eight citation
+    # slots that should have carried distinct evidence.
+    #
+    # Measuring the ingestion path is worth doing; writing the measurement's by-products into the
+    # corpus a user queries is the defect. An isolated stack has its own database and volume, so
+    # the same numbers are obtainable without touching the real corpus. The override exists for a
+    # deliberate decision, not as a default, and is named so nobody sets it by accident.
+    target = os.environ.get("INSURANCE_AI_BENCH_TOPOLOGY", "fase31-bge-m3")
+    accepted = os.environ.get("INSURANCE_AI_BENCH_ALLOW_MAIN_CORPUS") == "yes-i-accept-corpus-growth"
+    if target == "waf" and not accepted:
+        return {"benchmark": "ingestion",
+                "error": "NO MEDIDO - rehusado: esta prueba deja documentos permanentes en el "
+                         "corpus (F33-008). Usa INSURANCE_AI_BENCH_TOPOLOGY con una pila aislada, "
+                         "o acepta el coste explicitamente con "
+                         "INSURANCE_AI_BENCH_ALLOW_MAIN_CORPUS=yes-i-accept-corpus-growth."}
+    base_url = CONFIG["topologies"].get(target, {}).get("base_url")
+    if not base_url:
+        return {"benchmark": "ingestion",
+                "error": f"NO MEDIDO - la topologia '{target}' no tiene base_url configurada"}
     tokens = TokenProvider(CONFIG["auth"])
 
     sources = sorted((REPO_ROOT / "test-data" / "insurance" / "auto").rglob("*.pdf"))[:5]

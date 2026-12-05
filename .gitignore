@@ -34,3 +34,12 @@ build/
 
 ### Environment secrets ###
 .env
+# FASE 34: `.env` estaba cubierto pero sus variantes no. Un `.env.backup`, `.env.local` o
+# `.env.save` -exactamente lo que uno crea antes de editar un fichero con una clave dentro- era
+# commiteable. El patron cubre ahora cualquier sufijo, y `!.env.example` mantiene la plantilla
+# versionada porque no contiene secretos.
+.env.*
+!.env.example
+
+### FASE 34: respaldos locales de datos (no son secretos, pero no deben versionarse) ###
+backups/

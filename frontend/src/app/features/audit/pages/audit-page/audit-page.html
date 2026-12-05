@@ -6,7 +6,25 @@
         <p>Immutable execution log - every AI system request, whether grounded, blocked or failed.</p>
       </header>
 
-      @if (!loading() && records().length === 0) {
+      <!-- FASE 34 (F33-004): a failed load is never presented as an empty log. A 403 is an access
+           decision the user can do nothing about; anything else is worth retrying. -->
+      @if (loadError(); as error) {
+        @if (error.status === 403) {
+          <app-empty-state
+            icon="lock"
+            title="You do not have access to the audit log"
+            [description]="error.message"
+          />
+        } @else {
+          <app-empty-state
+            icon="error"
+            title="The audit log could not be loaded"
+            [description]="error.message"
+          >
+            <button type="button" mat-flat-button (click)="load()">Try again</button>
+          </app-empty-state>
+        }
+      } @else if (!loading() && records().length === 0) {
         <app-empty-state icon="fact_check" title="No audit records yet" />
       } @else {
         <table class="audit-table">
@@ -23,7 +41,8 @@
           <tbody>
             @for (record of records(); track trackById($index, record)) {
               <tr (click)="select(record)" tabindex="0" (keydown.enter)="select(record)">
-                <td>{{ record.timestamp }}</td>
+                <!-- FASE 34 (F33-017): the raw ISO instant with microseconds was unreadable. -->
+                <td>{{ record.timestamp | date: 'medium' }}</td>
                 <td><code>{{ record.traceId.slice(0, 8) }}…</code></td>
                 <td>{{ record.provider }}</td>
                 <td><app-status-badge [label]="record.outcome" [variant]="auditOutcomeVariant(record.outcome)" /></td>

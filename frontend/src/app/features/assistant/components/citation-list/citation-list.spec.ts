@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { CitationList } from './citation-list';
 import type { SourceReference } from '../../../../core/models/chat.model';
@@ -7,7 +8,12 @@ describe('CitationList', () => {
   let fixture: ComponentFixture<CitationList>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [CitationList] }).compileComponents();
+    // FASE 34 (F33-018): a citation card is a RouterLink to the cited document now, so rendering
+    // one needs a router.
+    await TestBed.configureTestingModule({
+      imports: [CitationList],
+      providers: [provideRouter([])],
+    }).compileComponents();
     fixture = TestBed.createComponent(CitationList);
   });
 

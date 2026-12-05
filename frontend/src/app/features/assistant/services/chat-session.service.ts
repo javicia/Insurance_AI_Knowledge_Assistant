@@ -12,6 +12,26 @@ function generateMessageId(): string {
 }
 
 /**
+ * FASE 34 (F33-018): answers arrived carrying the source PDF's own hard line wraps, so sentences
+ * broke mid-phrase at whatever column the original document happened to use, and the double spaces
+ * of justified text showed through.
+ *
+ * <p>Blank lines are kept while single newlines are not: a blank line is a deliberate paragraph
+ * break - a list, a sequence of steps - that the answer needs, whereas a lone newline inside a
+ * paragraph is a wrap artefact of the medium the text came from. Collapsing everything would
+ * destroy the structure of a genuinely multi-paragraph answer, which is exactly what a real
+ * generative model now produces.
+ */
+function normalizeAnswerWhitespace(text: string): string {
+  return text
+    .replace(/\r\n?/g, '\n')
+    .replace(/[ \t]*\n(?:[ \t]*\n)+[ \t]*/g, '\n\n')
+    .replace(/([^\n])[ \t]*\n[ \t]*([^\n])/g, '$1 $2')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+}
+
+/**
  * Owns the in-memory conversation state for the Assistant page (brief FASE 15 section 29:
  * signals + a local feature service, no NgRx). Conversations are never persisted to
  * localStorage/sessionStorage (brief section 15/30) - refreshing the page starts a new session,
@@ -62,7 +82,7 @@ export class ChatSessionService {
       id: generateMessageId(),
       role: 'assistant',
       kind: this.kindOf(answer),
-      text: answer.answer,
+      text: normalizeAnswerWhitespace(answer.answer),
       sources: answer.sources,
       traceId: answer.traceId,
       piiDetected: answer.piiDetected,

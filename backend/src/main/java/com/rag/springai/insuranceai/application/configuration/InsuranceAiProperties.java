@@ -230,8 +230,17 @@ public record InsuranceAiProperties(Rag rag, Security security, Governance gover
      * <p>{@code embeddingModel} is only meaningful for {@link EmbeddingProvider#OLLAMA}, where it
      * names the local model (e.g. {@code bge-m3:latest}). It is part of the embedding's
      * <em>identity</em>, not a cosmetic label - see {@code EmbeddingIdentity}.
+     *
+     * <p>{@code localOnly} (FASE 34) declares that this deployment must not reach a commercial
+     * provider at all, and makes {@code LocalOnlyModeConfiguration} reject anything non-local at
+     * startup. Ships {@code false} so no existing configuration changes meaning;
+     * {@code docker-compose.yml} turns it on. It exists because an <em>absent</em> variable was the
+     * failure: with {@code embedding-provider} unset the deployment inherited the {@code openai}
+     * default from {@code application.yaml} and made billable calls on every question - noticed
+     * only because the account had run out of credit.
      */
-    public record Ai(SupportedAiProvider provider, EmbeddingProvider embeddingProvider, String embeddingModel) {
+    public record Ai(SupportedAiProvider provider, EmbeddingProvider embeddingProvider, String embeddingModel,
+            boolean localOnly) {
         public Ai {
             Objects.requireNonNull(provider, "insurance-ai.ai.provider must be configured");
             Objects.requireNonNull(embeddingProvider,
@@ -289,6 +298,14 @@ public record InsuranceAiProperties(Rag rag, Security security, Governance gover
     public enum SupportedAiProvider {
         OPENAI,
         ANTHROPIC,
+        /**
+         * A chat model served locally by Ollama (FASE 34). Added because the deployment had no
+         * way to generate answers without a commercial API: the only non-paid option was
+         * {@link #FAKE}, whose "answers" are a fixed stub prefixed
+         * {@code [FAKE PROVIDER - not a real LLM call]} - which is what users were actually
+         * seeing (F33-001).
+         */
+        OLLAMA,
         FAKE
     }
 }

@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.security.oauth2.server.resource.autoconfigure.OAuth2ResourceServerProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.reactive.EnableWebFluxSecurity;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
 import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
@@ -42,6 +43,15 @@ public class GatewaySecurityConfiguration {
                 .authorizeExchange(exchanges -> exchanges
                         // The Docker healthcheck curls this with no Authorization header.
                         .pathMatchers("/actuator/health/**").permitAll()
+                        // FASE 34 (F33-003): the single health endpoint published to the edge,
+                        // rewritten onto the backend's own `/actuator/health`. Unauthenticated on
+                        // purpose, for two reasons. The backend already serves that endpoint
+                        // unauthenticated and `show-details: never` reduces its body to
+                        // `{"status":"UP"}`, so requiring a token here would protect nothing that
+                        // is not already public one hop away. And a liveness endpoint that needs a
+                        // token is unusable by the things that need it most - an uptime probe, a
+                        // load balancer, an operator with curl.
+                        .pathMatchers(HttpMethod.GET, "/api/health").permitAll()
                         .anyExchange().authenticated())
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> jwt.jwtDecoder(jwtDecoder)))
                 .build();

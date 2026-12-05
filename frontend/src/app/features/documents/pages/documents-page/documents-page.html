@@ -4,6 +4,45 @@
     <p>Upload insurance documentation and track its ingestion status.</p>
   </header>
 
+  <!-- FASE 34 (F33-018): arrived here from a citation. Shown above the upload form because it is
+       what the user came for. -->
+  @if (citedDocumentId()) {
+    <section class="documents-page__section">
+      <h2>Cited document</h2>
+      @if (citedDocument(); as cited) {
+        <table class="documents-page__table">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Type</th>
+              <th scope="col">Version</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{ cited.name }}</td>
+              <td>{{ cited.type }}</td>
+              <td>{{ latestVersionNumber(cited) }}</td>
+              <td>
+                <app-status-badge
+                  [label]="latestStatus(cited)"
+                  [variant]="documentStatusVariant(latestStatus(cited))"
+                />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      } @else if (citedDocumentError(); as error) {
+        <app-empty-state
+          [icon]="error.status === 403 ? 'lock' : 'error'"
+          title="The cited document could not be shown"
+          [description]="error.message"
+        />
+      }
+    </section>
+  }
+
   <section class="documents-page__section">
     <h2>Upload a document</h2>
     <app-document-upload [uploading]="tracker.uploading()" (uploadRequested)="onUploadRequested($event)" />

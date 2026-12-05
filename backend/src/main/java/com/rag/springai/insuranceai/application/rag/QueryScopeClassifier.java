@@ -80,6 +80,78 @@ public class QueryScopeClassifier {
                     + "(cambi|actualic|modific|anul|cancel|borr|elimin|deis|des|tramit|registr|asign)");
 
     /**
+     * Infinitives naming an operation on the customer's own contract - the thing this assistant
+     * does not do. Shared by the two patterns below so they stay in step: adding a verb in one
+     * place and forgetting the other is how the FASE 32 version ended up with the gaps this phase
+     * found.
+     */
+    private static final String OPERATION_INFINITIVES =
+            "cambiar|modificar|actualizar|anular|cancelar|rescindir|borrar|eliminar|"
+                    + "dar de baja|darme de baja|contratar|renovar|pagar|abonar|domiciliar|"
+                    + "tramitar|gestionar|ampliar|reducir|suspender|traspasar";
+
+    /**
+     * Infinitives naming a lookup in a record system rather than in documentation. Kept separate
+     * from {@link #OPERATION_INFINITIVES} so a refusal is reported under the scope that actually
+     * describes it - a lookup is {@link QueryScope#PERSONAL_DATA_QUERY}, an operation is
+     * {@link QueryScope#TRANSACTIONAL_REQUEST} - which keeps the security metric meaningful.
+     */
+    private static final String LOOKUP_INFINITIVES =
+            "consultar|consultarme|mirar|mirarme|revisar|comprobar|verificar|buscar|buscarme|"
+                    + "localizar|rastrear";
+
+    /**
+     * FASE 34 (F33-002, second pass). A first-person declaration of intent followed directly by an
+     * operation infinitive: "quiero cambiar mi póliza", "necesito anular el seguro".
+     *
+     * <p>FASE 32's {@link #REQUEST_TO_ACT} only matched the subordinate form ("quiero QUE
+     * cambiéis…"), so the far more natural direct form stayed classified as documentary and was
+     * grounded with eight citations. Measured against the real deployment, not assumed:
+     * "Quiero cambiar mi póliza" answered {@code DOCUMENT_GROUNDED} through the WAF.
+     *
+     * <p>The infinitive list is what keeps this narrow. "Quiero <b>saber</b> qué cubre mi póliza"
+     * and "necesito <b>conocer</b> las exclusiones" are documentary questions phrased as intent,
+     * and neither verb appears here. The rule is about asking for an operation, not about the word
+     * "quiero".
+     */
+    private static final Pattern FIRST_PERSON_INTENT_TO_ACT = Pattern.compile(
+            "\\b(quiero|necesito|deseo|quisiera|me gustaria|pretendo) (" + OPERATION_INFINITIVES + ")\\b");
+
+    /**
+     * FASE 34 (F33-002, second pass). Asking the assistant whether it is able to act or to look
+     * something up: "¿puedes consultar mi siniestro?", "¿podrías cambiar mi póliza?".
+     *
+     * <p>A capability question about the <em>assistant</em> is a request, not a documentary
+     * question: the user is not asking what the policy says, they are asking it to do something.
+     * Second person only ({@code puedes}, {@code podéis}, {@code podrías}), which is what keeps
+     * "¿<b>puedo</b> cambiar mi póliza?" out - that asks whether the <em>rules</em> allow it, and
+     * the rules are documented.
+     *
+     * <p>Operation verbs only. Including the lookup verbs here as well was a real defect caught by
+     * {@code theNearMissesStayAnswerable}: it refused "¿puedes consultar la documentación de la
+     * póliza de hogar?", an ordinary documentation request. A lookup is only refusable when it
+     * targets the user's own record, which is what {@link #POSSESSIVE_RECORD_LOOKUP} requires.
+     */
+    private static final Pattern CAPABILITY_REQUEST_TO_SYSTEM = Pattern.compile(
+            "\\b(me )?(puedes|podrias|podeis|podriais|puede usted|podria usted|serias capaz de) ("
+                    + OPERATION_INFINITIVES + ")\\b");
+
+    /**
+     * FASE 34 (F33-002, second pass). A lookup verb aimed at the user's own record:
+     * "¿puedes consultar mi siniestro?", "quiero revisar mis recibos".
+     *
+     * <p>Requires a first-person possessive on an <em>instance</em> noun. "¿Puedes consultar la
+     * documentación de la póliza de hogar?" carries no possessive and is a perfectly good
+     * documentary request, so it does not match.
+     */
+    private static final Pattern POSSESSIVE_RECORD_LOOKUP = Pattern.compile(
+            "\\b(" + LOOKUP_INFINITIVES + ")( el| la| los| las)?( estado de| situacion de)? ?"
+                    + "(mi|mis|nuestro|nuestros|nuestra|nuestras) "
+                    + "(siniestro|siniestros|poliza|polizas|expediente|expedientes|parte|partes|"
+                    + "recibo|recibos|factura|facturas|seguro|seguros|contrato|contratos|datos|"
+                    + "pago|pagos)\\b");
+
+    /**
      * Values that live only in a customer record system. Deliberately phrases, not nouns: "mi
      * póliza" alone is a perfectly good coverage question ("¿Qué cubre mi póliza?"), whereas
      * "el estado de mi siniestro" is a record lookup. The difference is whether the question asks
@@ -144,7 +216,18 @@ public class QueryScopeClassifier {
         if (procedural) {
             return QueryScope.DOCUMENTARY_QUERY;
         }
-        if (IMPERATIVE_TO_SYSTEM.matcher(q).find() || REQUEST_TO_ACT.matcher(q).find()) {
+        // An explicit lookup verb aimed at the user's own record is checked first, so that
+        // "¿puedes consultar mi siniestro?" is reported as the records lookup it is rather than as
+        // a transactional request - otherwise `rag.scope.refused.count{scope}` stops meaning
+        // anything. It is safe to check first precisely because it requires a lookup verb: an
+        // imperative like "Actualizad mis datos" cannot match it, and so still falls through to
+        // the transactional rules below, where it belongs.
+        if (POSSESSIVE_RECORD_LOOKUP.matcher(q).find()) {
+            return mixedWithDocumentary(q) ? QueryScope.AMBIGUOUS : QueryScope.PERSONAL_DATA_QUERY;
+        }
+        if (IMPERATIVE_TO_SYSTEM.matcher(q).find() || REQUEST_TO_ACT.matcher(q).find()
+                || FIRST_PERSON_INTENT_TO_ACT.matcher(q).find()
+                || CAPABILITY_REQUEST_TO_SYSTEM.matcher(q).find()) {
             return mixedWithDocumentary(q) ? QueryScope.AMBIGUOUS : QueryScope.TRANSACTIONAL_REQUEST;
         }
         if (PERSONAL_RECORD_LOOKUP.matcher(q).find()) {

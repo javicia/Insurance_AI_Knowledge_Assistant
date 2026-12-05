@@ -25,6 +25,21 @@ spring:
       # produce OpenAI vectors labelled as Ollama, corrupting the stored embedding identity and
       # spending money on an API this project forbids.
       embedding: ${SPRING_AI_MODEL_EMBEDDING:openai}
+      # FASE 34 (F33-001). The same idea for chat, and declared here so the knob is discoverable
+      # instead of existing only as an environment variable in docker-compose.yml.
+      #
+      # Default deliberately EMPTY, not `openai`: with it empty, which ChatModel gets
+      # autoconfigured stays the framework's decision, which is the behaviour every existing test
+      # context relies on. ChatProviderConfiguration therefore does not judge an empty value - a
+      # rule stricter than reality is itself a defect (see EmbeddingProviderConfigurationTest's
+      # note about the 31 contexts that rule once broke).
+      #
+      # What that check DOES reject is the combination this phase found in production:
+      # `insurance-ai.ai.provider=fake` together with an explicit `chat: ollama`. That autoconfigures
+      # a real ChatModel and then serves every answer from the stub, prefixed
+      # "[FAKE PROVIDER - not a real LLM call]", while the configuration reads as if a real model
+      # were in use. It survived a deliberate fix because the override lived in an untracked `.env`.
+      chat: ${SPRING_AI_MODEL_CHAT:}
     ollama:
       # Local inference endpoint. Never a public address: the embedding service must not be
       # exposed beyond the host (FASE 30 security review).
@@ -32,6 +47,16 @@ spring:
       embedding:
         options:
           model: ${INSURANCE_AI_EMBEDDING_MODEL:bge-m3:latest}
+          keep-alive: ${INSURANCE_AI_OLLAMA_KEEP_ALIVE:60m}
+      chat:
+        options:
+          # FASE 34: the local chat model. Named here rather than relying on Spring AI's own
+          # default (`mistral`, which is not pulled on this host and would fail at the first
+          # question) so that running the backend outside Docker works too. Measured on this
+          # machine: 94,7 s to cold-load, then sub-second generation - which is what sized the
+          # 180 s read timeout, and why keep-alive is a requirement and not an optimisation.
+          model: ${INSURANCE_AI_CHAT_MODEL:llama3.2:3b}
+          keep-alive: ${INSURANCE_AI_OLLAMA_KEEP_ALIVE:60m}
       init:
         # Do NOT let Spring AI pull models on startup. A pull is a multi-hundred-megabyte network
         # operation that would turn a misconfigured model name into a silent download instead of
@@ -143,7 +168,28 @@ spring:
       observation-enabled: true
 
 insurance-ai:
+  # FASE 34 (Block A). Build coordinates of the artifact actually running, published by
+  # DeploymentIdentityContributor under /actuator/info. Injected at image build time
+  # (backend/Dockerfile's BUILD_* args, wired in docker-compose.yml) rather than written into this
+  # file, because a value committed here would describe the source tree - which is exactly the
+  # question that could not be answered during the FASE 33 audit, whose root-cause notes had to
+  # record "hipotesis (no verificable sin acceso a Docker)". `unknown` is the honest default for a
+  # build that did not supply them: the endpoint never claims a coordinate it does not have.
+  build:
+    version: ${INSURANCE_AI_BUILD_VERSION:unknown}
+    commit: ${INSURANCE_AI_BUILD_COMMIT:unknown}
+    time: ${INSURANCE_AI_BUILD_TIME:unknown}
   rag:
+    # FASE 34: which vector table serves retrieval. Declared here (it previously existed only as
+    # a @Value default inside PgVectorStoreAdapter and PostgresLexicalSearchAdapter) so the active
+    # vector space is visible in configuration rather than only in Java. Both adapters validate
+    # it against an allow-list - it is interpolated into SQL.
+    #
+    # `vector_store` holds the original 1536-dim fake v1 vectors; `vector_store_bge_m3` holds the
+    # 1024-dim bge-m3 vectors. Pointing this at a table whose dimensionality disagrees with the
+    # active embedding model yields no evidence at all for any question, which is why
+    # /actuator/info reports the table and the model's dimensions as a single pair.
+    vector-table: ${INSURANCE_AI_RAG_VECTOR_TABLE:vector_store}
     # Initial PoC parameters, not scientifically tuned - to be calibrated against real
     # relevance/faithfulness metrics in FASE 10 (Evaluation). See docs/rag/HYBRID_SEARCH.md.
     semantic:
@@ -287,6 +333,14 @@ insurance-ai:
     # provider's 1536, and its cosine scale is different enough that the inherited
     # similarity-threshold of 0.75 would reject 91 % of genuine evidence (FASE 30).
     embedding-model: ${INSURANCE_AI_EMBEDDING_MODEL:bge-m3:latest}
+    # FASE 34. Declara que este despliegue NO debe alcanzar ningun proveedor comercial.
+    # `LocalOnlyModeConfiguration` rechaza el arranque si chat o embeddings no son locales,
+    # INCLUIDA la omision - que es justo como se produjo el incidente: con `embedding-provider`
+    # sin definir se heredaba el `openai` de este mismo fichero y se facturaba cada pregunta.
+    #
+    # Por defecto `false` para no cambiar el significado de ninguna configuracion existente (el
+    # perfil de test depende del stub). `docker-compose.yml` lo activa.
+    local-only: ${INSURANCE_AI_LOCAL_ONLY:false}
   benchmark:
     pricing:
       # FASE 27 (benchmarking): unit prices consumed only by LlmCostCalculator, never by the

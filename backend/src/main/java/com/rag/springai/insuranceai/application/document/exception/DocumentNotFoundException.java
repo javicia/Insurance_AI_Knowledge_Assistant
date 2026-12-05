@@ -1,6 +1,6 @@
 package com.rag.springai.insuranceai.application.document.exception;
 
-import com.rag.springai.insuranceai.application.shared.exception.ApplicationException;
+import com.rag.springai.insuranceai.application.shared.exception.ResourceNotFoundException;
 import com.rag.springai.insuranceai.domain.document.DocumentId;
 
 /**
@@ -8,7 +8,7 @@ import com.rag.springai.insuranceai.domain.document.DocumentId;
  * {@code Document}. A use-case orchestration failure, not a domain-rule violation - see
  * {@code ApplicationException}'s Javadoc.
  */
-public final class DocumentNotFoundException extends ApplicationException {
+public final class DocumentNotFoundException extends ResourceNotFoundException {
 
     public DocumentNotFoundException(DocumentId documentId) {
         super("DOCUMENT_NOT_FOUND", "No document found with id " + documentId);

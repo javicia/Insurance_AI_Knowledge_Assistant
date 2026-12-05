@@ -1,6 +1,7 @@
 package com.rag.springai.insuranceai.adapters.inbound.rest;
 
 import com.rag.springai.insuranceai.application.shared.exception.ApplicationException;
+import com.rag.springai.insuranceai.application.shared.exception.ResourceNotFoundException;
 import com.rag.springai.insuranceai.domain.shared.TraceId;
 import com.rag.springai.insuranceai.domain.shared.exception.DomainException;
 import com.rag.springai.insuranceai.domain.shared.exception.InfrastructureException;
@@ -141,6 +142,20 @@ class GlobalExceptionHandler {
     ResponseEntity<ErrorResponse> handleDomainException(DomainException exception) {
         log.warn("Domain rule violation: {}", exception.errorCode());
         return respond(HttpStatus.UNPROCESSABLE_ENTITY, exception.errorCode(), exception.getMessage());
+    }
+
+    /**
+     * FASE 34 (F33-017): must be declared before {@link #handleApplicationException} can claim it -
+     * Spring picks the most specific handler, and {@link ResourceNotFoundException} is a subtype.
+     * Asking for an id that does not exist is a {@code 404}; the generic application failure
+     * ("understood, but cannot be carried out") stays {@code 422}. The audit found
+     * {@code GET /api/evaluation/runs/{unknown-id}} answering 422, which a client cannot
+     * distinguish from a request it should retry differently.
+     */
+    @ExceptionHandler(ResourceNotFoundException.class)
+    ResponseEntity<ErrorResponse> handleResourceNotFoundException(ResourceNotFoundException exception) {
+        log.warn("Resource not found: {}", exception.errorCode());
+        return respond(HttpStatus.NOT_FOUND, exception.errorCode(), exception.getMessage());
     }
 
     @ExceptionHandler(ApplicationException.class)

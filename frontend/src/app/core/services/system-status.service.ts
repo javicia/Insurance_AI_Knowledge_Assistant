@@ -9,7 +9,7 @@ const HEALTH_POLL_INTERVAL_MS = 30_000;
 
 /**
  * Backs the header/sidebar "AI System status" indicator with the
- * real `GET /actuator/health` result, polled periodically - never a hardcoded "Operational"
+ * real `GET /api/health` result, polled periodically - never a hardcoded "Operational"
  * claim. The active provider is read once from the real Model Registry
  * (`GET /api/governance/ai-systems/{id}/models`) rather than invented.
  */

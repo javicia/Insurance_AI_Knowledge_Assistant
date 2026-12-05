@@ -1,0 +1,21 @@
+<div class="no-access-page">
+  <app-empty-state
+    icon="lock"
+    title="You do not have access to this screen"
+    description="This account's roles do not include the one this screen requires. Nothing is wrong with the system - the request would be refused by the server as well."
+  >
+    @if (available().length > 0) {
+      <p>What this account can open:</p>
+      <ul>
+        @for (section of available(); track section.path) {
+          <li><a [routerLink]="section.path">{{ section.label }}</a></li>
+        }
+      </ul>
+    } @else {
+      <p>
+        This account has none of the application's roles assigned. Ask an administrator to grant
+        one before continuing.
+      </p>
+    }
+  </app-empty-state>
+</div>
