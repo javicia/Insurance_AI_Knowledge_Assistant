@@ -32,7 +32,7 @@ import java.util.Objects;
 public record HybridRetrievalResult(DocumentChunkId chunkId, DocumentId documentId,
         DocumentVersionId documentVersionId, String content, ChunkMetadata metadata, Double semanticScore,
         Integer semanticRank, Double lexicalScore, Integer lexicalRank, Double lexicalTermCoverage,
-        double fusionScore, Double rerankerScore) {
+        Boolean lexicalQuestionHasCorpusAbsentTerm, double fusionScore, Double rerankerScore) {
 
     public HybridRetrievalResult {
         Objects.requireNonNull(chunkId, "chunkId must not be null");
@@ -45,7 +45,8 @@ public record HybridRetrievalResult(DocumentChunkId chunkId, DocumentId document
     /** Returns a copy with {@code rerankerScore} set - the only field {@code RerankerPort} may add. */
     public HybridRetrievalResult withRerankerScore(double newRerankerScore) {
         return new HybridRetrievalResult(chunkId, documentId, documentVersionId, content, metadata, semanticScore,
-                semanticRank, lexicalScore, lexicalRank, lexicalTermCoverage, fusionScore, newRerankerScore);
+                semanticRank, lexicalScore, lexicalRank, lexicalTermCoverage,
+                lexicalQuestionHasCorpusAbsentTerm, fusionScore, newRerankerScore);
     }
 
     public RetrievalSource source() {

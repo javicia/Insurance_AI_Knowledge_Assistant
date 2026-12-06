@@ -1,5 +1,8 @@
 package com.rag.springai.insuranceai.adapters.outbound.embeddings;
 
+import com.rag.springai.insuranceai.domain.rag.EmbeddingIdentity;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import com.rag.springai.insuranceai.domain.rag.EmbeddingModelDescriptor;
 import com.rag.springai.insuranceai.domain.rag.EmbeddingVector;
 import com.rag.springai.insuranceai.domain.rag.SimilarityMetric;
@@ -45,8 +48,18 @@ import java.util.Objects;
 @ConditionalOnProperty(prefix = "insurance-ai.ai", name = "embedding-provider", havingValue = "ollama")
 public class OllamaEmbeddingModelAdapter implements EmbeddingModelPort {
 
+    private static final Logger log = LoggerFactory.getLogger(OllamaEmbeddingModelAdapter.class);
+
     private final EmbeddingModel embeddingModel;
     private final String modelName;
+    private final String baseUrl;
+
+    /**
+     * The immutable content hash of the weights behind {@link #modelName} (FASE 34, bloque E).
+     * Resolved once at startup: it cannot change while the process runs, and asking Ollama on
+     * every call would put an HTTP round trip on the write path for a value that never moves.
+     */
+    private final String modelDigest;
     private final MeterRegistry meterRegistry;
 
     /**
@@ -59,11 +72,15 @@ public class OllamaEmbeddingModelAdapter implements EmbeddingModelPort {
     private final int dimensions;
 
     public OllamaEmbeddingModelAdapter(EmbeddingModel embeddingModel,
-            @Value("${insurance-ai.ai.embedding-model}") String modelName, MeterRegistry meterRegistry) {
+            @Value("${insurance-ai.ai.embedding-model}") String modelName,
+            @Value("${spring.ai.ollama.base-url:http://localhost:11434}") String baseUrl,
+            MeterRegistry meterRegistry) {
         this.embeddingModel = Objects.requireNonNull(embeddingModel, "embeddingModel must not be null");
         this.modelName = Objects.requireNonNull(modelName, "modelName must not be null");
+        this.baseUrl = Objects.requireNonNull(baseUrl, "baseUrl must not be null");
         this.meterRegistry = Objects.requireNonNull(meterRegistry, "meterRegistry must not be null");
         this.dimensions = resolveDimensions(embeddingModel, modelName);
+        this.modelDigest = resolveModelDigest();
     }
 
     /**
@@ -130,5 +147,60 @@ public class OllamaEmbeddingModelAdapter implements EmbeddingModelPort {
     @Override
     public EmbeddingModelDescriptor descriptor() {
         return new EmbeddingModelDescriptor("ollama", modelName, modelName, dimensions, SimilarityMetric.COSINE);
+    }
+
+    /**
+     * FASE 34 (bloque E). Reports the real digest, because the model <em>name</em> does not pin
+     * anything: {@code bge-m3:latest} is a mutable tag and an {@code ollama pull} can swap the
+     * weights behind it without changing the name, the dimension count, or anything else the
+     * descriptor records.
+     *
+     * <p>Normalization is reported as {@code none} because that is what this adapter does - it
+     * returns the model's output untouched. Claiming {@code l2} without normalizing would be worse
+     * than claiming nothing, since the whole point of the field is to make two vector spaces
+     * comparable or provably not.
+     */
+    @Override
+    public EmbeddingIdentity identity() {
+        return EmbeddingIdentity.of(descriptor(), modelDigest, EmbeddingIdentity.PREPROCESSING_V1,
+                EmbeddingIdentity.NORMALIZATION_NONE);
+    }
+
+    /**
+     * Asks Ollama's {@code /api/tags} for the digest of the configured model.
+     *
+     * <p>Deliberately NOT fail-fast, unlike {@link #resolveDimensions}. A missing dimension makes
+     * every write and query invalid, so starting without it is pointless. A missing digest only
+     * makes model drift <em>undetectable</em>, which is exactly the situation this project was
+     * already in - refusing to start over it would turn a new safety feature into an outage. The
+     * guard reports {@code unknown} as unverifiable instead.
+     */
+    private String resolveModelDigest() {
+        try {
+            java.net.http.HttpClient client = java.net.http.HttpClient.newBuilder()
+                    .connectTimeout(java.time.Duration.ofSeconds(5)).build();
+            java.net.http.HttpResponse<String> response = client.send(
+                    java.net.http.HttpRequest.newBuilder(java.net.URI.create(baseUrl + "/api/tags"))
+                            .timeout(java.time.Duration.ofSeconds(10)).GET().build(),
+                    java.net.http.HttpResponse.BodyHandlers.ofString());
+            com.fasterxml.jackson.databind.JsonNode models = new com.fasterxml.jackson.databind.ObjectMapper()
+                    .readTree(response.body()).path("models");
+            for (com.fasterxml.jackson.databind.JsonNode model : models) {
+                if (modelName.equals(model.path("name").asText())) {
+                    String digest = model.path("digest").asText("");
+                    if (!digest.isBlank()) {
+                        log.info("Embedding model digest resolved for {}: {}", modelName,
+                                digest.length() > 12 ? digest.substring(0, 12) + "..." : digest);
+                        return digest;
+                    }
+                }
+            }
+            log.warn("Ollama did not report a digest for '{}' - model drift will not be detectable", modelName);
+        }
+        catch (Exception e) {
+            log.warn("Could not read the embedding model digest from Ollama ({}): model drift will not be "
+                    + "detectable. This does not prevent startup.", e.getMessage());
+        }
+        return EmbeddingIdentity.UNKNOWN_DIGEST;
     }
 }

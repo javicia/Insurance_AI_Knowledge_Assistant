@@ -139,55 +139,120 @@ pertinentes.
 
 ## 5. Rollback
 
-### 5.1 Volver al estado anterior (configuración, sin perder datos)
+Esta sección se reescribió por completo al cerrar la FASE 34: la versión anterior contenía cuatro
+contradicciones reales, y un procedimiento de rollback con contradicciones es peor que no tenerlo,
+porque se ejecuta bajo presión y sin tiempo para dudar.
 
-El camino de vuelta es un cambio de variables y un reinicio, porque **los datos originales no se
-han tocado**:
+### 5.1 El rollback **no** pasa por `fake` (contradicción corregida)
 
-```bash
-INSURANCE_AI_PROVIDER=fake \
-INSURANCE_AI_EMBEDDING_PROVIDER=fake \
-SPRING_AI_MODEL_CHAT=none \
-SPRING_AI_MODEL_EMBEDDING=none \
-INSURANCE_AI_RAG_VECTOR_TABLE=vector_store \
-INSURANCE_AI_RAG_SEMANTIC_SIMILARITY_THRESHOLD=0.75 \
-  docker compose up -d --no-deps backend
-```
+La versión anterior proponía `INSURANCE_AI_PROVIDER=fake`. Eso es **incompatible** con
+`INSURANCE_AI_LOCAL_ONLY=true`, que el compose fija y que rechaza expresamente el stub: un
+despliegue que se declara local y real no puede estar respondiendo
+`[FAKE PROVIDER - not a real LLM call]`, que es exactamente el defecto F33-001.
 
-Los cuatro valores van juntos y no por separado: el umbral 0,65 está calibrado para la escala de
-coseno de bge-m3, y aplicarlo sobre los embeddings fake de 1.536 dimensiones mide algo distinto.
-Igual al revés: el 0,75 heredado rechazaría el 91 % de la evidencia real con bge-m3 (medido en FASE
-30).
+Seguir ese procedimiento habría dejado el backend sin arrancar, y quien lo ejecutara habría
+concluido que el rollback estaba roto.
 
-`SPRING_AI_MODEL_EMBEDDING=none` **no** es válido: `PgVectorStoreAutoConfiguration` exige un bean
-`EmbeddingModel` y el contexto no arranca sin él (31 contextos de test rotos al intentarlo en FASE
-31). Con `embedding-provider=fake`, `EmbeddingProviderConfiguration` acepta cualquier selección de
-Spring AI precisamente por eso, así que basta con dejar el selector como estaba.
-
-### 5.2 Volver a la imagen anterior
+**`fake` sigue existiendo y es legítimo, pero no como rollback de producción:** es el proveedor del
+perfil `test` y de un arranque local sin modelos. Para usarlo hay que desactivar explícitamente la
+postura local:
 
 ```bash
-docker images insurance-knowledge-assistant-backend   # elegir el id anterior
-docker tag <image-id> insurance-knowledge-assistant-backend:latest
-docker compose up -d --no-deps backend
+# Perfil de DESARROLLO sin Ollama. No es el rollback del despliegue principal.
+INSURANCE_AI_LOCAL_ONLY=false INSURANCE_AI_PROVIDER=fake INSURANCE_AI_EMBEDDING_PROVIDER=fake INSURANCE_AI_RAG_VECTOR_TABLE=vector_store INSURANCE_AI_RAG_SEMANTIC_SIMILARITY_THRESHOLD=0.75   docker compose up -d --no-deps backend
 ```
 
-### 5.3 Si se quiere limpiar los vectores nuevos
+Que haya que apagar `LOCAL_ONLY` a mano es la garantía funcionando: nadie cae en el stub por
+descuido, hay que pedirlo.
 
-```sql
-TRUNCATE vector_store_bge_m3;   -- no toca ningún dato original
+### 5.2 Rollback real del despliegue principal
+
+El camino de vuelta **no** cambia de proveedor, porque el proveedor local no es el problema del que
+se vuelve. Lo que se revierte es la **imagen** y, si hace falta, la **tabla de vectores**:
+
+```bash
+# 1. Volver a la imagen anterior por su ID (no por una etiqueta mutable, ver 5.4).
+docker compose up -d --no-deps backend   # con la imagen fijada, ver abajo
+
+# 2. Si además hay que volver al espacio vectorial anterior (1.536 dims, proveedor fake):
+#    requiere desactivar LOCAL_ONLY, porque ese espacio lo escribió el proveedor fake.
 ```
 
-Solo tiene sentido con el backend ya apuntando a `vector_store`. Reconstruirlos cuesta los ~8
-minutos del script.
+**Importante:** volver a `vector_store` exige también volver al proveedor `fake` y, por tanto,
+`LOCAL_ONLY=false`. Los dos espacios no son intercambiables entre proveedores — y desde la FASE 34
+`EmbeddingIdentityGuard` lo impide activamente: si se apunta a un espacio cuya identidad registrada
+no coincide con el proveedor en ejecución, **el backend no arranca** y dice exactamente qué campo
+difiere. Eso convierte un error silencioso de rollback en un fallo inmediato y legible.
 
-### 5.4 Lo que NO hay que hacer nunca aquí
+### 5.3 `SPRING_AI_MODEL_EMBEDDING=none` no es válido (contradicción corregida)
 
-- `docker compose down -v`, `docker volume prune`, `docker system prune`: destruirían los volúmenes
-  con nombre, y con ellos los 44 documentos y los 2.037 chunks.
-- `DELETE`/`UPDATE`/`TRUNCATE` sobre `vector_store`: es el estado al que se vuelve en un rollback.
-  Si deja de ser fiable, el rollback deja de existir.
-- Parar `ibmmq`, `ibtracer-*` u otros contenedores ajenos al proyecto.
+La versión anterior lo proponía y, unas líneas más abajo, afirmaba que impide arrancar el contexto.
+Lo segundo es lo cierto: `PgVectorStoreAutoConfiguration` exige un bean `EmbeddingModel` y sin él
+el contexto falla con *No qualifying bean of type EmbeddingModel* (31 contextos de test rotos al
+intentarlo en FASE 31).
+
+**La combinación válida con el proveedor fake es dejar el selector como esté:**
+
+| `insurance-ai.ai.embedding-provider` | `spring.ai.model.embedding` |
+|---|---|
+| `fake` | **cualquiera** (`openai`, `ollama`…) — el adaptador fake no inyecta `EmbeddingModel`, así que no puede desalinearse |
+| `ollama` | `ollama` (obligatorio) |
+| `openai` | `openai` (obligatorio) |
+
+`EmbeddingProviderConfiguration` verifica exactamente esto al arrancar, y
+`EmbeddingProviderConfigurationTest` fija la regla, incluido el caso de que `fake` acepte cualquier
+selección. No hay que poner `none` en ningún escenario.
+
+### 5.4 La imagen se fija por ID, nunca por `latest` (contradicción corregida)
+
+La versión anterior hacía `docker tag <image-id> …:latest`, lo que convierte el rollback en una
+operación sobre una etiqueta mutable: el siguiente `docker compose build` la sobrescribe y se
+pierde el punto de retorno.
+
+**Antes de desplegar, registrar el ID de la imagen que está funcionando:**
+
+```bash
+docker inspect insurance-ai-backend --format '{{.Image}}'          # el ID exacto en ejecución
+docker images --no-trunc --format '{{.ID}} {{.CreatedAt}}'   insurance-knowledge-assistant-backend                            # histórico disponible
+```
+
+Y para volver a él, fijar ese ID en el compose en lugar de reetiquetar:
+
+```yaml
+# docker-compose.override.yml, temporal y explícito
+services:
+  backend:
+    image: sha256:<id-exacto-de-la-imagen-anterior>
+```
+
+Lo que hay que registrar en cada despliegue, junto al ID: la **configuración efectiva** (la que
+`/actuator/info` devuelve) y la **versión de migración** aplicada (`flyway_schema_history`). Una
+imagen anterior con migraciones posteriores aplicadas no es un estado válido; ver 5.5.
+
+### 5.5 Compatibilidad de migraciones al volver atrás
+
+Las migraciones de esta fase son **aditivas** y por tanto compatibles con la imagen anterior:
+
+| Migración | Qué añade | ¿La imagen anterior arranca con ella aplicada? |
+|---|---|---|
+| V10 | `vector_store_bge_m3` | Sí: no la lee |
+| V11 | `excluded_document_versions` | Sí: no la lee (la exclusión dejaría de aplicarse) |
+| V12 | `embedding_identity` | Sí: no la lee (la verificación de identidad dejaría de aplicarse) |
+
+Es decir: se puede volver a una imagen anterior sin revertir el esquema. Lo que se pierde al hacerlo
+son las **garantías** nuevas (exclusión de sintéticos y verificación de identidad), no la capacidad
+de arrancar. Flyway nunca se revierte en este proyecto, y no hace falta.
+
+### 5.6 Nada de `TRUNCATE` en un procedimiento de rollback (contradicción corregida)
+
+La versión anterior sugería `TRUNCATE vector_store_bge_m3` como parte del rollback. **Se ha
+eliminado del procedimiento operativo.** Revertir configuración no requiere destruir vectores:
+basta apuntar `insurance-ai.rag.vector-table` al espacio anterior, que sigue intacto.
+
+Reconstruir un espacio vectorial es una operación **independiente, planificada y destructiva**, con
+su propio respaldo y su propia autorización — no un paso de un rollback que alguien ejecuta con el
+servicio caído. Si algún día hace falta, el procedimiento es: respaldar, crear una tabla **nueva**,
+poblarla, apuntar la configuración a ella y conservar la antigua hasta haber validado la nueva.
 
 ---
 

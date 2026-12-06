@@ -356,14 +356,25 @@ def ingestion_benchmark() -> dict:
     # corpus a user queries is the defect. An isolated stack has its own database and volume, so
     # the same numbers are obtainable without touching the real corpus. The override exists for a
     # deliberate decision, not as a default, and is named so nobody sets it by accident.
+    # FASE 34, cierre: la valvula de escape se ha ELIMINADO, no solo endurecido.
+    #
+    # La primera version de esta guarda permitia apuntar a `waf` con
+    # INSURANCE_AI_BENCH_ALLOW_MAIN_CORPUS=yes-i-accept-corpus-growth. Revisado al cerrar la fase:
+    # esa puerta no tiene ningun uso legitimo. El dano que causo -7 documentos sinteticos, 376
+    # chunks, 22,8 % de las citas, y un borrado que necesito autorizacion explicita del
+    # propietario, respaldo verificado y una transaccion revisada a mano- no se compensa con la
+    # comodidad de medir la ingesta contra la pila de produccion, que ademas es la peor pila donde
+    # medirla porque comparte recursos con los usuarios.
+    #
+    # Medir la ingesta sigue siendo posible y deseable: contra una topologia aislada, que es lo que
+    # el valor por defecto hace ahora.
     target = os.environ.get("INSURANCE_AI_BENCH_TOPOLOGY", "fase31-bge-m3")
-    accepted = os.environ.get("INSURANCE_AI_BENCH_ALLOW_MAIN_CORPUS") == "yes-i-accept-corpus-growth"
-    if target == "waf" and not accepted:
+    if target == "waf":
         return {"benchmark": "ingestion",
-                "error": "NO MEDIDO - rehusado: esta prueba deja documentos permanentes en el "
-                         "corpus (F33-008). Usa INSURANCE_AI_BENCH_TOPOLOGY con una pila aislada, "
-                         "o acepta el coste explicitamente con "
-                         "INSURANCE_AI_BENCH_ALLOW_MAIN_CORPUS=yes-i-accept-corpus-growth."}
+                "error": "NO MEDIDO - rehusado por diseno: esta prueba deja documentos permanentes "
+                         "en el corpus (F33-008), y la pila `waf` es la que consultan los usuarios. "
+                         "No existe override. Usa INSURANCE_AI_BENCH_TOPOLOGY con una pila aislada "
+                         "(p. ej. fase31-bge-m3), que tiene su propia base y su propio volumen."}
     base_url = CONFIG["topologies"].get(target, {}).get("base_url")
     if not base_url:
         return {"benchmark": "ingestion",

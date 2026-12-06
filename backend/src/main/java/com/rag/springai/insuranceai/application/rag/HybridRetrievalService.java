@@ -55,12 +55,13 @@ public class HybridRetrievalService {
     private final QueryExpander queryExpander;
     private final ContextSelector contextSelector;
     private final InsuranceAiProperties properties;
+    private final SufficientEvidencePolicy evidencePolicy;
     private final MeterRegistry meterRegistry;
 
     public HybridRetrievalService(EmbeddingModelPort embeddingModelPort, VectorSearchPort vectorSearchPort,
             LexicalSearchPort lexicalSearchPort, RerankerPort rerankerPort, ScoreFusion scoreFusion,
             QueryExpander queryExpander, ContextSelector contextSelector, InsuranceAiProperties properties,
-            MeterRegistry meterRegistry) {
+            SufficientEvidencePolicy evidencePolicy, MeterRegistry meterRegistry) {
         this.embeddingModelPort = Objects.requireNonNull(embeddingModelPort, "embeddingModelPort must not be null");
         this.vectorSearchPort = Objects.requireNonNull(vectorSearchPort, "vectorSearchPort must not be null");
         this.lexicalSearchPort = Objects.requireNonNull(lexicalSearchPort, "lexicalSearchPort must not be null");
@@ -69,6 +70,7 @@ public class HybridRetrievalService {
         this.queryExpander = Objects.requireNonNull(queryExpander, "queryExpander must not be null");
         this.contextSelector = Objects.requireNonNull(contextSelector, "contextSelector must not be null");
         this.properties = Objects.requireNonNull(properties, "properties must not be null");
+        this.evidencePolicy = Objects.requireNonNull(evidencePolicy, "evidencePolicy must not be null");
         this.meterRegistry = Objects.requireNonNull(meterRegistry, "meterRegistry must not be null");
     }
 
@@ -76,10 +78,16 @@ public class HybridRetrievalService {
      * Times the whole retrieval pipeline (query expansion through context selection) as {@code
      * rag.retrieval.latency}, tagged by {@code outcome} (brief FASE 11 section 55's "latency
      * (LLM/retrieval/embedding/Kafka)" requirement - see {@code docs/observability/OBSERVABILITY.md}).
-     * A single timer around the whole method, not one per stage: the per-stage candidate counts
-     * are already captured by {@link RetrievalDiagnostics}/AI Audit (FASE 9) - this metric answers
-     * "how long did retrieval take", not "which stage was slow", which would need per-stage
-     * instrumentation this PoC does not need yet.
+     * <p><b>FASE 34 (bloque I): per-stage timers added.</b> This Javadoc used to argue that
+     * "which stage was slow" needed instrumentation the PoC did not need yet. With a real local
+     * model that argument stopped holding: a question costs 15-50 s, and a single opaque
+     * {@code rag.retrieval.latency} cannot distinguish a slow embedding from a slow HNSW scan from
+     * a slow FTS query. There are now separate timers for the semantic search
+     * ({@code rag.retrieval.semantic.latency}), the lexical search
+     * ({@code rag.retrieval.lexical.latency}), RRF fusion ({@code rag.fusion.latency}) and context
+     * selection ({@code rag.context_selection.latency}), alongside the existing reranking and
+     * embedding timers. None of them carries a high-cardinality tag - no trace id, no question
+     * text, no user - because a metric with unbounded labels stops being a metric.
      */
     public HybridRetrievalOutcome retrieve(String question, RetrievalFilter filter) {
         Timer.Sample sample = Timer.start(meterRegistry);
@@ -108,13 +116,30 @@ public class HybridRetrievalService {
         CompletableFuture<BranchResult<RetrievedChunk>> semanticFuture = CompletableFuture
                 .supplyAsync(() -> {
                     EmbeddingVector questionEmbedding = embeddingModelPort.embed(question);
-                    return vectorSearchPort.search(questionEmbedding, config.semantic().topK(),
-                            config.semantic().similarityThreshold(), filter);
+                    // FASE 34 (bloque I): la busqueda vectorial por separado del embedding, que ya
+                    // tiene su propio timer en el adaptador. Sin esto, una consulta lenta no se
+                    // puede atribuir al modelo o al indice HNSW.
+                    Timer.Sample vectorSample = Timer.start(meterRegistry);
+                    try {
+                        return vectorSearchPort.search(questionEmbedding, config.semantic().topK(),
+                                config.semantic().similarityThreshold(), filter);
+                    }
+                    finally {
+                        vectorSample.stop(meterRegistry.timer("rag.retrieval.semantic.latency"));
+                    }
                 })
                 .handle((results, error) -> toBranchResult("semantic", results, error));
 
         CompletableFuture<BranchResult<LexicalSearchResult>> lexicalFuture = CompletableFuture
-                .supplyAsync(() -> lexicalSearchPort.search(lexicalQuery, config.lexical().topK(), filter))
+                .supplyAsync(() -> {
+                    Timer.Sample lexicalSample = Timer.start(meterRegistry);
+                    try {
+                        return lexicalSearchPort.search(lexicalQuery, config.lexical().topK(), filter);
+                    }
+                    finally {
+                        lexicalSample.stop(meterRegistry.timer("rag.retrieval.lexical.latency"));
+                    }
+                })
                 .handle((results, error) -> toBranchResult("lexical", results, error));
 
         BranchResult<RetrievedChunk> semantic = semanticFuture.join();
@@ -154,14 +179,22 @@ public class HybridRetrievalService {
                     semantic.succeeded() ? lexical.error() : semantic.error());
         }
 
+        Timer.Sample fusionSample = Timer.start(meterRegistry);
         List<HybridRetrievalResult> fused = scoreFusion.fuse(semanticResults, lexicalResults, config.hybrid().rrfK());
+        fusionSample.stop(meterRegistry.timer("rag.fusion.latency"));
         List<HybridRetrievalResult> candidatePool = fused.stream().limit(config.hybrid().candidatePoolSize()).toList();
 
         List<HybridRetrievalResult> ranked = (config.reranking().enabled() && !candidatePool.isEmpty())
                 ? rerank(question, candidatePool, config.hybrid().finalTopK())
                 : candidatePool.stream().limit(config.hybrid().finalTopK()).toList();
 
-        List<HybridRetrievalResult> finalCandidates = contextSelector.select(ranked, config.context().maxCharacters());
+        ranked = preserveEvidence(candidatePool, ranked);
+
+        Timer.Sample selectionSample = Timer.start(meterRegistry);
+        List<HybridRetrievalResult> finalCandidates = contextSelector.select(ranked,
+                config.context().maxCharacters());
+        selectionSample.stop(meterRegistry.timer("rag.context_selection.latency"));
+        finalCandidates = preserveEvidence(ranked, finalCandidates);
 
         RetrievalDiagnostics diagnostics = new RetrievalDiagnostics(outcome, semanticResults.size(),
                 lexicalResults.size(), fused.size(), ranked.size(), finalCandidates.size());
@@ -186,6 +219,46 @@ public class HybridRetrievalService {
      * when reranking is disabled or the candidate pool is empty: the stage did not run, and a
      * zero-duration sample would understate the real distribution rather than record its absence.
      */
+    /**
+     * Guarantees that a narrowing step never throws away the only evidence (FASE 34, FT-090).
+     *
+     * <p>Both narrowing steps in this method - the {@code final-top-k} cut and the context-budget
+     * selector - order by <b>relevance</b>: RRF score, reranker score, character budget. None of
+     * them asks whether a candidate constitutes grounding proof. So a candidate whose semantic
+     * similarity clears the threshold can be dropped for ranking below eight others, and the
+     * pipeline then answers {@code NO_ANSWER} with the proof still sitting in the pool it just
+     * discarded.
+     *
+     * <p>Measured on the real deployment for FT-090: fusion produced 9 candidates, the cut kept 8,
+     * and the dropped one was the only candidate at or above the 0,65 similarity bar (0,6778).
+     *
+     * <p><b>What this does, and what it deliberately does not do.</b> It swaps the weakest kept
+     * candidate for the strongest qualifying discarded one, so the result set keeps the same size.
+     * It does not raise {@code final-top-k} (that would send more context to the model on every
+     * single question to fix a handful), and it does not add a candidate that fails the evidence
+     * bar (that would be manufacturing grounding). When the kept set already contains evidence, or
+     * when the discarded set contains none, nothing changes at all - which is the overwhelmingly
+     * common case.
+     *
+     * <p>Applying it after <em>both</em> narrowing steps is what keeps the promise that the chunks
+     * used to decide grounding are exactly the chunks sent to the model and shown as citations.
+     */
+    private List<HybridRetrievalResult> preserveEvidence(List<HybridRetrievalResult> before,
+            List<HybridRetrievalResult> after) {
+        if (after.isEmpty() || after.size() == before.size() || evidencePolicy.anySufficient(after)) {
+            return after;
+        }
+        List<HybridRetrievalResult> discarded = before.stream().filter(candidate -> !after.contains(candidate))
+                .toList();
+        return evidencePolicy.strongestSufficient(discarded).map(rescued -> {
+            log.info("Evidence rescued from a narrowing step: a candidate clearing the evidence bar was "
+                    + "about to be discarded by relevance ranking (FT-090). Kept candidates: {}", after.size());
+            List<HybridRetrievalResult> preserved = new java.util.ArrayList<>(after);
+            preserved.set(preserved.size() - 1, rescued);
+            return List.copyOf(preserved);
+        }).orElse(after);
+    }
+
     private List<HybridRetrievalResult> rerank(String question, List<HybridRetrievalResult> candidatePool,
             int finalTopK) {
         Timer.Sample sample = Timer.start(meterRegistry);

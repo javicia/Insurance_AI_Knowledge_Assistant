@@ -69,7 +69,7 @@ class HybridRetrievalServiceTest {
                         new InsuranceAiProperties.Evaluation.Thresholds(1.0, 1.0, 0.75)));
         return new HybridRetrievalService(embeddingModelPort, vectorSearchPort, lexicalSearchPort, rerankerPort,
                 new ScoreFusion(), new QueryExpander(), new ContextSelector(), properties,
-                new SimpleMeterRegistry());
+                new SufficientEvidencePolicy(properties), new SimpleMeterRegistry());
     }
 
     private DocumentChunkId chunkId(String suffix) {
@@ -83,7 +83,56 @@ class HybridRetrievalServiceTest {
 
     private LexicalSearchResult lexicalResult(String suffix, double score) {
         return new LexicalSearchResult(chunkId(suffix), documentId, documentVersionId, "lexical content " + suffix,
-                ChunkMetadata.empty(), score, 4, 3);
+                ChunkMetadata.empty(), score, 4, 3, 0);
+    }
+
+
+    /** Mismo chunk pero en un documento propio: el ContextSelector topa a 3 por (documento, seccion). */
+    private RetrievedChunk semanticResultInOwnDocument(String suffix, double score) {
+        return new RetrievedChunk(chunkId(suffix), DocumentId.generate(), DocumentVersionId.generate(),
+                "semantic content " + suffix, ChunkMetadata.empty(), score);
+    }
+
+    private LexicalSearchResult lexicalResultInOwnDocument(String suffix, double score) {
+        return new LexicalSearchResult(chunkId(suffix), DocumentId.generate(), DocumentVersionId.generate(),
+                "lexical content " + suffix, ChunkMetadata.empty(), score, 4, 3, 0);
+    }
+
+
+    /**
+     * Servicio con el liston de evidencia de produccion (umbral semantico 0,75, min-rank 0,05,
+     * cobertura 0,60), no el permisivo del resto del harness. Imprescindible para los tests de
+     * FT-090: con minTermCoverage=0,0 cualquier ruido lexico calificaria como evidencia y la
+     * situacion que se quiere reproducir -un unico candidato valido- no podria construirse.
+     */
+    private HybridRetrievalService serviceWithRealisticEvidenceBar() {
+        InsuranceAiProperties.Rag rag = new InsuranceAiProperties.Rag(
+                new InsuranceAiProperties.Rag.Semantic(8, 0.75),
+                new InsuranceAiProperties.Rag.Lexical(8, 0.05, 0.60),
+                new InsuranceAiProperties.Rag.Hybrid(20, 8, 60.0),
+                new InsuranceAiProperties.Rag.Reranking(true),
+                new InsuranceAiProperties.Rag.QueryExpansion(false, 3),
+                new InsuranceAiProperties.Rag.Context(6000),
+                new InsuranceAiProperties.Rag.GeneralAiFallback(false, false,
+                        new java.math.BigDecimal("100"), new java.math.BigDecimal("1000"), 2000));
+        InsuranceAiProperties properties = new InsuranceAiProperties(rag,
+                new InsuranceAiProperties.Security(new InsuranceAiProperties.Security.PromptInjection(true),
+                        new InsuranceAiProperties.Security.Pii(true),
+                        new InsuranceAiProperties.Security.OAuth2("http://localhost:19999/realms/test")),
+                new InsuranceAiProperties.Governance(new InsuranceAiProperties.Governance.Audit(true)),
+                new InsuranceAiProperties.Ai(InsuranceAiProperties.SupportedAiProvider.FAKE,
+                        InsuranceAiProperties.EmbeddingProvider.FAKE, null, false),
+                new InsuranceAiProperties.Evaluation(
+                        new InsuranceAiProperties.Evaluation.Thresholds(1.0, 1.0, 0.75)));
+        return new HybridRetrievalService(embeddingModelPort, vectorSearchPort, lexicalSearchPort, rerankerPort,
+                new ScoreFusion(), new QueryExpander(), new ContextSelector(), properties,
+                new SufficientEvidencePolicy(properties), new SimpleMeterRegistry());
+    }
+
+    /** Coincidencia lexica que NO califica como evidencia: 1 de 4 lexemas = 0,25 < 0,60. */
+    private LexicalSearchResult weakLexicalResult(String suffix) {
+        return new LexicalSearchResult(chunkId(suffix), DocumentId.generate(), DocumentVersionId.generate(),
+                "lexical content " + suffix, ChunkMetadata.empty(), 5.0, 4, 1, 0);
     }
 
     @Test
@@ -255,5 +304,93 @@ class HybridRetrievalServiceTest {
 
         verify(lexicalSearchPort).search(queryCaptor.capture(), anyInt(), any());
         assertEquals("burst pipe damage", queryCaptor.getValue());
+    }
+
+    // --- FASE 34 (FT-090): la evidencia no puede perderse en un paso de estrechamiento ---
+
+    /**
+     * Reproduce FT-090 con su forma exacta, medida en el despliegue real: la fusion produjo 9
+     * candidatos, el corte a final-top-k se quedo con 8, y el UNICO candidato que superaba el
+     * umbral semantico (0,6778 frente a 0,65) era el descartado. El resultado era NO_ANSWER con
+     * la prueba dentro del grupo de candidatos que se acababa de tirar.
+     *
+     * <p>El umbral de este harness es 0,75, asi que el candidato que califica se construye por
+     * encima de ese valor; el defecto no depende del numero concreto sino de que RRF y el reranker
+     * ordenan por RELEVANCIA y no por "esto demuestra algo".
+     */
+    @Test
+    void doesNotDiscardTheOnlyQualifyingCandidateWhenCuttingToFinalTopK() {
+        when(embeddingModelPort.embed(any())).thenReturn(new EmbeddingVector(List.of(0.1f)));
+        // Un unico resultado semantico, por encima del umbral: es la unica evidencia que existe.
+        when(vectorSearchPort.search(any(), anyInt(), any(Double.class), any()))
+                .thenReturn(List.of(semanticResultInOwnDocument("evidence", 0.92)));
+        // Ocho resultados lexicos con rango alto pero SIN cobertura suficiente: ninguno califica
+        // como evidencia, igual que en el caso real.
+        List<LexicalSearchResult> lexical = new java.util.ArrayList<>();
+        for (int i = 0; i < 8; i++) {
+            lexical.add(weakLexicalResult("noise-" + i));
+        }
+        when(lexicalSearchPort.search(any(), anyInt(), any())).thenReturn(lexical);
+        // El reranker coloca el candidato semantico al final y devuelve solo los 8 primeros, que
+        // es exactamente lo que hace un reranker por relevancia cuando el chunk correcto no es el
+        // mas "parecido" superficialmente.
+        when(rerankerPort.rerank(any(), any(), anyInt())).thenAnswer(invocation -> {
+            List<HybridRetrievalResult> pool = invocation.getArgument(1);
+            List<HybridRetrievalResult> reordered = new java.util.ArrayList<>(pool);
+            reordered.sort((left, right) -> Boolean.compare(left.semanticScore() != null,
+                    right.semanticScore() != null));
+            return reordered.subList(0, Math.min(8, reordered.size()));
+        });
+
+        HybridRetrievalOutcome outcome = serviceWithRealisticEvidenceBar().retrieve("question", RetrievalFilter.none());
+
+        assertEquals(8, outcome.finalCandidates().size(), "el tamano del conjunto final no debe crecer");
+        assertTrue(outcome.finalCandidates().stream()
+                        .anyMatch(candidate -> candidate.semanticScore() != null
+                                && candidate.semanticScore() >= 0.75),
+                "se descarto el unico candidato que constituia evidencia (FT-090)");
+    }
+
+    /**
+     * El rescate no debe inventar evidencia. Si ningun candidato descartado califica, el conjunto
+     * final se queda exactamente como lo dejo el ranking: un NO_ANSWER legitimo sigue siendo
+     * NO_ANSWER.
+     */
+    @Test
+    void doesNotPromoteACandidateThatFailsTheEvidenceBar() {
+        when(embeddingModelPort.embed(any())).thenReturn(new EmbeddingVector(List.of(0.1f)));
+        when(vectorSearchPort.search(any(), anyInt(), any(Double.class), any())).thenReturn(List.of());
+        List<LexicalSearchResult> lexical = new java.util.ArrayList<>();
+        for (int i = 0; i < 12; i++) {
+            lexical.add(weakLexicalResult("weak-" + i));
+        }
+        when(lexicalSearchPort.search(any(), anyInt(), any())).thenReturn(lexical);
+        when(rerankerPort.rerank(any(), any(), anyInt()))
+                .thenAnswer(invocation -> ((List<HybridRetrievalResult>) invocation.getArgument(1))
+                        .subList(0, 8));
+
+        HybridRetrievalOutcome outcome = serviceWithRealisticEvidenceBar().retrieve("question", RetrievalFilter.none());
+
+        assertEquals(8, outcome.finalCandidates().size());
+        assertTrue(outcome.finalCandidates().stream().allMatch(c -> c.semanticScore() == null),
+                "no debe aparecer evidencia semantica donde no habia ninguna");
+    }
+
+    /**
+     * Cuando el conjunto que sobrevive ya contiene evidencia, el rescate no toca nada: el orden
+     * por relevancia manda, y esta es la situacion normal en la inmensa mayoria de preguntas.
+     */
+    @Test
+    void leavesTheRankingUntouchedWhenTheKeptSetAlreadyContainsEvidence() {
+        when(embeddingModelPort.embed(any())).thenReturn(new EmbeddingVector(List.of(0.1f)));
+        when(vectorSearchPort.search(any(), anyInt(), any(Double.class), any()))
+                .thenReturn(List.of(semanticResult("strong", 0.95)));
+        when(lexicalSearchPort.search(any(), anyInt(), any())).thenReturn(List.of(lexicalResult("b", 0.5)));
+        when(rerankerPort.rerank(any(), any(), anyInt())).thenAnswer(invocation -> invocation.getArgument(1));
+
+        HybridRetrievalOutcome outcome = serviceWithRealisticEvidenceBar().retrieve("question", RetrievalFilter.none());
+
+        assertEquals(2, outcome.finalCandidates().size());
+        assertEquals(chunkId("strong"), outcome.finalCandidates().get(0).chunkId());
     }
 }

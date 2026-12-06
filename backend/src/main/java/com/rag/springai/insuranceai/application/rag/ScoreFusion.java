@@ -55,6 +55,7 @@ public class ScoreFusion {
             candidate.lexicalScore = result.lexicalScore();
             candidate.lexicalRank = rank;
             candidate.lexicalTermCoverage = result.termCoverage();
+            candidate.lexicalQuestionHasCorpusAbsentTerm = result.questionMentionsSomethingAbsentFromTheCorpus();
         }
 
         List<HybridRetrievalResult> fused = new ArrayList<>();
@@ -63,7 +64,8 @@ public class ScoreFusion {
                     rrfK);
             fused.add(new HybridRetrievalResult(candidate.chunkId, candidate.documentId, candidate.documentVersionId,
                     candidate.content, candidate.metadata, candidate.semanticScore, candidate.semanticRank,
-                    candidate.lexicalScore, candidate.lexicalRank, candidate.lexicalTermCoverage, fusionScore, null));
+                    candidate.lexicalScore, candidate.lexicalRank, candidate.lexicalTermCoverage,
+                    candidate.lexicalQuestionHasCorpusAbsentTerm, fusionScore, null));
         }
 
         // Deterministic tie-break: equal fusionScore falls back to chunkId ordering rather than
@@ -90,6 +92,7 @@ public class ScoreFusion {
         private Double lexicalScore;
         private Integer lexicalRank;
         private Double lexicalTermCoverage;
+        private Boolean lexicalQuestionHasCorpusAbsentTerm;
 
         private Candidate(DocumentChunkId chunkId, DocumentId documentId, DocumentVersionId documentVersionId,
                 String content, ChunkMetadata metadata) {

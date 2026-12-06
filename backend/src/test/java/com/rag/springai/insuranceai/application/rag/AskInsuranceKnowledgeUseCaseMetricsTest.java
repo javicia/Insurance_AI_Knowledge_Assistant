@@ -70,7 +70,7 @@ class AskInsuranceKnowledgeUseCaseMetricsTest {
     private final AskInsuranceKnowledgeUseCase useCase = new AskInsuranceKnowledgeUseCase(hybridRetrievalService,
             llmProvider, documentRepository, properties(), inputGuardService, promptRepository, auditService,
             meterRegistry, securityEventLogger,
-            new GeneralAiFallbackPolicy(properties()), new GeneralAiBudgetLedger(properties(), com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference(), java.time.Clock.systemDefaultZone()), new com.rag.springai.insuranceai.application.benchmark.LlmCostCalculator(com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference()), new QueryScopeClassifier());
+            new GeneralAiFallbackPolicy(properties()), new GeneralAiBudgetLedger(properties(), com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference(), java.time.Clock.systemDefaultZone()), new com.rag.springai.insuranceai.application.benchmark.LlmCostCalculator(com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference()), new QueryScopeClassifier(), new SufficientEvidencePolicy(properties()));
 
     @BeforeEach
     void stubGuardsAsClean() {
@@ -114,7 +114,8 @@ class AskInsuranceKnowledgeUseCaseMetricsTest {
         DocumentChunk chunk = DocumentChunk.create(document.id(), version.id(), new ChunkIndex(0),
                 new ChunkContent("Water damage is covered."), new ChunkMetadata(37, null, "7.2", 1));
         HybridRetrievalResult candidate = new HybridRetrievalResult(chunk.id(), chunk.documentId(),
-                chunk.documentVersionId(), chunk.content().value(), chunk.metadata(), 0.9, 1, null, null, null, 0.5, null);
+                chunk.documentVersionId(), chunk.content().value(), chunk.metadata(), 0.9, 1, null, null, null,
+                null, 0.5, null);
         return new HybridRetrievalOutcome(List.of(candidate),
                 new RetrievalDiagnostics(RetrievalOutcome.HYBRID, 1, 0, 1, 1, 1));
     }

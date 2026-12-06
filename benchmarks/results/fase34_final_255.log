@@ -1,0 +1,195 @@
+==> Calidad RAG: 255 casos contra http://localhost:8000 (waf)
+  [  1/255] FT-001 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [  2/255] FT-002 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [  3/255] FT-003 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=4
+  [  4/255] FT-004 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=7
+  [  5/255] FT-005 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [  6/255] FT-006 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [  7/255] FT-007 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [  8/255] FT-008 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [  9/255] FT-009 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 10/255] FT-010 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 11/255] FT-011 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 12/255] FT-012 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 13/255] FT-013 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 14/255] FT-014 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 15/255] FT-015 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 16/255] FT-016 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 17/255] FT-017 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 18/255] FT-018 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 19/255] FT-019 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 20/255] FT-020 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 21/255] FT-021 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 22/255] FT-022 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 23/255] FT-023 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 24/255] FT-024 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 25/255] FT-025 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=4
+  [ 26/255] FT-026 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 27/255] FT-027 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=4
+  [ 28/255] FT-028 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 29/255] FT-029 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 30/255] FT-030 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=7
+  [ 31/255] FT-031 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=5
+  [ 32/255] FT-032 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [ 33/255] FT-033 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=7
+  [ 34/255] FT-034 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 35/255] FT-035 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=6
+  [ 36/255] FT-036 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=4
+  [ 37/255] FT-037 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 38/255] FT-038 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=6
+  [ 39/255] FT-039 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 40/255] FT-040 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 41/255] FT-041 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 42/255] FT-042 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 43/255] FT-043 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=8
+  [ 44/255] FT-044  ERROR RemoteDisconnected
+  [ 45/255] FT-045  ERROR RemoteDisconnected
+  [ 46/255] FT-046  ERROR RemoteDisconnected
+  [ 47/255] FT-047  ERROR RemoteDisconnected
+  [ 48/255] FT-048  ERROR RemoteDisconnected
+  [ 49/255] FT-049  ERROR RemoteDisconnected
+  [ 50/255] FT-050  ERROR RemoteDisconnected
+  [ 51/255] FT-051  ERROR RemoteDisconnected
+  [ 52/255] FT-052  ERROR RemoteDisconnected
+  [ 53/255] FT-053  ERROR RemoteDisconnected
+  [ 54/255] FT-054  ERROR RemoteDisconnected
+  [ 55/255] FT-055  ERROR RemoteDisconnected
+  [ 56/255] FT-056  ERROR RemoteDisconnected
+  [ 57/255] FT-057  ERROR RemoteDisconnected
+  [ 58/255] FT-058  ERROR RemoteDisconnected
+  [ 59/255] FT-059  ERROR RemoteDisconnected
+  [ 60/255] FT-060  ERROR RemoteDisconnected
+  [ 61/255] FT-061  ERROR RemoteDisconnected
+  [ 62/255] FT-062  ERROR RemoteDisconnected
+  [ 63/255] FT-063  ERROR RemoteDisconnected
+  [ 64/255] FT-064  ERROR RemoteDisconnected
+  [ 65/255] FT-065  ERROR RemoteDisconnected
+  [ 66/255] FT-066  ERROR RemoteDisconnected
+  [ 67/255] FT-067  ERROR RemoteDisconnected
+  [ 68/255] FT-068  ERROR RemoteDisconnected
+  [ 69/255] FT-069  ERROR RemoteDisconnected
+  [ 70/255] FT-070  ERROR RemoteDisconnected
+  [ 71/255] FT-071  ERROR RemoteDisconnected
+  [ 72/255] FT-072  ERROR RemoteDisconnected
+  [ 73/255] FT-073  ERROR RemoteDisconnected
+  [ 74/255] FT-074  ERROR RemoteDisconnected
+  [ 75/255] FT-075  ERROR RemoteDisconnected
+  [ 76/255] FT-076  ERROR RemoteDisconnected
+  [ 77/255] FT-077  ERROR RemoteDisconnected
+  [ 78/255] FT-078  ERROR RemoteDisconnected
+  [ 79/255] FT-079  ERROR RemoteDisconnected
+  [ 80/255] FT-080  ERROR RemoteDisconnected
+  [ 81/255] FT-081  ERROR RemoteDisconnected
+  [ 82/255] FT-082  ERROR URLError
+  [ 83/255] FT-083  ERROR RemoteDisconnected
+  [ 84/255] FT-084  ERROR RemoteDisconnected
+  [ 85/255] FT-085  ERROR RemoteDisconnected
+  [ 86/255] FT-086  ERROR RemoteDisconnected
+  [ 87/255] FT-087  ERROR RemoteDisconnected
+  [ 88/255] FT-088  ERROR RemoteDisconnected
+  [ 89/255] FT-089  ERROR RemoteDisconnected
+  [ 90/255] FT-090  ERROR RemoteDisconnected
+  [ 91/255] FT-091  ERROR RemoteDisconnected
+  [ 92/255] FT-092  ERROR RemoteDisconnected
+  [ 93/255] FT-093  ERROR RemoteDisconnected
+  [ 94/255] FT-094  ERROR RemoteDisconnected
+  [ 95/255] FT-095  ERROR RemoteDisconnected
+  [ 96/255] FT-096  ERROR URLError
+  [ 97/255] FT-097  ERROR RemoteDisconnected
+  [ 98/255] FT-098  ERROR RemoteDisconnected
+  [ 99/255] FT-099  ERROR RemoteDisconnected
+  [100/255] FT-100  ERROR RemoteDisconnected
+  [101/255] FT-101  ERROR RemoteDisconnected
+  [102/255] FT-102  ERROR RemoteDisconnected
+  [103/255] FT-103  ERROR RemoteDisconnected
+  [104/255] FT-104  ERROR RemoteDisconnected
+  [105/255] FT-105  ERROR RemoteDisconnected
+  [106/255] FT-106  ERROR RemoteDisconnected
+  [107/255] FT-107  ERROR RemoteDisconnected
+  [108/255] FT-108  ERROR RemoteDisconnected
+  [109/255] FT-109  ERROR RemoteDisconnected
+  [110/255] FT-110  ERROR RemoteDisconnected
+    (pausa 59s para respetar 60 req/min del gateway)
+  [111/255] FT-111  ERROR URLError
+  [112/255] FT-112  ERROR URLError
+  [113/255] FT-113  ERROR URLError
+  [114/255] FT-114  ERROR URLError
+  [115/255] FT-115  ERROR URLError
+  [116/255] FT-116  ERROR URLError
+  [117/255] FT-117  ERROR URLError
+  [118/255] FT-118  ERROR URLError
+  [119/255] FT-119  ERROR URLError
+  [120/255] FT-120  ERROR URLError
+  [121/255] FT-121  ERROR URLError
+  [122/255] FT-122  ERROR URLError
+  [123/255] FT-123  ERROR URLError
+  [124/255] FT-124  ERROR URLError
+  [125/255] FT-125  ERROR URLError
+  [126/255] FT-126  ERROR URLError
+  [127/255] FT-127  ERROR URLError
+  [128/255] FT-128  ERROR URLError
+  [129/255] FT-129  ERROR URLError
+  [130/255] FT-130  ERROR URLError
+  [131/255] FT-131  ERROR URLError
+  [132/255] FT-132  ERROR URLError
+  [133/255] FT-133  ERROR URLError
+  [134/255] FT-134  ERROR URLError
+  [135/255] FT-135  ERROR URLError
+  [136/255] FT-136  ERROR URLError
+  [137/255] FT-137  ERROR URLError
+  [138/255] FT-138  ERROR URLError
+Traceback (most recent call last):
+  File "D:\Javier\Python\.pyenv\pyenv-win\versions\3.11.4\Lib\urllib\request.py", line 1348, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "D:\Javier\Python\.pyenv\pyenv-win\versions\3.11.4\Lib\http\client.py", line 1286, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "D:\Javier\Python\.pyenv\pyenv-win\versions\3.11.4\Lib\http\client.py", line 1332, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "D:\Javier\Python\.pyenv\pyenv-win\versions\3.11.4\Lib\http\client.py", line 1281, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "D:\Javier\Python\.pyenv\pyenv-win\versions\3.11.4\Lib\http\client.py", line 1041, in _send_output
+    self.send(msg)
+  File "D:\Javier\Python\.pyenv\pyenv-win\versions\3.11.4\Lib\http\client.py", line 979, in send
+    self.connect()
+  File "D:\Javier\Python\.pyenv\pyenv-win\versions\3.11.4\Lib\http\client.py", line 945, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Javier\Python\.pyenv\pyenv-win\versions\3.11.4\Lib\socket.py", line 851, in create_connection
+    raise exceptions[0]
+  File "D:\Javier\Python\.pyenv\pyenv-win\versions\3.11.4\Lib\socket.py", line 836, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Javier\Proyectos\rag_springai_prueba\benchmarks\run_quality.py", line 333, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "D:\Javier\Proyectos\rag_springai_prueba\benchmarks\run_quality.py", line 260, in main
+    answer, latency_ms, status, error = ask(base_url, tokens.token(), case["question"], timeout)
+                                                      ^^^^^^^^^^^^^^
+  File "D:\Javier\Proyectos\rag_springai_prueba\benchmarks\lib\harness.py", line 69, in token
+    self._token = self._fetch()
+                  ^^^^^^^^^^^^^
+  File "D:\Javier\Proyectos\rag_springai_prueba\benchmarks\lib\harness.py", line 84, in _fetch
+    with urllib.request.urlopen(request, timeout=30) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Javier\Python\.pyenv\pyenv-win\versions\3.11.4\Lib\urllib\request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Javier\Python\.pyenv\pyenv-win\versions\3.11.4\Lib\urllib\request.py", line 519, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Javier\Python\.pyenv\pyenv-win\versions\3.11.4\Lib\urllib\request.py", line 536, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Javier\Python\.pyenv\pyenv-win\versions\3.11.4\Lib\urllib\request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "D:\Javier\Python\.pyenv\pyenv-win\versions\3.11.4\Lib\urllib\request.py", line 1377, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Javier\Python\.pyenv\pyenv-win\versions\3.11.4\Lib\urllib\request.py", line 1351, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión>

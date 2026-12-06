@@ -82,7 +82,7 @@ class AskInsuranceKnowledgeUseCaseTest {
 
     private final AskInsuranceKnowledgeUseCase useCase = new AskInsuranceKnowledgeUseCase(hybridRetrievalService,
             llmProvider, documentRepository, properties, inputGuardService, promptRepository, auditService,
-            meterRegistry, securityEventLogger, new GeneralAiFallbackPolicy(properties), new GeneralAiBudgetLedger(properties, com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference(), java.time.Clock.systemDefaultZone()), new com.rag.springai.insuranceai.application.benchmark.LlmCostCalculator(com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference()), new QueryScopeClassifier());
+            meterRegistry, securityEventLogger, new GeneralAiFallbackPolicy(properties), new GeneralAiBudgetLedger(properties, com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference(), java.time.Clock.systemDefaultZone()), new com.rag.springai.insuranceai.application.benchmark.LlmCostCalculator(com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference()), new QueryScopeClassifier(), new SufficientEvidencePolicy(properties));
 
     @BeforeEach
     void stubGuardsAsClean() {
@@ -149,14 +149,14 @@ class AskInsuranceKnowledgeUseCaseTest {
         Integer semanticRank = semanticScore != null ? 1 : null;
         Integer lexicalRank = lexicalScore != null ? 1 : null;
         return new HybridRetrievalResult(chunk.id(), chunk.documentId(), chunk.documentVersionId(), content,
-                chunk.metadata(), semanticScore, semanticRank, lexicalScore, lexicalRank, lexicalTermCoverage, 0.5,
-                null);
+                chunk.metadata(), semanticScore, semanticRank, lexicalScore, lexicalRank, lexicalTermCoverage,
+                null, 0.5, null);
     }
 
     private AskInsuranceKnowledgeUseCase useCaseWithProperties(InsuranceAiProperties props) {
         return new AskInsuranceKnowledgeUseCase(hybridRetrievalService, llmProvider, documentRepository, props,
                 inputGuardService, promptRepository, auditService, meterRegistry, securityEventLogger,
-                new GeneralAiFallbackPolicy(props), new GeneralAiBudgetLedger(props, com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference(), java.time.Clock.systemDefaultZone()), new com.rag.springai.insuranceai.application.benchmark.LlmCostCalculator(com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference()), new QueryScopeClassifier());
+                new GeneralAiFallbackPolicy(props), new GeneralAiBudgetLedger(props, com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference(), java.time.Clock.systemDefaultZone()), new com.rag.springai.insuranceai.application.benchmark.LlmCostCalculator(com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference()), new QueryScopeClassifier(), new SufficientEvidencePolicy(props));
     }
 
     private HybridRetrievalOutcome outcomeOf(RetrievalOutcome retrievalOutcome, HybridRetrievalResult... candidates) {

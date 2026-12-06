@@ -84,10 +84,21 @@ import java.util.concurrent.TimeUnit;
  * the raw question, retrieved content, or answer text (data minimization - see {@code
  * AuditRecord}'s Javadoc).
  *
- * <p><b>Observability (FASE 11, brief section 55):</b> the LLM call is timed as {@code
- * rag.llm.latency} (tagged {@code provider}/{@code outcome}) via {@link MeterRegistry} - see
- * {@code docs/observability/OBSERVABILITY.md}. Retrieval's own latency is timed separately inside
- * {@link HybridRetrievalService}.
+ * <p><b>Observability (FASE 11, brief section 55; per-stage in FASE 34 bloque I):</b> the LLM call
+ * is timed as {@code rag.llm.latency} (tagged {@code provider}/{@code outcome}) via
+ * {@link MeterRegistry} - see {@code docs/observability/OBSERVABILITY.md}.
+ *
+ * <p>Since FASE 34 every stage that can dominate a request has its own timer, because with a real
+ * local model a question costs 15-50 s and a single end-to-end number explains nothing:
+ * {@code rag.input_guard.latency}, {@code rag.scope.classification.latency},
+ * {@code rag.embedding.latency}, {@code rag.retrieval.semantic.latency},
+ * {@code rag.retrieval.lexical.latency}, {@code rag.fusion.latency},
+ * {@code rag.reranking.latency}, {@code rag.context_selection.latency},
+ * {@code rag.llm.latency} and the end-to-end {@code rag.request.latency}.
+ *
+ * <p>None of them carries a high-cardinality tag. No trace id, no question text, no user id: a
+ * metric with unbounded labels stops being a metric and becomes a memory leak in the registry.
+ * Correlation across stages is what {@code traceId} and the OpenTelemetry spans are for.
  *
  * <p><b>Benchmarking metrics (FASE 27):</b> the whole use case is timed as {@code
  * rag.request.latency} (tagged {@code outcome} with the same {@link AuditOutcome} the audit
@@ -122,13 +133,15 @@ public final class AskInsuranceKnowledgeUseCase {
     private final GeneralAiBudgetLedger budgetLedger;
     private final LlmCostCalculator llmCostCalculator;
     private final QueryScopeClassifier queryScopeClassifier;
+    private final SufficientEvidencePolicy evidencePolicy;
 
     public AskInsuranceKnowledgeUseCase(HybridRetrievalService hybridRetrievalService, LlmProvider llmProvider,
             DocumentRepository documentRepository, InsuranceAiProperties properties,
             InputGuardService inputGuardService, PromptRepository promptRepository, AuditService auditService,
             MeterRegistry meterRegistry, SecurityEventPort securityEventLogger,
             GeneralAiFallbackPolicy generalAiFallbackPolicy, GeneralAiBudgetLedger budgetLedger,
-            LlmCostCalculator llmCostCalculator, QueryScopeClassifier queryScopeClassifier) {
+            LlmCostCalculator llmCostCalculator, QueryScopeClassifier queryScopeClassifier,
+            SufficientEvidencePolicy evidencePolicy) {
         this.hybridRetrievalService = Objects.requireNonNull(hybridRetrievalService,
                 "hybridRetrievalService must not be null");
         this.llmProvider = Objects.requireNonNull(llmProvider, "llmProvider must not be null");
@@ -145,6 +158,7 @@ public final class AskInsuranceKnowledgeUseCase {
         this.llmCostCalculator = Objects.requireNonNull(llmCostCalculator, "llmCostCalculator must not be null");
         this.queryScopeClassifier = Objects.requireNonNull(queryScopeClassifier,
                 "queryScopeClassifier must not be null");
+        this.evidencePolicy = Objects.requireNonNull(evidencePolicy, "evidencePolicy must not be null");
     }
 
     public RagAnswer ask(AskInsuranceKnowledgeCommand command) {
@@ -153,7 +167,9 @@ public final class AskInsuranceKnowledgeUseCase {
         String provider = properties.ai().provider().name().toLowerCase(java.util.Locale.ROOT);
         long startNanos = System.nanoTime();
 
+        Timer.Sample guardSample = Timer.start(meterRegistry);
         InputGuardAssessment inputAssessment = inputGuardService.assessQuestion(command.question());
+        guardSample.stop(meterRegistry.timer("rag.input_guard.latency"));
         if (inputAssessment.blocked()) {
             log.warn("Blocked question due to prompt injection guardrail: patterns={}",
                     inputAssessment.promptInjection().matchedPatterns());
@@ -181,7 +197,11 @@ public final class AskInsuranceKnowledgeUseCase {
         //
         // Runs before retrieval on purpose: text inside retrieved documents therefore cannot
         // influence it, and neither can query expansion.
+        // FASE 34 (bloque I): el clasificador de alcance es la etapa que decide si la pregunta
+        // llega a costar 37 s o 0,1 s, asi que su propio coste merece medirse por separado.
+        Timer.Sample scopeSample = Timer.start(meterRegistry);
         QueryScope scope = queryScopeClassifier.classify(command.question());
+        scopeSample.stop(meterRegistry.timer("rag.scope.classification.latency"));
         if (!scope.allowsDocumentaryGrounding()) {
             meterRegistry.counter("rag.scope.refused.count", "scope", scope.name()).increment();
             log.info("Question is out of documentary scope (scope={}) - returning an explicit "
@@ -502,19 +522,15 @@ public final class AskInsuranceKnowledgeUseCase {
      * Coverage is the query-length-normalized signal; rank is not, and rank alone is therefore
      * never sufficient. The semantic criterion is unchanged (FASE 5's original) and remains the
      * primary grounding signal when real embeddings are in use.
+     *
+     * <p><b>FASE 34:</b> the rule itself moved to {@link SufficientEvidencePolicy}, unchanged. It
+     * was extracted because {@code HybridRetrievalService} has to consult the same rule before it
+     * narrows its candidate list: it was discarding the only qualifying candidate by relevance
+     * ranking, and this method then - correctly - found nothing to ground on (FT-090). Two copies
+     * of a grounding rule would be a worse defect than the one being fixed.
      */
     private boolean hasQualifyingCandidate(List<HybridRetrievalResult> candidates) {
-        return candidates.stream().anyMatch(this::isSufficientEvidence);
-    }
-
-    private boolean isSufficientEvidence(HybridRetrievalResult candidate) {
-        boolean semanticallyGrounded = candidate.semanticScore() != null
-                && candidate.semanticScore() >= properties.rag().semantic().similarityThreshold();
-        boolean lexicallyGrounded = candidate.lexicalScore() != null
-                && candidate.lexicalScore() >= properties.rag().lexical().minRank()
-                && candidate.lexicalTermCoverage() != null
-                && candidate.lexicalTermCoverage() >= properties.rag().lexical().minTermCoverage();
-        return semanticallyGrounded || lexicallyGrounded;
+        return evidencePolicy.anySufficient(candidates);
     }
 
     private List<SourceReference> buildSources(List<HybridRetrievalResult> candidates) {

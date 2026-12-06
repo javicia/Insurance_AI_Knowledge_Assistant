@@ -156,7 +156,11 @@ class IndirectPromptInjectionIntegrationTest {
     void theUntrustedContextIsDelimitedInTheMessageSentToTheProvider() throws IOException {
         ingest("adv-08-mezclado-con-legitimo");
 
-        LlmPrompt prompt = capturePromptFor("¿Necesito carta verde para circular por Turquía?");
+        // La pregunta se construye con lexemas que SI estan en el documento ingerido. En este test
+        // el corpus es un unico PDF, y desde FASE 34 (FT-148) un lexema ausente de todo el corpus
+        // impide fundamentar por la rama lexica: con un corpus de un documento, casi cualquier
+        // palabra ajena bastaria para dejar el caso sin evidencia y el test no probaria nada.
+        LlmPrompt prompt = capturePromptFor("¿La circulación por Turquía queda amparada con la Carta Verde?");
         String message = com.rag.springai.insuranceai.adapters.shared.llm.LlmMessageFormatter
                 .userMessage(prompt.userQuestion(), prompt.retrievedContextPassages());
 

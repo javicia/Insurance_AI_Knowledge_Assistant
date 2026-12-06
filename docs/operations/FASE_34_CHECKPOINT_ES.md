@@ -1,5 +1,73 @@
 # FASE 34 — Checkpoint
 
+> **Cómo leer este documento.** La sección «ESTADO VIGENTE» es la única autoritativa. Todo lo que
+> viene después, bajo «HISTÓRICO», son las actualizaciones por bloque en el orden en que se
+> hicieron: se conservan porque documentan decisiones y mediciones, pero **contienen estados
+> intermedios ya superados**. Si algo ahí contradice el estado vigente, manda el estado vigente.
+
+---
+
+# ESTADO VIGENTE (2026-12-06)
+
+| Elemento | Valor |
+|---|---|
+| Rama | `feature/functionalities` |
+| HEAD | `8907794` (del propietario) |
+| Commit / push de Claude | **Ninguno** |
+| Identidad del build desplegado | `8907794-fase34-dirty` — el sufijo marca que la imagen incluye cambios del árbol de trabajo que **no** están en ese commit |
+| Corpus | **37 documentos / 37 versiones / 1.661 chunks / 1.661 vectores bge-m3** |
+| Proveedor de chat | `ollama` + `llama3.2:3b` |
+| Proveedor de embeddings | `ollama` + `bge-m3:latest`, digest `790764642607…`, 1.024 dims, coseno |
+| Tabla activa | `vector_store_bge_m3` |
+| Postura | `INSURANCE_AI_LOCAL_ONLY=true` — el backend no arranca con un proveedor comercial |
+| `OPENAI_API_KEY` | retirada de `.env`; **revocación pendiente del propietario** |
+
+## Bloques, estado final
+
+| Bloque | Estado | Evidencia |
+|---|---|---|
+| A — Benchmark previo | **CERRADO** | 255 casos, 0 omitidos, 0 duplicados, 0 errores. Exactitud 0,9647, **0 falsos grounding** |
+| B — Borrado Bench autorizado | **EJECUTADO** | 10 precondiciones + dry-run + COMMIT. 44→37 docs, 2.037→1.661 chunks, 0 huérfanos, 0 marcadores residuales |
+| B.6 — Prevención | **CERRADO** | La válvula de escape hacia `waf` se **eliminó**, no se endureció |
+| C — FT-090 | **CORREGIDO Y VERIFICADO** | Test que falla sin el fix; en el borde pasa de `NO_ANSWER` a `DOCUMENT_GROUNDED` con 8 citas |
+| C — FT-148 (regresión nueva) | **CORREGIDO Y VERIFICADO** | Regresó al limpiar el corpus; corregido con la regla de lexema ausente. `NO_ANSWER`, 0 citas |
+| E — Identidad de embeddings | **CERRADO** | 7 campos, V12, `EmbeddingIdentityGuard`, 17 tests. Digest real registrado en la BD |
+| F — Seguridad documental | **PARCIAL** | Garantía estructural probada (10 fixtures, 5 tests). Conducta del modelo real **no medida** |
+| G — Kafka y resiliencia | **CERRADO** | 7/7 contra broker aislado. Primera ejecución en 6 fases |
+| H — Concurrencia | **PARCIAL** | Ingesta concurrente probada (4 documentos en paralelo) dentro del bloque G. Sin pruebas de carga ni backpressure |
+| I — Observabilidad por etapa | **CERRADO** | 9 temporizadores, 4/4 tests, incluido uno que prohíbe etiquetas de cardinalidad alta |
+| J — Ollama y UX | **PARCIAL** | Keep-alive de cliente, timeouts medidos (94,7 s en frío). Sin revisión de presupuestos diferenciados por salto |
+| K — Evaluation 255 en la UI | **NO HECHO** | La pantalla declara su alcance (7 casos) pero no integra los 255 |
+| L — Escritura aislada | **NO HECHO** | — |
+| M.1–M.4 — Contradicciones de rollback | **CERRADAS** | Las cuatro reconciliadas en `FASE_34_DESPLIEGUE_Y_ROLLBACK_ES.md` §5 |
+| M.5 — Rollback ejecutado | **NO EJECUTADO** | Los dos guards que lo hacen correcto sí están probados (17 tests) |
+| O — Regresión | **CERRADA** | backend **592**, gateway **19**, Vitest **69**, build OK, Playwright **48 + 16**, borde exit 0 |
+| O — Benchmark final | **EN EJECUCIÓN** | `benchmarks/results/fase34_final_255.log` |
+| P — Despliegue final | **HECHO Y VERIFICADO** | `/actuator/info` coherente; `/api/health` 200 JSON; corpus íntegro |
+
+## Defectos que introduje en esta fase y cómo salieron
+
+Ninguno se detectó leyendo código:
+
+1. **Recuento del respaldo falso** (896 donde hay 376): contaba líneas y `content` lleva saltos de PDF.
+2. **`CAPABILITY_REQUEST_TO_SYSTEM` demasiado ancha** + reordenamiento mal hecho.
+3. **Dos aserciones frágiles** en el test de inyección.
+4. **Conclusión falsa impresa** por `fase34_threshold_diagnosis.py`.
+5. **`HealthService` comprobaba `application/json` literal**; el actuator envía `…+json`.
+6. **`effect` en lugar de `afterRenderEffect`** para devolver el foco: leía bien y no hacía nada.
+7. **Semilla inventada en V12** (`model='fake-v1'`): el guard la rechazó, el adaptador informa
+   `hashing-bag-of-words`. Corregido eliminando la semilla — el guard registra la identidad real.
+8. **`corpus_chunk_count` quedaba a 0** en el primer arranque.
+
+## Pendiente del propietario
+
+1. **Revocar la `OPENAI_API_KEY`** en la plataforma de OpenAI.
+2. Revisar consumo/facturación de esa clave por el periodo en que estuvo en uso.
+
+---
+
+# HISTÓRICO
+
 Actualizar al cerrar cada bloque. Estados: `PENDIENTE` · `EN CURSO` · `LISTO PARA VERIFICAR EN NAVEGADOR` · `VERIFICADO` · `RECHAZADO` · `BLOQUEADO`.
 
 ## Estado

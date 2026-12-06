@@ -110,7 +110,16 @@ public class PostgresLexicalSearchAdapter implements LexicalSearchPort {
                        cardinality(query_tsquery.terms) AS query_term_count,
                        (SELECT count(*)
                         FROM unnest(query_tsquery.terms) AS term
-                        WHERE term = ANY (tsvector_to_array(content_tsv))) AS matched_term_count
+                        WHERE term = ANY (tsvector_to_array(content_tsv))) AS matched_term_count,
+                       -- FASE 34 (FT-148): cuantos lexemas de la pregunta no aparecen en NINGUN
+                       -- chunk del corpus. Es propiedad de la PREGUNTA frente al corpus, no de la
+                       -- fila, asi que vale lo mismo en todas las filas devueltas; se calcula aqui
+                       -- para no anadir un viaje extra a la base en cada consulta.
+                       (SELECT count(*)
+                        FROM unnest(query_tsquery.terms) AS term
+                        WHERE NOT EXISTS (SELECT 1 FROM %2$s c
+                                          WHERE c.content_tsv @@ quote_literal(term)::tsquery))
+                           AS absent_term_count
                 FROM %2$s, query_tsquery
                 WHERE content_tsv @@ query_tsquery.query
                 """.formatted(TEXT_SEARCH_CONFIG, tableName));
@@ -134,7 +143,8 @@ public class PostgresLexicalSearchAdapter implements LexicalSearchPort {
         return new LexicalSearchResult(new DocumentChunkId(UUID.fromString(rs.getString("id"))),
                 DocumentId.of((String) metadata.get("documentId")),
                 DocumentVersionId.of((String) metadata.get("documentVersionId")), rs.getString("content"),
-                chunkMetadata, lexicalRank, rs.getInt("query_term_count"), rs.getInt("matched_term_count"));
+                chunkMetadata, lexicalRank, rs.getInt("query_term_count"), rs.getInt("matched_term_count"),
+                rs.getInt("absent_term_count"));
     }
 
     private static Integer intOrNull(Object value) {

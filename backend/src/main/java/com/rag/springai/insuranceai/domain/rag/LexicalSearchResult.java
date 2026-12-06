@@ -27,7 +27,8 @@ import java.util.Objects;
  * rank does not.
  */
 public record LexicalSearchResult(DocumentChunkId chunkId, DocumentId documentId, DocumentVersionId documentVersionId,
-        String content, ChunkMetadata metadata, double lexicalScore, int queryTermCount, int matchedTermCount) {
+        String content, ChunkMetadata metadata, double lexicalScore, int queryTermCount, int matchedTermCount,
+        int corpusAbsentTermCount) {
 
     public LexicalSearchResult {
         Objects.requireNonNull(chunkId, "chunkId must not be null");
@@ -39,6 +40,36 @@ public record LexicalSearchResult(DocumentChunkId chunkId, DocumentId documentId
             throw new IllegalArgumentException("matchedTermCount must be within [0, queryTermCount], got "
                     + matchedTermCount + " of " + queryTermCount);
         }
+    }
+
+    /**
+     * Whether the question contains at least one lexeme that appears in <b>no chunk of the whole
+     * corpus</b> (FASE 34, FT-148).
+     *
+     * <p>A property of the question against the corpus, not of this chunk - every row of a given
+     * search carries the same value. It is here because grounding is decided per candidate and
+     * this is the signal that stops {@link #termCoverage()} from being misread.
+     *
+     * <p><b>Why it matters.</b> «¿Puedo pagar la prima con criptomonedas?» has four lexemes:
+     * {@code criptomoned}, {@code pag}, {@code prim}, {@code pued}. {@code criptomoned} appears in
+     * 0 chunks; the other three are everywhere. A chunk about «4.1 Primera prima y primas
+     * sucesivas» therefore reaches 0,75 coverage and used to ground an answer about a payment
+     * method the documentation never mentions. Coverage counts every lexeme equally, so the one
+     * term that carried the entire question weighed the same as {@code pued}.
+     *
+     * <p>The corpus cannot answer about a concept it never mentions, so a question containing such
+     * a term must not be grounded <em>lexically</em>. The semantic branch is unaffected and still
+     * free to ground it - which is the right split, because that branch can recognise a synonym
+     * the FTS dictionary cannot.
+     *
+     * <p>Note this is NOT the IDF-weighted coverage that FASE 32 specified. Measured here:
+     * {@code pedrisc} appears in 9 chunks and {@code graniz} in 46, so the pedrisco/granizo
+     * equivalence never depended on a zero-occurrence term and is untouched by this rule. IDF
+     * weighting would have been a larger change with a continuous threshold to calibrate; this is
+     * a binary fact about the corpus.
+     */
+    public boolean questionMentionsSomethingAbsentFromTheCorpus() {
+        return corpusAbsentTermCount > 0;
     }
 
     /**
