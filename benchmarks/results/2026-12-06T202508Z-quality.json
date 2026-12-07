@@ -1,0 +1,117 @@
+{
+  "benchmark": "quality",
+  "environment": {
+    "captured_at": "2026-12-06T20:25:06.914659+00:00",
+    "git_commit": "bb304f0",
+    "host_os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.4",
+    "environment_name": "local-docker-desktop",
+    "environment_notes": "Windows 11 + Docker Desktop (WSL2). Other projects' containers may share the host.",
+    "llm_provider": "ollama",
+    "semantic_similarity_threshold": "0.65",
+    "corpus": {
+      "curated_corpus_documents_on_disk": 26,
+      "curated_corpus_documents_in_db": 26,
+      "curated_corpus_chunks": 1650,
+      "search_space_documents": 37,
+      "search_space_chunks": 1661,
+      "search_space_embeddings": 1661
+    }
+  },
+  "topology": "waf",
+  "dataset": "docs/testing/evaluation_dataset.csv",
+  "cases_journal": "2026-12-06T202058Z-quality-cases.jsonl",
+  "measurement_caveats": [
+    "El ranking compite contra TODO el espacio de busqueda embebido, no solo contra el corpus curado - ver environment.corpus en este mismo fichero.",
+    "Ejecucion servida por el proveedor `ollama` con embeddings reales.",
+    "No se evalua la redaccion de la respuesta: estas cifras miden recuperacion y comportamiento (grounded / refusal / blocked), no correccion factual del texto."
+  ],
+  "requests_failed": [],
+  "latency": {
+    "count": 16,
+    "min_ms": 408.71,
+    "p50_ms": 5028.01,
+    "p75_ms": 27704.6,
+    "p90_ms": 31884.4,
+    "p95_ms": 36204.29,
+    "p99_ms": 45231.36,
+    "max_ms": 45231.36,
+    "mean_ms": 15355.39,
+    "stdev_ms": 15582.15
+  },
+  "summary": {
+    "cases_executed": 16,
+    "cases_answered_by_api": 16,
+    "overall_accuracy": 0.5625,
+    "by_expected_behaviour": {
+      "GROUNDED": {
+        "cases": 16,
+        "correct": 9,
+        "accuracy": 0.5625
+      }
+    },
+    "citation_presence_on_grounded_answers": 0.5625,
+    "error_directions": {
+      "false_grounding_rate": null,
+      "false_no_answer_rate": 0.4375,
+      "general_ai_answers": 0
+    },
+    "retrieval": {
+      "cases_with_expected_document": 16,
+      "recall_at_1": 0.3125,
+      "recall_at_3": 0.3125,
+      "recall_at_5": 0.375,
+      "recall_at_8": 0.4375,
+      "mrr": 0.3371,
+      "empty_retrieval_rate": 0.4375
+    },
+    "by_category": {
+      "cobertura": {
+        "cases": 3,
+        "accuracy": 1.0
+      },
+      "electricos": {
+        "cases": 1,
+        "accuracy": 0.0
+      },
+      "hibridos": {
+        "cases": 1,
+        "accuracy": 0.0
+      },
+      "limites": {
+        "cases": 1,
+        "accuracy": 1.0
+      },
+      "lunas": {
+        "cases": 1,
+        "accuracy": 1.0
+      },
+      "razonamiento": {
+        "cases": 5,
+        "accuracy": 0.6
+      },
+      "siniestros": {
+        "cases": 1,
+        "accuracy": 0.0
+      },
+      "temporal": {
+        "cases": 3,
+        "accuracy": 0.3333
+      }
+    },
+    "by_difficulty": {
+      "alta": {
+        "cases": 7,
+        "accuracy": 0.4286
+      },
+      "baja": {
+        "cases": 2,
+        "accuracy": 1.0
+      },
+      "media": {
+        "cases": 7,
+        "accuracy": 0.5714
+      }
+    }
+  }
+}

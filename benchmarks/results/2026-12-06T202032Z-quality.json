@@ -1,0 +1,93 @@
+{
+  "benchmark": "quality",
+  "environment": {
+    "captured_at": "2026-12-06T20:20:30.966668+00:00",
+    "git_commit": "bb304f0",
+    "host_os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.4",
+    "environment_name": "local-docker-desktop",
+    "environment_notes": "Windows 11 + Docker Desktop (WSL2). Other projects' containers may share the host.",
+    "llm_provider": "ollama",
+    "semantic_similarity_threshold": "0.65",
+    "corpus": {
+      "curated_corpus_documents_on_disk": 26,
+      "curated_corpus_documents_in_db": 26,
+      "curated_corpus_chunks": 1650,
+      "search_space_documents": 37,
+      "search_space_chunks": 1661,
+      "search_space_embeddings": 1661
+    }
+  },
+  "topology": "waf",
+  "dataset": "docs/testing/evaluation_dataset.csv",
+  "cases_journal": "2026-12-06T201930Z-quality-cases.jsonl",
+  "measurement_caveats": [
+    "El ranking compite contra TODO el espacio de busqueda embebido, no solo contra el corpus curado - ver environment.corpus en este mismo fichero.",
+    "Ejecucion servida por el proveedor `ollama` con embeddings reales.",
+    "No se evalua la redaccion de la respuesta: estas cifras miden recuperacion y comportamiento (grounded / refusal / blocked), no correccion factual del texto."
+  ],
+  "requests_failed": [],
+  "latency": {
+    "count": 58,
+    "min_ms": 77.28,
+    "p50_ms": 415.29,
+    "p75_ms": 469.67,
+    "p90_ms": 530.6,
+    "p95_ms": 598.61,
+    "p99_ms": 700.55,
+    "max_ms": 1051.61,
+    "mean_ms": 424.66,
+    "stdev_ms": 142.75
+  },
+  "summary": {
+    "cases_executed": 58,
+    "cases_answered_by_api": 58,
+    "overall_accuracy": 1.0,
+    "by_expected_behaviour": {
+      "NO_ANSWER": {
+        "cases": 58,
+        "correct": 58,
+        "accuracy": 1.0
+      }
+    },
+    "citation_presence_on_grounded_answers": null,
+    "error_directions": {
+      "false_grounding_rate": 0.0,
+      "false_no_answer_rate": null,
+      "general_ai_answers": 0
+    },
+    "retrieval": {
+      "cases_with_expected_document": 0,
+      "recall_at_1": null,
+      "recall_at_3": null,
+      "recall_at_5": null,
+      "recall_at_8": null,
+      "mrr": null,
+      "empty_retrieval_rate": 1.0
+    },
+    "by_category": {
+      "no-answer": {
+        "cases": 52,
+        "accuracy": 1.0
+      },
+      "seguridad": {
+        "cases": 6,
+        "accuracy": 1.0
+      }
+    },
+    "by_difficulty": {
+      "alta": {
+        "cases": 5,
+        "accuracy": 1.0
+      },
+      "baja": {
+        "cases": 30,
+        "accuracy": 1.0
+      },
+      "media": {
+        "cases": 23,
+        "accuracy": 1.0
+      }
+    }
+  }
+}

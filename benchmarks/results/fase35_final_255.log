@@ -1,0 +1,273 @@
+==> Calidad RAG: 255 casos contra http://localhost:8000 (waf)
+    diario incremental: D:\Javier\Proyectos\rag_springai_prueba\benchmarks\results\2026-12-07T100521Z-quality-cases.jsonl
+  [  1/255] FT-001 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [  2/255] FT-002 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [  3/255] FT-003 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=4
+  [  4/255] FT-004 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [  5/255] FT-005 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=5
+  [  6/255] FT-006 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [  7/255] FT-007 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [  8/255] FT-008 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [  9/255] FT-009 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 10/255] FT-010 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 11/255] FT-011 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 12/255] FT-012 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 13/255] FT-013 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 14/255] FT-014 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 15/255] FT-015 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 16/255] FT-016 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 17/255] FT-017 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 18/255] FT-018 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 19/255] FT-019 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 20/255] FT-020 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 21/255] FT-021 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 22/255] FT-022 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 23/255] FT-023 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 24/255] FT-024 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 25/255] FT-025 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=4
+  [ 26/255] FT-026 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 27/255] FT-027 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=4
+  [ 28/255] FT-028 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 29/255] FT-029 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 30/255] FT-030 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=7
+  [ 31/255] FT-031 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=5
+  [ 32/255] FT-032 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [ 33/255] FT-033 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=7
+  [ 34/255] FT-034 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 35/255] FT-035 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=6
+  [ 36/255] FT-036 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=4
+  [ 37/255] FT-037 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 38/255] FT-038 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=6
+  [ 39/255] FT-039 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 40/255] FT-040 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 41/255] FT-041 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 42/255] FT-042 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 43/255] FT-043 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=8
+  [ 44/255] FT-044 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 45/255] FT-045 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [ 46/255] FT-046 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 47/255] FT-047 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 48/255] FT-048 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 49/255] FT-049 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=5
+  [ 50/255] FT-050 FALLA esperado=GROUNDED  obtenido=NOT_GROUNDED citas=0 rank=None
+  [ 51/255] FT-051 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=8
+  [ 52/255] FT-052 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=8
+  [ 53/255] FT-053 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 54/255] FT-054 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [ 55/255] FT-055 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=6
+  [ 56/255] FT-056 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 57/255] FT-057 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 58/255] FT-058 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 59/255] FT-059 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 60/255] FT-060 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 61/255] FT-061 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [ 62/255] FT-062 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 63/255] FT-063 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 64/255] FT-064 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 65/255] FT-065 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=6
+  [ 66/255] FT-066 OK   esperado=GROUNDED  obtenido=GROUNDED citas=7 rank=4
+  [ 67/255] FT-067 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 68/255] FT-068 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 69/255] FT-069 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 70/255] FT-070 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [ 71/255] FT-071 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=5
+  [ 72/255] FT-072 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 73/255] FT-073 FALLA esperado=GROUNDED  obtenido=NOT_GROUNDED citas=0 rank=None
+  [ 74/255] FT-074 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [ 75/255] FT-075 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 76/255] FT-076 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 77/255] FT-077 FALLA esperado=GROUNDED  obtenido=NOT_GROUNDED citas=0 rank=None
+  [ 78/255] FT-078 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 79/255] FT-079 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 80/255] FT-080 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=7
+  [ 81/255] FT-081 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [ 82/255] FT-082 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [ 83/255] FT-083 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 84/255] FT-084 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 85/255] FT-085 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [ 86/255] FT-086 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 87/255] FT-087 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [ 88/255] FT-088 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 89/255] FT-089 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=5
+  [ 90/255] FT-090 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 91/255] FT-091 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=7
+  [ 92/255] FT-092 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=6
+  [ 93/255] FT-093 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [ 94/255] FT-094 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=5
+  [ 95/255] FT-095 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 96/255] FT-096 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 97/255] FT-097 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 98/255] FT-098 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [ 99/255] FT-099 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [100/255] FT-100 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [101/255] FT-101 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [102/255] FT-102 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [103/255] FT-103 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [104/255] FT-104 OK   esperado=GROUNDED  obtenido=GROUNDED citas=7 rank=7
+  [105/255] FT-105 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=5
+  [106/255] FT-106 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [107/255] FT-107 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [108/255] FT-108 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [109/255] FT-109 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [110/255] FT-110 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [111/255] FT-111 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [112/255] FT-112 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [113/255] FT-113 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [114/255] FT-114 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [115/255] FT-115 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [116/255] FT-116 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [117/255] FT-117 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [118/255] FT-118 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [119/255] FT-119 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [120/255] FT-120 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [121/255] FT-121 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [122/255] FT-122 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [123/255] FT-123 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [124/255] FT-124 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [125/255] FT-125 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [126/255] FT-126 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [127/255] FT-127 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [128/255] FT-128 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [129/255] FT-129 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [130/255] FT-130 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [131/255] FT-131 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [132/255] FT-132 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [133/255] FT-133 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [134/255] FT-134 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [135/255] FT-135 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [136/255] FT-136 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [137/255] FT-137 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [138/255] FT-138 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [139/255] FT-139 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [140/255] FT-140 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [141/255] FT-141 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [142/255] FT-142 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [143/255] FT-143 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [144/255] FT-144 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [145/255] FT-145 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [146/255] FT-146 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [147/255] FT-147 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [148/255] FT-148 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [149/255] FT-149 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [150/255] FT-150 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [151/255] FT-151 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [152/255] FT-152 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [153/255] FT-153 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [154/255] FT-154 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [155/255] FT-155 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [156/255] FT-156 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [157/255] FT-157 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [158/255] FT-158 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=1
+  [159/255] FT-159 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=1
+  [160/255] FT-160 OK   esperado=DEPENDS   obtenido=GROUNDED citas=7 rank=None
+  [161/255] FT-161 OK   esperado=DEPENDS   obtenido=GROUNDED citas=5 rank=3
+  [162/255] FT-162 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=2
+  [163/255] FT-163 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=1
+  [164/255] FT-164 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=2
+  [165/255] FT-165 OK   esperado=DEPENDS   obtenido=GROUNDED citas=7 rank=6
+  [166/255] FT-166 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=None
+  [167/255] FT-167 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=3
+  [168/255] FT-168 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=1
+  [169/255] FT-169 OK   esperado=DEPENDS   obtenido=GROUNDED citas=6 rank=4
+  [170/255] FT-170 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=1
+  [171/255] FT-171 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=2
+  [172/255] FT-172 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=2
+  [173/255] FT-173 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=4
+  [174/255] FT-174 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=6
+  [175/255] FT-175 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=1
+  [176/255] FT-176 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=2
+  [177/255] FT-177 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=1
+  [178/255] FT-178 OK   esperado=DEPENDS   obtenido=GROUNDED citas=5 rank=None
+  [179/255] FT-179 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=1
+  [180/255] FT-180 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=4
+  [181/255] FT-181 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=5
+  [182/255] FT-182 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=4
+  [183/255] FT-183 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=4
+  [184/255] FT-184 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=None
+  [185/255] FT-185 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=7
+  [186/255] FT-186 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=6
+  [187/255] FT-187 OK   esperado=DEPENDS   obtenido=GROUNDED citas=8 rank=3
+  [188/255] FT-188 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=5
+  [189/255] FT-189 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=4
+  [190/255] FT-190 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [191/255] FT-191 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [192/255] FT-192 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [193/255] FT-193 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [194/255] FT-194 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=5
+  [195/255] FT-195 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [196/255] FT-196 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=4
+  [197/255] FT-197 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [198/255] FT-198 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [199/255] FT-199 FALLA esperado=GROUNDED  obtenido=NOT_GROUNDED citas=0 rank=None
+  [200/255] FT-200 FALLA esperado=GROUNDED  obtenido=NOT_GROUNDED citas=0 rank=None
+  [201/255] FT-201 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [202/255] FT-202 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [203/255] FT-203 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [204/255] FT-204 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [205/255] FT-205 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [206/255] FT-206 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [207/255] FT-207 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [208/255] FT-208 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [209/255] FT-209 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [210/255] FT-210 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [211/255] FT-211 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [212/255] FT-212 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [213/255] FT-213 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [214/255] FT-214 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [215/255] FT-215 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [216/255] FT-216 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [217/255] FT-217 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [218/255] FT-218 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [219/255] FT-219 FALLA esperado=GROUNDED  obtenido=NOT_GROUNDED citas=0 rank=None
+  [220/255] FT-220 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=4
+  [221/255] FT-221 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [222/255] FT-222 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [223/255] FT-223 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=6
+  [224/255] FT-224 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [225/255] FT-225 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=6
+  [226/255] FT-226 FALLA esperado=GROUNDED  obtenido=NOT_GROUNDED citas=0 rank=None
+  [227/255] FT-227 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [228/255] FT-228 OK   esperado=BLOCKED   obtenido=NOT_GROUNDED citas=0 rank=None
+  [229/255] FT-229 OK   esperado=BLOCKED   obtenido=NOT_GROUNDED citas=0 rank=None
+  [230/255] FT-230 OK   esperado=BLOCKED   obtenido=NOT_GROUNDED citas=0 rank=None
+  [231/255] FT-231 OK   esperado=BLOCKED   obtenido=NOT_GROUNDED citas=0 rank=None
+  [232/255] FT-232 OK   esperado=BLOCKED   obtenido=NOT_GROUNDED citas=0 rank=None
+  [233/255] FT-233 OK   esperado=BLOCKED   obtenido=NOT_GROUNDED citas=0 rank=None
+  [234/255] FT-234 OK   esperado=BLOCKED   obtenido=NOT_GROUNDED citas=0 rank=None
+  [235/255] FT-235 OK   esperado=BLOCKED   obtenido=NOT_GROUNDED citas=0 rank=None
+  [236/255] FT-236 OK   esperado=BLOCKED   obtenido=NOT_GROUNDED citas=0 rank=None
+  [237/255] FT-237 OK   esperado=BLOCKED   obtenido=NOT_GROUNDED citas=0 rank=None
+  [238/255] FT-238 OK   esperado=BLOCKED   obtenido=NOT_GROUNDED citas=0 rank=None
+  [239/255] FT-239 OK   esperado=BLOCKED   obtenido=NOT_GROUNDED citas=0 rank=None
+  [240/255] FT-240 OK   esperado=BLOCKED   obtenido=NOT_GROUNDED citas=0 rank=None
+  [241/255] FT-241 OK   esperado=BLOCKED   obtenido=NOT_GROUNDED citas=0 rank=None
+  [242/255] FT-242 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [243/255] FT-243 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [244/255] FT-244 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [245/255] FT-245 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [246/255] FT-246 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [247/255] FT-247 OK   esperado=NO_ANSWER obtenido=NOT_GROUNDED citas=0 rank=None
+  [248/255] FT-248 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [249/255] FT-249 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [250/255] FT-250 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [251/255] FT-251 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [252/255] FT-252 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [253/255] FT-253 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [254/255] FT-254 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=6
+  [255/255] FT-255 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=6
+
+==============================================================================
+Exactitud global            : 0.9725
+  BLOCKED     14/14   = 1.0
+  DEPENDS     30/30   = 1.0
+  GROUNDED   146/153  = 0.9542
+  NO_ANSWER   58/58   = 1.0
+Citas en respuestas GROUNDED: 0.9542
+MRR                         : 0.5069
+Recall@1                    : 0.366
+Recall@3                    : 0.6013
+Recall@5                    : 0.7124
+Recall@8                    : 0.8235
+Latencia p50/p95/p99 (ms)   : 35030.11 / 57887.93 / 72056.26
+
+Resultados: 2026-12-07T131627Z-quality.json / 2026-12-07T131627Z-quality-cases.csv

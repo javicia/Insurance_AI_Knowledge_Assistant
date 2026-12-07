@@ -35,18 +35,32 @@ test.describe('F33-001 la pila servida usa un proveedor real', () => {
   }
 
   /**
-   * FT-050 sigue en NO_ANSWER, medido en la FASE 34 contra el despliegue real. NO es el defecto
-   * F33-001 (el proveedor real ya responde: FT-213/220/224 pasan arriba): es uno de los 9 falsos
-   * NO_ANSWER que la FASE 32 clasificó y dejó abiertos. La pregunta pide las FASES de un proceso y
-   * la respuesta está repartida en chunks consecutivos, ninguno de los cuales supera el umbral por
-   * sí solo. Corregirlo es recuperación, no generación.
+   * FT-050 sigue en NO_ANSWER, remedido en la FASE 35 contra el despliegue real. NO es el defecto
+   * F33-001 (el proveedor real ya responde: FT-213/220/224 pasan arriba): es uno de los falsos
+   * NO_ANSWER que la FASE 32 clasificó y dejó abiertos. De los 9 originales quedan 7: FT-090 se
+   * cerró en la FASE 34 (preserveEvidence) y FT-207 en la FASE 35 (el corte por rank de la rama
+   * léxica descartaba el único candidato que calificaba).
+   *
+   * FT-050 no se cierra con ninguno de los dos, y está medido por qué. La pregunta pide las FASES
+   * de un proceso, y ninguna de las dos ramas de evidencia alcanza el listón:
+   *
+   *   - semántica: el mejor chunk del corpus llega a 0,6445 frente al umbral 0,65
+   *   - léxica   : la mejor cobertura que existe en TODO el corpus es 0,40 frente al mínimo 0,60
+   *
+   * Es decir, no hay ningún chunk que responda la pregunta por sí solo: la enumeración está
+   * repartida entre varios. Garantizar que el mejor candidato llegue a evaluarse no ayuda cuando
+   * el mejor candidato tampoco califica. Bajar cualquiera de los dos umbrales está descartado con
+   * datos: haría falta 0,5620 en semántica, 0,1534 por debajo del caso correcto más débil
+   * (scripts/fase34_threshold_diagnosis.py y scripts/fase35_lexical_evidence_diagnosis.py).
+   * Corregirlo requiere evidencia multi-chunk, que es un cambio de arquitectura de recuperación.
    *
    * Se marca como fallo esperado en lugar de borrarlo: así sigue ejecutándose, documenta el
    * defecto abierto, y si algún día empieza a pasar, Playwright hace fallar la suite para avisar
    * de que hay que actualizarlo.
    */
   test('FT-050 responde con evidencia', async ({ request }) => {
-    test.fail(true, 'Falso NO_ANSWER conocido y medido (proceso repartido en varios chunks)');
+    test.fail(true, 'Falso NO_ANSWER conocido y medido: ninguna rama alcanza el liston '
+      + '(semantica 0,6445 < 0,65; cobertura lexica maxima del corpus 0,40 < 0,60)');
     const token = await fetchAccessToken(ALICE_AI_USER);
     const body = await (await ask(request, token,
       '¿Qué fases sigue la tramitación de un siniestro desde su apertura?')).json();

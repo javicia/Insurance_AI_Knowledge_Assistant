@@ -4,20 +4,21 @@
     python benchmarks/run_quality.py            # all 255 cases (~8 min, rate-limit aware)
     python benchmarks/run_quality.py --limit 40 # a shorter slice for a smoke check
 
-This measures retrieval and behaviour, not answer wording. Under the `fake` provider the answer
-text is a stub, so any judgement of answer quality would be a judgement of the stub - those
-metrics are reported as UNKNOWN rather than computed from data that cannot support them.
-
-What IS genuinely measurable under the fake provider:
+This measures retrieval and behaviour, not answer wording:
   - whether the expected document was retrieved, and at which rank (Recall@K, MRR)
   - whether the pipeline grounded, refused, or blocked, versus what the case expected
   - whether a grounded answer carried at least one citation
   - end-to-end latency of the full WAF -> Gateway -> Backend path
 
-Retrieval quality here describes THIS configuration: the semantic branch uses
-FakeEmbeddingModelAdapter (bag-of-words feature hashing), not a production embedding model. The
-numbers are real measurements of the deployed system; they are not a prediction of what a real
-embedding model would score. That distinction is recorded in every result file.
+The numbers describe THE DEPLOYMENT THAT WAS RUNNING, never a prediction of some other
+configuration. Which provider served the run is read from the backend at run time and recorded in
+every result file, along with the caveats that provider implies - a run served by the fake
+adapter cannot support the same conclusions as one served by bge-m3, and the result file has to
+say which one it was.
+
+Every case is appended to a `.jsonl` journal as soon as it is measured. A full run costs hours;
+when the infrastructure dropped mid-run in FASE 34 all 138 completed measurements were lost
+because results were only written at the end.
 """
 
 from __future__ import annotations
@@ -35,9 +36,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 
 from harness import (  # noqa: E402
-    REPO_ROOT, LatencyStats, TokenProvider, environment_snapshot, load_config, write_csv,
-    write_result,
+    REPO_ROOT, LatencyStats, TokenProvider, environment_snapshot, journal_append, load_config,
+    open_journal, write_csv, write_result,
 )
+
+# A run is abandoned after this many consecutive infrastructure failures. One transient blip must
+# not destroy hours of work, but a stack that has gone away must not be charged to the pipeline as
+# 117 fabricated failures either.
+MAX_CONSECUTIVE_INFRA_FAILURES = 5
 
 CONFIG = load_config()
 
@@ -68,6 +74,36 @@ def ask(base_url: str, token: str, question: str, timeout: int) -> tuple[dict | 
         return None, (time.perf_counter() - started) * 1000, error.code, f"HTTP {error.code}"
     except Exception as error:  # noqa: BLE001
         return None, (time.perf_counter() - started) * 1000, 0, type(error).__name__
+
+
+def provider_caveats(provider: str | None) -> list[str]:
+    """Caveats that follow from the provider that actually served the run.
+
+    These used to be hardcoded to the fake adapter, which silently turned every result file
+    produced after the move to bge-m3 into a false statement about its own measurements.
+    """
+    shared = [
+        "El ranking compite contra TODO el espacio de busqueda embebido, no solo contra el "
+        "corpus curado - ver environment.corpus en este mismo fichero.",
+    ]
+    if provider is None:
+        return shared + [
+            "No se pudo leer el proveedor activo del backend: la procedencia de estas cifras es "
+            "UNKNOWN y no deben compararse con otras ejecuciones.",
+        ]
+    if "fake" in provider.lower():
+        return shared + [
+            "Ejecucion servida por el proveedor `fake`: la rama semantica usa "
+            "FakeEmbeddingModelAdapter (hashing de bolsa de palabras), no un modelo real. Son "
+            "medidas reales de ESTE despliegue, no una prediccion del rendimiento en produccion.",
+            "No se evalua la redaccion: con el proveedor fake el texto es un sustituto fijo. "
+            "Cualquier metrica de calidad de redaccion seria UNKNOWN.",
+        ]
+    return shared + [
+        f"Ejecucion servida por el proveedor `{provider}` con embeddings reales.",
+        "No se evalua la redaccion de la respuesta: estas cifras miden recuperacion y "
+        "comportamiento (grounded / refusal / blocked), no correccion factual del texto.",
+    ]
 
 
 def relevant_documents(case: dict) -> set[str]:
@@ -225,6 +261,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=None, help="run only the first N cases")
     parser.add_argument("--topology", default="waf", choices=sorted(CONFIG["topologies"]))
+    parser.add_argument("--ids", default=None,
+                        help="comma-separated case ids, e.g. FT-050,FT-207")
+    parser.add_argument("--expected", default=None,
+                        help="only cases with this expected_grounding, e.g. NO_ANSWER")
     args = parser.parse_args()
 
     base_url = CONFIG["topologies"][args.topology]["base_url"]
@@ -235,16 +275,33 @@ def main() -> int:
     dataset = REPO_ROOT / CONFIG["dataset"]["path"]
     with dataset.open(encoding="utf-8", newline="") as handle:
         cases = list(csv.DictReader(handle))
+    # Subconjuntos para comprobaciones dirigidas de regresion. Un cambio en la recuperacion se
+    # valida contra los casos que DEBEN rechazar antes que contra los que deben responder: el
+    # riesgo de un cambio que mejora el recall es el falso grounding, no el recall.
+    if args.expected:
+        cases = [c for c in cases if c["expected_grounding"] == args.expected]
+    if args.ids:
+        wanted = {i.strip() for i in args.ids.split(",") if i.strip()}
+        cases = [c for c in cases if c["id"] in wanted]
+        missing = wanted - {c["id"] for c in cases}
+        if missing:
+            sys.exit(f"ids inexistentes en el dataset: {', '.join(sorted(missing))}")
     if args.limit:
         cases = cases[:args.limit]
+    if not cases:
+        sys.exit("ningun caso seleccionado")
 
     print(f"==> Calidad RAG: {len(cases)} casos contra {base_url} ({args.topology})")
+
+    journal = open_journal("quality-cases")
+    print(f"    diario incremental: {journal.name}")
 
     rows: list[dict] = []
     latencies: list[float] = []
     failures: list[dict] = []
     window_started = time.time()
     issued = 0
+    consecutive_infra_failures = 0
 
     for index, case in enumerate(cases, start=1):
         # Stay strictly inside the gateway's per-minute chat budget: exceeding it would measure
@@ -257,7 +314,16 @@ def main() -> int:
                 time.sleep(pause)
             window_started = time.time()
 
-        answer, latency_ms, status, error = ask(base_url, tokens.token(), case["question"], timeout)
+        # The token fetch talks to Keycloak, which is a different container from the backend. It
+        # used to run unprotected: when the stack stopped mid-run the exception propagated out of
+        # main() and killed the whole run instead of being recorded as one failed case.
+        try:
+            token = tokens.token()
+        except Exception as error:  # noqa: BLE001
+            answer, latency_ms, status = None, 0.0, 0
+            token, error = None, f"token: {type(error).__name__}"
+        if token is not None:
+            answer, latency_ms, status, error = ask(base_url, token, case["question"], timeout)
         issued += 1
 
         if answer is None and status == 429:
@@ -266,7 +332,7 @@ def main() -> int:
 
         if answer is None:
             failures.append({"id": case["id"], "status": status, "error": error})
-            rows.append({
+            row = {
                 "id": case["id"], "category": case["category"], "difficulty": case["difficulty"],
                 "expected_grounding": case["expected_grounding"], "actual_grounding": None,
                 "answer_mode": None, "blocked": False, "answered_from_general_ai": False,
@@ -274,36 +340,45 @@ def main() -> int:
                 "expected_document": ";".join(sorted(relevant_documents(case))) or None,
                 "expected_document_rank": None, "retrieved_documents": "",
                 "correct": False,
-            })
+            }
+            rows.append(row)
+            journal_append(journal, row | {"_status": status, "_error": error})
             print(f"  [{index:>3}/{len(cases)}] {case['id']}  ERROR {error}")
+
+            # status 0 means the request never reached an HTTP peer: the stack is gone, not slow.
+            consecutive_infra_failures = consecutive_infra_failures + 1 if status == 0 else 0
+            if consecutive_infra_failures >= MAX_CONSECUTIVE_INFRA_FAILURES:
+                print(f"\n!! {consecutive_infra_failures} fallos de infraestructura seguidos "
+                      f"en el caso {index}/{len(cases)}. Se aborta la ejecucion: continuar solo "
+                      f"produciria fallos fabricados.")
+                print(f"!! Las {len(rows)} medidas ya tomadas estan en {journal.name}")
+                journal.close()
+                return 2
             continue
 
+        consecutive_infra_failures = 0
         latencies.append(latency_ms)
         row = evaluate(case, answer)
         rows.append(row)
+        journal_append(journal, row | {"_latency_ms": round(latency_ms, 1)})
         mark = "OK  " if row["correct"] else "FALLA"
         print(f"  [{index:>3}/{len(cases)}] {case['id']} {mark} "
               f"esperado={row['expected_grounding']:<9} obtenido={row['actual_grounding']} "
               f"citas={row['citations']} rank={row['expected_document_rank']}")
 
+    journal.close()
     summary = aggregate(rows)
     latency_stats = LatencyStats.of(latencies)
 
+    environment = environment_snapshot(CONFIG)
+
     payload = {
         "benchmark": "quality",
-        "environment": environment_snapshot(CONFIG),
+        "environment": environment,
         "topology": args.topology,
         "dataset": str(dataset.relative_to(REPO_ROOT)).replace("\\", "/"),
-        "measurement_caveats": [
-            "El proveedor LLM activo determina si estas cifras son extrapolables. Con `fake`, la "
-            "rama semantica usa FakeEmbeddingModelAdapter (hashing de bolsa de palabras), no un "
-            "modelo de embeddings real: las cifras son medidas reales de ESTE despliegue, no una "
-            "prediccion del rendimiento con embeddings de produccion.",
-            "No se evalua la redaccion de la respuesta: con el proveedor fake el texto es un "
-            "sustituto fijo. Cualquier metrica de calidad de redaccion seria UNKNOWN.",
-            "El ranking compite contra TODO el espacio de busqueda embebido, no solo contra el "
-            "corpus curado - ver environment.corpus en este mismo fichero.",
-        ],
+        "cases_journal": Path(journal.name).name,
+        "measurement_caveats": provider_caveats(environment.get("llm_provider")),
         "requests_failed": failures,
         "latency": latency_stats.__dict__ if latency_stats else None,
         "summary": summary,

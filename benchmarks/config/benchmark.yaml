@@ -63,7 +63,16 @@ workload:
   requests_per_level: 60
   sustained_duration_seconds: 300
   spike_levels: [1, 10, 50, 100]
-  request_timeout_seconds: 120
+  # FASE 35 (bloque 19): eran 120 s, y eso convertia al arnes en el eslabon que se rendia primero.
+  # El presupuesto desplegado tras el bloque 6 es WAF 220 s > gateway 200 s > backend->Ollama
+  # 180 s; un cliente con 120 s abandona peticiones que el producto SI estaba respondiendo y las
+  # anota como fallos del sistema. Se vio en la primera ejecucion final: FT-002 salio
+  # `ERROR TimeoutError` a los 120 s cuando en la ejecucion dirigida del bloque 2 habia respondido
+  # correctamente. Un arnes que inventa fallos es peor que no medir.
+  #
+  # 240 s esta por encima del salto mas externo, de modo que si algo expira sea SIEMPRE la cadena
+  # de la aplicacion - y entonces se registra su codigo de error real, no un timeout del cliente.
+  request_timeout_seconds: 240
 
 rate_limits:
   # From gateway/src/main/resources/application.yaml - the harness must respect these or it

@@ -197,7 +197,9 @@ class PostgresLexicalSearchAdapterTest {
     }
 
     @Test
-    void limitsResultsToTopK() {
+    void limitsResultsToTopKWhenTheBestCoverageCandidateIsAlreadyInside() {
+        // Every chunk here matches both query lexemes, so the best candidate by coverage IS the
+        // best candidate by rank and no extra row is added. This is the common case.
         for (int i = 0; i < 5; i++) {
             index("Water damage chunk " + i, ChunkMetadata.empty());
         }
@@ -205,6 +207,72 @@ class PostgresLexicalSearchAdapterTest {
         List<LexicalSearchResult> results = adapter.search("water damage", 3, RetrievalFilter.none());
 
         assertEquals(3, results.size());
+    }
+
+    /**
+     * FASE 35. The chunk that would qualify as evidence must reach the evidence policy even when
+     * {@code ts_rank_cd} ranks it below the cut - measured on the live corpus as FT-207, where a
+     * coverage-0.60 chunk existed and the top-8-by-rank window contained nothing above 0.40.
+     *
+     * <p>Selecting candidates by rank and judging them by coverage is the defect: the two are
+     * different orderings, and {@code min-rank}'s own configuration comment says rank "is NOT what
+     * separates grounded from ungrounded".
+     */
+    @Test
+    void returnsTheBestCandidateByCoverageEvenWhenRankWouldHaveCutIt() {
+        // Decoys: one lexeme of the four, repeated, so ts_rank_cd is high and coverage is 0.25.
+        for (int i = 0; i < 5; i++) {
+            index("Franquicia franquicia franquicia franquicia franquicia franquicia " + i,
+                    ChunkMetadata.empty());
+        }
+        // The chunk that actually answers: all four lexemes, once each. Coverage 1.0.
+        DocumentChunk answering = index(
+                "La franquicia de la cobertura de lunas se aplica por siniestro.", ChunkMetadata.empty());
+
+        int topK = 3;
+        List<LexicalSearchResult> results = adapter.search("franquicia cobertura lunas siniestro", topK,
+                RetrievalFilter.none());
+
+        LexicalSearchResult best = results.stream()
+                .max((a, b) -> Double.compare(a.termCoverage(), b.termCoverage()))
+                .orElseThrow();
+        assertEquals(answering.id(), best.chunkId(),
+                "the highest-coverage chunk must be in the window the evidence policy sees");
+        assertTrue(best.termCoverage() >= 0.6,
+                "it must arrive with coverage above min-term-coverage: " + best.termCoverage());
+        assertTrue(results.size() <= topK + 1,
+                "at most one extra row beyond top-k may be added, got " + results.size());
+
+        // The test's own premise, asserted rather than assumed: the answering chunk must really be
+        // OUTSIDE the top-k by rank, otherwise rank alone would have returned it and this test
+        // would prove nothing. (FASE 34 shipped an FT-090 test whose premise was false for a
+        // while; a test that cannot fail is worse than no test.)
+        long decoysRankedAbove = results.stream()
+                .filter(r -> r.lexicalScore() > best.lexicalScore())
+                .count();
+        assertTrue(decoysRankedAbove >= topK,
+                "premise broken: only " + decoysRankedAbove + " candidates outrank the answering "
+                        + "chunk, so the top-" + topK + " cut would not have discarded it and this "
+                        + "test is vacuous");
+    }
+
+    @Test
+    void keepsTheTopKWindowInRankOrderSoFusionRanksAreUnchanged() {
+        // RRF consumes the POSITION of each candidate. If guaranteeing the coverage candidate
+        // reordered the window, every fused rank in the pipeline would shift as a side effect of a
+        // retrieval fix. The extra row is appended, never interleaved.
+        for (int i = 0; i < 5; i++) {
+            index("Franquicia franquicia franquicia franquicia franquicia " + i, ChunkMetadata.empty());
+        }
+        index("La franquicia de la cobertura de lunas se aplica por siniestro.", ChunkMetadata.empty());
+
+        List<LexicalSearchResult> results = adapter.search("franquicia cobertura lunas siniestro", 3,
+                RetrievalFilter.none());
+
+        for (int i = 1; i < results.size(); i++) {
+            assertTrue(results.get(i - 1).lexicalScore() >= results.get(i).lexicalScore(),
+                    "results must stay in descending rank order, broke at position " + i);
+        }
     }
 
     @Test

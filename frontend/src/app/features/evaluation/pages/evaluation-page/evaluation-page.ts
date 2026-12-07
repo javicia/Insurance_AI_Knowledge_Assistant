@@ -9,7 +9,10 @@ import { StatusBadge } from '../../../../shared/components/status-badge/status-b
 import { EvaluationMetrics } from '../../components/evaluation-metrics/evaluation-metrics';
 import { evaluationRunVariant } from '../../utils/evaluation-status.util';
 import type { ApiError } from '../../../../core/models/api-error.model';
-import type { EvaluationRunResponse } from '../../../../core/models/evaluation.model';
+import type {
+  BenchmarkRunSummaryResponse,
+  EvaluationRunResponse,
+} from '../../../../core/models/evaluation.model';
 
 @Component({
   selector: 'app-evaluation-page',
@@ -36,8 +39,49 @@ export class EvaluationPage {
 
   protected readonly evaluationRunVariant = evaluationRunVariant;
 
+  /**
+   * FASE 35 (bloque 7). F33-009 was only half fixed: the screen stopped claiming the built-in
+   * 106-case regression set was the system's quality, but it still had no way to show what the
+   * quality actually IS. This is that measurement - the full 255-case dataset, run by the
+   * benchmark harness against this deployment through the WAF.
+   *
+   * `null` means never measured. That is NOT the same as zero and is rendered differently: zeros
+   * would read as "measured 0 %", which is the kind of misreading this whole defect was about.
+   */
+  protected readonly benchmark = signal<BenchmarkRunSummaryResponse | null>(null);
+  protected readonly benchmarkLoaded = signal(false);
+
   constructor() {
     this.load();
+    this.loadBenchmark();
+  }
+
+  private loadBenchmark(): void {
+    this.evaluationService.latestBenchmarkRun().subscribe({
+      next: (summary) => {
+        this.benchmark.set(summary);
+        this.benchmarkLoaded.set(true);
+      },
+      // Deliberately silent: the built-in regression list is the page's primary content and must
+      // still render if this secondary read fails. `benchmarkLoaded` stays false, so the template
+      // shows nothing rather than an empty or zeroed panel.
+      error: () => this.benchmarkLoaded.set(false),
+    });
+  }
+
+  /** Formats a 0-1 rate as a percentage, or `—` when the figure was never measured. */
+  protected asPercent(value: number | null | undefined): string {
+    return value === null || value === undefined ? '—' : `${(value * 100).toFixed(1)} %`;
+  }
+
+  protected asNumber(value: number | null | undefined): string {
+    return value === null || value === undefined ? '—' : value.toFixed(4);
+  }
+
+  protected recallEntries(summary: BenchmarkRunSummaryResponse): readonly { k: string; value: number }[] {
+    return Object.entries(summary.recallAtK ?? {})
+      .map(([k, value]) => ({ k, value }))
+      .sort((a, b) => Number(a.k) - Number(b.k));
   }
 
   protected load(): void {

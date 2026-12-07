@@ -19,6 +19,7 @@ from __future__ import annotations
 import concurrent.futures
 import csv
 import json
+import os
 import platform
 import statistics
 import subprocess
@@ -447,6 +448,25 @@ def write_result(name: str, payload: dict) -> Path:
     path = RESULTS_DIR / f"{stamp}-{name}.json"
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     return path
+
+
+def open_journal(name: str):
+    """Open a line-delimited JSON journal for a long run, flushed after every record.
+
+    A 255-case quality run takes hours against a local model. Writing results only at the end
+    means any interruption destroys every measurement already paid for: in FASE 34 the
+    infrastructure stopped at case 138 of 255 and all 138 were lost. The journal is append-only
+    and fsynced per line, so whatever was measured outlives the process that measured it.
+    """
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%M%SZ")
+    return (RESULTS_DIR / f"{stamp}-{name}.jsonl").open("w", encoding="utf-8")
+
+
+def journal_append(handle, record: dict) -> None:
+    handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+    handle.flush()
+    os.fsync(handle.fileno())
 
 
 def write_csv(name: str, rows: Iterable[dict], fieldnames: list[str]) -> Path:

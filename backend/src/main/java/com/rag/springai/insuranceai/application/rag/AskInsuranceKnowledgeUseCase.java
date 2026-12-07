@@ -32,7 +32,6 @@ import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Timer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -472,9 +471,13 @@ public final class AskInsuranceKnowledgeUseCase {
         meterRegistry.counter("rag.llm.tokens.total", "provider", provider).increment(completion.totalTokens());
     }
 
+    /**
+     * FASE 35 (bloque 13): delegado al puerto. Antes leia {@code SecurityContextHolder}, lo que
+     * hacia de esta clase el unico punto de la capa de aplicacion con una dependencia de
+     * framework. Quien llama es estado ambiental de la peticion y pertenece a infraestructura.
+     */
     private String currentPrincipalId() {
-        var authentication = SecurityContextHolder.getContext().getAuthentication();
-        return authentication != null ? authentication.getName() : null;
+        return securityEventLogger.currentPrincipalId();
     }
 
     /**

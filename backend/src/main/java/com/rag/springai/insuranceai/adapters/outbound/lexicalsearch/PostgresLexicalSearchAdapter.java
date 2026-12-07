@@ -46,6 +46,29 @@ import java.util.UUID;
  * AskInsuranceKnowledgeUseCase} from {@link LexicalSearchResult#termCoverage()}, which is why
  * loosening matching does not loosen grounding. See {@code docs/rag/AUDITORIA_RAG_ES.md}.
  *
+ * <p><b>Why the result window is top-k by rank PLUS the best candidate by coverage (FASE 35).</b>
+ * This used to be a plain {@code ORDER BY lexical_rank DESC LIMIT top-k}, which selected
+ * candidates by one criterion and had them judged by another: {@code ts_rank_cd} decided who
+ * survived the cut, while {@code termCoverage} decides whether anything is evidence. The
+ * configuration comments for {@code min-rank} say it outright - {@code ts_rank_cd} is
+ * unnormalized and "is NOT what separates grounded from ungrounded". Selecting on it and then
+ * cutting can therefore throw away the only chunk that would have qualified, before the evidence
+ * policy ever sees it.
+ *
+ * <p>Measured on the live corpus, not inferred: for FT-207 the best candidate inside the top-8
+ * by rank had coverage 0.40, while a chunk with coverage 0.60 - exactly at the bar - existed and
+ * was discarded by the cut. The question then refused for lack of evidence that was present in
+ * the corpus the whole time. It is the same defect class as FT-090, one stage earlier.
+ *
+ * <p>The fix adds at most ONE row: the single best candidate by coverage, if the rank cut missed
+ * it. It deliberately does NOT reorder the window - the first top-k positions are still rank
+ * order, so the RRF input ranks of every pre-existing candidate are unchanged and only a trailing
+ * position is added. And it lowers nothing: the extra candidate must still clear coverage,
+ * min-rank and the absent-lexeme rule to count as evidence. Before it was applied, all 58 cases
+ * the dataset expects to refuse were checked for a coverage-qualifying chunk hidden behind the
+ * rank cut; zero were found, so the change cannot turn a refusal into a false grounding
+ * ({@code scripts/fase35_lexical_evidence_diagnosis.py --risk}).
+ *
  * <p>The lexeme list is reassembled into a {@code tsquery} via {@code quote_literal} and a
  * {@code ::tsquery} cast rather than {@code to_tsquery}: the cast's input parser stores lexemes
  * verbatim, whereas {@code to_tsquery} would run them through a dictionary a second time and
@@ -102,31 +125,46 @@ public class PostgresLexicalSearchAdapter implements LexicalSearchPort {
                            (SELECT string_agg(quote_literal(term), ' | ')
                             FROM unnest(terms) AS term)::tsquery AS query
                     FROM query_lexemes
-                )
-                SELECT id,
-                       content,
-                       metadata,
-                       ts_rank_cd(content_tsv, query_tsquery.query) AS lexical_rank,
-                       cardinality(query_tsquery.terms) AS query_term_count,
-                       (SELECT count(*)
-                        FROM unnest(query_tsquery.terms) AS term
-                        WHERE term = ANY (tsvector_to_array(content_tsv))) AS matched_term_count,
-                       -- FASE 34 (FT-148): cuantos lexemas de la pregunta no aparecen en NINGUN
-                       -- chunk del corpus. Es propiedad de la PREGUNTA frente al corpus, no de la
-                       -- fila, asi que vale lo mismo en todas las filas devueltas; se calcula aqui
-                       -- para no anadir un viaje extra a la base en cada consulta.
-                       (SELECT count(*)
-                        FROM unnest(query_tsquery.terms) AS term
-                        WHERE NOT EXISTS (SELECT 1 FROM %2$s c
-                                          WHERE c.content_tsv @@ quote_literal(term)::tsquery))
-                           AS absent_term_count
-                FROM %2$s, query_tsquery
-                WHERE content_tsv @@ query_tsquery.query
+                ), candidates AS (
+                    SELECT id,
+                           content,
+                           metadata,
+                           ts_rank_cd(content_tsv, query_tsquery.query) AS lexical_rank,
+                           cardinality(query_tsquery.terms) AS query_term_count,
+                           (SELECT count(*)
+                            FROM unnest(query_tsquery.terms) AS term
+                            WHERE term = ANY (tsvector_to_array(content_tsv))) AS matched_term_count,
+                           -- FASE 34 (FT-148): cuantos lexemas de la pregunta no aparecen en NINGUN
+                           -- chunk del corpus. Es propiedad de la PREGUNTA frente al corpus, no de
+                           -- la fila, asi que vale lo mismo en todas las filas devueltas; se
+                           -- calcula aqui para no anadir un viaje extra a la base en cada consulta.
+                           (SELECT count(*)
+                            FROM unnest(query_tsquery.terms) AS term
+                            WHERE NOT EXISTS (SELECT 1 FROM %2$s c
+                                              WHERE c.content_tsv @@ quote_literal(term)::tsquery))
+                               AS absent_term_count
+                    FROM %2$s, query_tsquery
+                    WHERE content_tsv @@ query_tsquery.query
                 """.formatted(TEXT_SEARCH_CONFIG, tableName));
         List<Object> params = new ArrayList<>();
         params.add(query);
         RetrievalFilterSql.appendConditions(sql, params, filter);
-        sql.append(" ORDER BY lexical_rank DESC, id LIMIT ?");
+        sql.append("""
+                )
+                SELECT id, content, metadata, lexical_rank, query_term_count,
+                       matched_term_count, absent_term_count
+                FROM (
+                    SELECT candidates.*,
+                           row_number() OVER (ORDER BY lexical_rank DESC, id) AS by_rank,
+                           row_number() OVER (
+                               ORDER BY matched_term_count::numeric
+                                            / NULLIF(query_term_count, 0) DESC,
+                                        lexical_rank DESC, id) AS by_coverage
+                    FROM candidates
+                ) ranked
+                WHERE by_rank <= ? OR by_coverage = 1
+                ORDER BY lexical_rank DESC, id
+                """);
         params.add(topK);
 
         return jdbcTemplate.query(sql.toString(), this::mapRow, params.toArray());

@@ -45,11 +45,23 @@ server {
         # FASE 34 (F33-001). 30s here was survivable only while the chat provider was `fake` and
         # answers came back in milliseconds. With a real local model generating on CPU
         # (llama3.2:3b), a single answer takes tens of seconds and a cold model load was measured
-        # at 73.6s, so 30s turns a slow-but-correct answer into a 504 at the edge. This must stay
-        # >= the gateway's own `response-timeout` and the backend's Ollama read timeout, otherwise
-        # the outermost hop gives up first and the user sees a gateway error instead of the
-        # backend's own handled failure.
-        proxy_read_timeout 180s;
+        # at 73.6s, so 30s turns a slow-but-correct answer into a 504 at the edge.
+        #
+        # FASE 35 (bloque 6). The three hops were all set to exactly 180s. "Equal" does not
+        # satisfy the ordering this chain needs: the WAF receives the request first, so its clock
+        # starts first and it therefore expires FIRST. The user would get a bare nginx 504 - no
+        # error contract, no traceId - while the backend kept generating an answer nobody would
+        # read. The budget has to DECREASE inward so the innermost hop fails first and the
+        # application's own error handling is what reaches the browser:
+        #
+        #   WAF (here)        220s   <- outermost, most slack
+        #   gateway           200s
+        #   backend -> Ollama 180s   <- innermost, expires first, returns a handled error
+        #
+        # Measured headroom: the slowest single answer observed at concurrency 5 was 146.6s
+        # (scripts/fase35_concurrency_probe.py), so 180s is the generation budget and the 40s
+        # above it is for the two proxy hops, not for the model.
+        proxy_read_timeout 220s;
         set $upstream_api ${API_BACKEND};
         proxy_pass $upstream_api;
     }

@@ -278,6 +278,14 @@ services:
       # model made the backend fail to START with "Read timed out". 180 s covers both measurements
       # with margin. This is not a blanket large timeout - it is sized to the model load, and the
       # keep-alive options below are what keep normal requests off that path.
+      #
+      # FASE 35 (bloque 6): este es el salto MAS INTERNO de la cadena y debe ser el que expire
+      # ANTES, para que el fallo lo gestione la aplicacion (contrato de error + traceId) y no un
+      # 504 ciego de nginx. La cadena queda escalonada hacia dentro:
+      #   WAF 220 s  >  gateway 200 s  >  backend -> Ollama 180 s
+      # Los tres valian 180 s, y tres tiempos iguales no se ordenan: compiten, y pierde el que
+      # arranco el reloj primero (el WAF, que recibe la peticion). Peor respuesta medida a
+      # concurrencia 5: 146,6 s (scripts/fase35_concurrency_probe.py).
       SPRING_HTTP_CLIENTS_READ_TIMEOUT: ${SPRING_HTTP_CLIENTS_READ_TIMEOUT:-180s}
       # Keeps bge-m3 (1,08 GB) and llama3.2:3b (1,88 GB) resident for an hour of inactivity, so
       # the cold-load cost above is paid once rather than on every idle period.
@@ -328,6 +336,15 @@ services:
     # sink must never break the thing it describes (see RateLimitingFilter's identical note).
     # A fixed, resolvable hostname removes the dependency on DNS for the container's own name.
     hostname: backend
+    volumes:
+      # FASE 35 (bloque 7): los resultados autoritativos del benchmark, en SOLO LECTURA.
+      # La pantalla Evaluation mostraba el dataset interno de regresion y no tenia forma de
+      # ensenar la calidad real (F33-009, cerrado a medias). Ahora la lee de aqui.
+      #
+      # `:ro` no es decorativo. La alternativa -un endpoint que acepte un resumen enviado por el
+      # cliente- permitiria publicar metricas de calidad inventadas en la propia pantalla del
+      # producto. El backend solo lee lo que escribio el arnes; no existe camino de escritura.
+      - ./benchmarks/results:/app/benchmark-results:ro
     ports:
       # Published for direct developer access (Swagger UI, curl) - real network segmentation
       # (removing this and routing every external call through the gateway/WAF only) is FASE 40's
@@ -345,7 +362,13 @@ services:
       otel-collector:
         condition: service_started
     healthcheck:
-      test: ["CMD-SHELL", "curl --fail --silent http://localhost:8080/actuator/health | grep -q '\"status\":\"UP\"' || exit 1"]
+      # FASE 35 (bloque 6): era `/actuator/health`, el agregado. Al anadir el indicador del
+      # modelo de embeddings, el agregado pasa a reflejar -correctamente- que sin Ollama la
+      # aplicacion no puede responder; pero un contenedor no debe declararse enfermo porque una
+      # dependencia externa este caida, y reiniciarlo no levanta Ollama. La sonda del contenedor
+      # usa `liveness` ("¿hay que reiniciar esto?") y el agregado queda para la insignia de la
+      # interfaz y para `readiness` ("¿puede atender trafico?").
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:8080/actuator/health/liveness | grep -q '\"status\":\"UP\"' || exit 1"]
       interval: 15s
       timeout: 5s
       retries: 10

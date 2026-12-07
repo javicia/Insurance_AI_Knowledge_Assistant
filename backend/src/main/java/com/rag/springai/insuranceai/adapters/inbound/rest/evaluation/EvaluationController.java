@@ -3,6 +3,7 @@ package com.rag.springai.insuranceai.adapters.inbound.rest.evaluation;
 import com.rag.springai.insuranceai.application.evaluation.EvaluationRunNotFoundException;
 import com.rag.springai.insuranceai.application.evaluation.EvaluationRunnerService;
 import com.rag.springai.insuranceai.domain.evaluation.EvaluationRunId;
+import com.rag.springai.insuranceai.ports.outbound.BenchmarkResultsPort;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
@@ -32,9 +33,12 @@ import java.util.List;
 class EvaluationController {
 
     private final EvaluationRunnerService evaluationRunnerService;
+    private final BenchmarkResultsPort benchmarkResultsPort;
 
-    EvaluationController(EvaluationRunnerService evaluationRunnerService) {
+    EvaluationController(EvaluationRunnerService evaluationRunnerService,
+            BenchmarkResultsPort benchmarkResultsPort) {
         this.evaluationRunnerService = evaluationRunnerService;
+        this.benchmarkResultsPort = benchmarkResultsPort;
     }
 
     @PostMapping("/runs")
@@ -53,6 +57,27 @@ class EvaluationController {
         return evaluationRunnerService.findById(EvaluationRunId.of(id))
                 .map(EvaluationRunResponse::from)
                 .orElseThrow(() -> new EvaluationRunNotFoundException(EvaluationRunId.of(id)));
+    }
+
+    /**
+     * FASE 35 (bloque 7). The authoritative measurement over the full 255-case Spanish dataset,
+     * read from what {@code benchmarks/run_quality.py} produced against this deployment.
+     *
+     * <p>This exists because F33-009 was only partly fixed: the screen stopped claiming the
+     * built-in 106-case regression set was the system's quality, but it still had no way to show
+     * what the quality actually is. Returning 204 when nothing has been measured is deliberate -
+     * an empty body reads as "not measured", whereas zeros would read as "measured zero".
+     */
+    @GetMapping("/benchmark/latest")
+    @Operation(summary = "The newest full-dataset benchmark run, or 204 if none was ever recorded",
+            description = "Read-only. These figures are produced by the benchmark harness driving "
+                    + "the deployed stack through the WAF; the application never writes them, so "
+                    + "no caller can publish fabricated quality metrics through this API.")
+    ResponseEntity<BenchmarkRunSummaryResponse> latestBenchmarkRun() {
+        return benchmarkResultsPort.latest()
+                .map(BenchmarkRunSummaryResponse::from)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.noContent().build());
     }
 
     @GetMapping("/runs/recent")

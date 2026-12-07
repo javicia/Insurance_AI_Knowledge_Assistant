@@ -368,6 +368,22 @@ management:
       # Never leak DB/Kafka connection details in an unauthenticated response (Boot's own
       # default - kept explicit here so it is not accidentally loosened to "always").
       show-details: never
+      group:
+        # FASE 35 (bloque 6). `readiness` means "can this instance serve its purpose", and this
+        # application's purpose needs the embedding model: every question is embedded before
+        # anything else happens. Boot's default readiness group contains only `readinessState`,
+        # so without this line a stopped Ollama left readiness green.
+        #
+        # El contribuidor se llama `embeddingModel` y no `ollamaModel` porque existe con
+        # CUALQUIER proveedor: un grupo declarado aqui se valida al arrancar, y un contribuidor
+        # condicional rompia el arranque de toda configuracion que no fuese ollama.
+        #
+        # `liveness` is deliberately left untouched. Liveness answers a different question -
+        # "should this container be restarted" - and restarting the backend does not bring Ollama
+        # back. Conflating them would turn an outage of a dependency into a restart loop of a
+        # perfectly healthy process.
+        readiness:
+          include: readinessState,embeddingModel
 
 # FASE 25 (Distributed Tracing): `otel.*`, not `management.tracing.*`/`management.otlp.tracing.*`
 # - this project uses the OpenTelemetry-project-maintained `opentelemetry-spring-boot-starter`

@@ -9,8 +9,7 @@
       <p>
         Results of the <strong>built-in regression dataset</strong>, a small smoke-test set run
         in-process. These percentages measure that set only - they are not the system's overall
-        answer quality, which is measured separately by the 255-question evaluation under
-        <code>benchmarks/</code>.
+        answer quality, which is the 255-question measurement shown below.
       </p>
     </div>
     <button type="button" mat-flat-button [disabled]="running()" (click)="runBuiltInDataset()">
@@ -18,6 +17,68 @@
       {{ running() ? 'Running…' : 'Run evaluation' }}
     </button>
   </header>
+
+  <!-- FASE 35 (bloque 7): F33-009 was only half closed. The header above correctly stopped
+       claiming the built-in set was the system's quality, but the screen still had no way to show
+       what the quality actually is. This panel is that measurement: the full 255-case dataset, run
+       by the benchmark harness against this deployment through the WAF, read-only. -->
+  @if (benchmarkLoaded()) {
+    @if (benchmark(); as run) {
+      <section class="evaluation-page__benchmark" aria-labelledby="benchmark-heading">
+        <h2 id="benchmark-heading">Full dataset measurement ({{ run.totalCases }} questions)</h2>
+        <p class="evaluation-page__benchmark-provenance">
+          Served by <strong>{{ run.provider || 'unknown provider' }}</strong> through
+          <code>{{ run.topology }}</code>, build <code>{{ run.gitCommit }}</code>, measured
+          {{ run.capturedAt }}.
+        </p>
+
+        <dl class="evaluation-page__benchmark-metrics">
+          <div>
+            <dt>Overall accuracy</dt>
+            <dd>{{ asPercent(run.overallAccuracy) }}</dd>
+          </div>
+          <div>
+            <dt>MRR</dt>
+            <dd>{{ asNumber(run.mrr) }}</dd>
+          </div>
+          <div>
+            <dt>Citations on grounded answers</dt>
+            <dd>{{ asPercent(run.citationPresenceOnGroundedAnswers) }}</dd>
+          </div>
+          <div>
+            <!-- The number that matters most for trust: a refusal answered as if grounded. -->
+            <dt>False grounding</dt>
+            <dd>{{ run.falseGroundingCount ?? '—' }}</dd>
+          </div>
+          @for (entry of recallEntries(run); track entry.k) {
+            <div>
+              <dt>Recall&#64;{{ entry.k }}</dt>
+              <dd>{{ asPercent(entry.value) }}</dd>
+            </div>
+          }
+        </dl>
+
+        <!-- Shown, not hidden: a figure whose caveats are invisible is a figure that will be
+             misread, which is the defect this panel exists to close. -->
+        @if (run.caveats.length) {
+          <ul class="evaluation-page__benchmark-caveats">
+            @for (caveat of run.caveats; track caveat) {
+              <li>{{ caveat }}</li>
+            }
+          </ul>
+        }
+      </section>
+    } @else {
+      <section class="evaluation-page__benchmark">
+        <h2>Full dataset measurement</h2>
+        <!-- "Never measured" must not look like "measured zero". -->
+        <p>
+          No full-dataset benchmark has been recorded for this deployment yet. Run
+          <code>python benchmarks/run_quality.py</code> to produce one.
+        </p>
+      </section>
+    }
+  }
 
   <!-- FASE 34 (F33-004): a refused or failed run is reported, not swallowed. -->
   @if (runError(); as error) {

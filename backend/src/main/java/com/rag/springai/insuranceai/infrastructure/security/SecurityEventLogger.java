@@ -1,6 +1,7 @@
 package com.rag.springai.insuranceai.infrastructure.security;
 
 import com.rag.springai.insuranceai.domain.security.SecurityEvent;
+import org.springframework.security.core.context.SecurityContextHolder;
 import com.rag.springai.insuranceai.ports.outbound.SecurityEventPort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,6 +35,15 @@ public class SecurityEventLogger implements SecurityEventPort {
      *  the security-event sink itself, so that failure is never mistaken for a normal security
      *  event by anything consuming the {@code security-events} stream downstream. */
     private static final Logger failureLog = LoggerFactory.getLogger(SecurityEventLogger.class);
+
+    @Override
+    public String currentPrincipalId() {
+        // FASE 35 (bloque 13): esta es la cara de infraestructura de la resolucion del principal.
+        // Antes la leia AskInsuranceKnowledgeUseCase, que es capa de aplicacion y era el unico
+        // sitio de toda esa capa que importaba un tipo del framework.
+        var authentication = SecurityContextHolder.getContext().getAuthentication();
+        return authentication != null ? authentication.getName() : null;
+    }
 
     @Override
     public void log(SecurityEvent event) {

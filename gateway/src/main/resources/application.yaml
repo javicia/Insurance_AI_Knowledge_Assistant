@@ -20,9 +20,14 @@ spring:
             # FASE 34 (F33-001): 30s predates the real chat model. A local CPU model needs tens of
             # seconds per answer (cold load measured at 73.6s), and this is the middle hop of
             # WAF -> gateway -> backend: if it expires first the backend's work is discarded and
-            # its own error handling never reaches the browser. Kept aligned with the WAF's
-            # `proxy_read_timeout` in waf/conf/default.conf.template.
-            response-timeout: ${INSURANCE_AI_GATEWAY_RESPONSE_TIMEOUT:180s}
+            # its own error handling never reaches the browser.
+            #
+            # FASE 35 (bloque 6): was 180s, identical to both neighbours. Three equal timeouts do
+            # not order themselves - they race, and the hop whose clock started first (the WAF)
+            # loses. The chain now decreases inward so the innermost hop is always the one that
+            # gives up first: WAF 220s > gateway 200s > backend->Ollama 180s. Full rationale in
+            # waf/conf/default.conf.template.
+            response-timeout: ${INSURANCE_AI_GATEWAY_RESPONSE_TIMEOUT:200s}
           # Explicit routes only  - the gateway knows route paths,
           # allowed methods, and technical policy, never Document/RAG/Governance/Audit domain
           # concepts. Every route also caps request size (RequestSize filter) - a deliberately

@@ -43,3 +43,28 @@ build/
 
 ### FASE 34: respaldos locales de datos (no son secretos, pero no deben versionarse) ###
 backups/
+
+### FASE 35 (bloque 15): artefactos de auditoria y sondas de depuracion ###
+# Al abrir la FASE 35 el indice arrastraba 60 entradas que no existian en disco y que sumaban
+# 182,9 MB, entre ellas `target-audit/running-app.jar` (168 MB). Un artefacto de build de ese
+# tamano en el historial no se puede deshacer sin reescribirlo, asi que lo que hay que arreglar
+# no es el indice: es que estos caminos puedan entrar en el.
+target-audit/
+__pycache__/
+*.pyc
+
+# Volcados y sondas de un solo uso, generados en la raiz durante las auditorias.
+/check*.py
+/check*.json
+/conditions_tmp*.json
+/jaeger_*.json
+/netty_search.json
+/make_*_pdf.py
+/apply_*_fix.py
+/e2e_*.pdf
+/ollama_tags.json
+e2e/debug-*.mjs
+
+# Informes de Playwright y resultados intermedios.
+e2e/playwright-report/
+e2e/test-results/

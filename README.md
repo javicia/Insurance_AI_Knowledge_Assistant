@@ -26,8 +26,12 @@ served behind its own API Gateway - see [Frontend](#frontend) and
 - Flyway (sole schema owner - `src/main/resources/db/migration`)
 - DDD + Hexagonal Architecture (Ports & Adapters), Modular Monolith, boundaries enforced by
   ArchUnit (`ArchitectureTest`) - see `docs/adr/ADR-001-HEXAGONAL-ARCHITECTURE.md`
-- OpenAI and Anthropic as pluggable LLM providers (`LlmProvider` port), plus a deterministic
-  `fake` provider for offline testing/demo - never presented as a real provider
+- **Ollama running locally is the deployed provider**: `llama3.2:3b` for generation and
+  `bge-m3` (1024 dimensions) for embeddings. OpenAI and Anthropic remain pluggable behind the
+  `LlmProvider` port, and a deterministic `fake` provider exists for offline testing - never
+  presented as a real provider. `INSURANCE_AI_LOCAL_ONLY=true` in the Compose deployment refuses
+  to start with a commercial provider *or* with the stub, so the running system cannot quietly
+  stop being what it claims to be (this is the F33-001 defect, and the flag is its fix)
 
 ## Architecture: independent deployables behind a single edge
 
@@ -93,12 +97,24 @@ the same `docker-compose.yml`.
 
 ### Option A - full product in Docker (no local Node/Java toolchain needed)
 
-**Prerequisites**: Docker only.
+**Prerequisites**: Docker, and [Ollama](https://ollama.com) running on the host with the two
+models this deployment uses. Ollama is deliberately *not* containerized - the weights already
+live on the host and duplicating ~3 GB into an image buys nothing.
 
 ```bash
-cp .env.example .env   # defaults already work with the fake provider, no real API keys needed
+ollama pull bge-m3          # embeddings, 1024 dimensions
+ollama pull llama3.2:3b     # generation
+
+cp .env.example .env        # defaults to the ollama provider; no API keys needed, none are read
 docker compose up -d --build
 ```
+
+> No commercial API key is required or used. `INSURANCE_AI_LOCAL_ONLY=true` in
+> `docker-compose.yml` actively *refuses to start* with a commercial provider, and also refuses
+> the `fake` stub - a flag asserting "this is a real local deployment" cannot be satisfied by an
+> adapter that answers `[FAKE PROVIDER - not a real LLM call]`. Until FASE 35 `.env.example`
+> still said `INSURANCE_AI_PROVIDER=fake`, so following this section on a fresh clone produced a
+> backend that would not boot. Both were corrected together.
 
 This builds and starts all ten services: `postgres`, `kafka`, `kafka-ui`, `keycloak` (OAuth2/
 OIDC IAM), `backend` (Spring Boot API), `gateway` (Spring Cloud Gateway), `waf` (ModSecurity/OWASP
@@ -149,21 +165,26 @@ docker compose up -d postgres kafka kafka-ui
 - Kafka: `localhost:9094` (external listener, for the app running on the host)
 - Kafka UI: `http://localhost:8081`
 
-**3. Configure credentials** (optional for a fake-provider demo):
+**3. Configure the provider** (no credentials involved):
 
 ```bash
 cp .env.example .env
-# fill in OPENAI_API_KEY / ANTHROPIC_API_KEY only if you want a real provider call
+# Defaults to ollama. Leave OPENAI_API_KEY / ANTHROPIC_API_KEY commented out: the verified
+# deployment never reads them, and local-only mode refuses to start with a commercial provider.
 ```
 
 **4. Run the backend** (Flyway migrates the schema automatically on startup):
 
 ```bash
 cd backend
-./mvnw spring-boot:run
-# or, to run without any real LLM credentials:
-INSURANCE_AI_PROVIDER=fake ./mvnw spring-boot:run
+./mvnw spring-boot:run      # uses the ollama provider from .env; needs Ollama on :11434
 ```
+
+Running the host backend with `INSURANCE_AI_PROVIDER=fake` is still possible for work that does
+not touch the RAG/LLM subsystem, because `INSURANCE_AI_LOCAL_ONLY` is only set in
+`docker-compose.yml`, not in `application.yaml`. What it gives you is a stub that answers
+`[FAKE PROVIDER - not a real LLM call]` - useful for frontend or routing work, worthless for
+judging answer quality, and not what the containerized deployment runs.
 
 **5. Run the frontend** (separate terminal - `proxy.conf.json` forwards `/api`/`/actuator` to
 `:8080`, so `ng serve` talks directly to the host-run backend without needing the gateway for local
@@ -290,6 +311,22 @@ ask → citation → audit trace demo end to end.
 
 ## Documentation map
 
+**Start here — what is true *now*:**
+
+- **`docs/operations/FINAL_RELEASE_REPORT_ES.md`** — the single authoritative statement of the
+  delivered version: what works, what is measured, with which numbers, and what the known
+  limitations are.
+- **`docs/operations/FASE_35_CHECKPOINT_ES.md`** — per-block evidence behind that report, including
+  the defects found and fixed while producing it.
+
+> **How to read the rest of `docs/`.** Anything named after a phase (`FASE_29_…`,
+> `FASE_34_…`) or living under `docs/audits/` is a **historical record, frozen at its own date**,
+> and is deliberately *not* rewritten when later phases change the system - a report that gets
+> edited to match the present stops being evidence of what was true when it was written. So where
+> a phase document and the final report disagree about a current value (corpus size, similarity
+> threshold, which provider is deployed), **the final report is the current one** and the phase
+> document is the record of an earlier state. The topic docs below are kept current.
+
 - **Architecture**: `docs/architecture/ARCHITECTURE.md`, `C4.md`, `COMPONENTS.md`
 - **Frontend**: `docs/frontend/FRONTEND_ARCHITECTURE.md`, `UI_GUIDELINES.md`
 - **RAG design**: `docs/rag/RAG_DESIGN.md`, `HYBRID_SEARCH.md`, `RERANKING.md`, `EMBEDDINGS.md`
@@ -301,6 +338,12 @@ ask → citation → audit trace demo end to end.
 - **Testing strategy**: `docs/testing/TESTCONTAINERS.md` (backend); frontend testing is covered in
   `docs/frontend/FRONTEND_ARCHITECTURE.md` section 11 rather than a separate file
 - **Demo / manual E2E walkthrough**: `docs/demo/DEMO_GUIDE.md`, `FINAL_FRONTEND_AUDIT.md`
+- **Operations (deployment, rollback, phase evidence)**: `docs/operations/` - in particular
+  `FASE_34_DESPLIEGUE_Y_ROLLBACK_ES.md` for the deployment and rollback procedure, which FASE 35
+  executed in both directions rather than only describing
+- **Benchmarks**: `benchmarks/` (harness + `config/benchmark.yaml`) and `benchmarks/results/`
+  (machine-readable results; every file records the provider, commit and threshold it was produced
+  under, so a figure cannot be misattributed to a configuration that did not produce it)
 - **Every architectural decision**: `docs/adr/ADR-001` through `ADR-016`
 
 There is no separate `docs/DEVELOPMENT.md`/`docs/DEPLOYMENT.md`/`docs/TESTING.md`: this README's

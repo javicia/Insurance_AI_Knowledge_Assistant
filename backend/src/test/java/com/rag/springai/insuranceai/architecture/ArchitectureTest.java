@@ -8,7 +8,9 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import static com.tngtech.archunit.base.DescribedPredicate.not;
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAPackage;
+import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAnyPackage;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.Architectures.layeredArchitecture;
@@ -65,6 +67,41 @@ class ArchitectureTest {
                         BASE_PACKAGE + ".adapters..",
                         BASE_PACKAGE + ".infrastructure..")
                 .because("the application layer only depends on domain and ports (ADR-001)")
+                .check(importedClasses);
+    }
+
+    /**
+     * FASE 35 (bloque 13). The gap that let a real leak live for several phases.
+     *
+     * <p>{@code domainMustBeFrameworkFree} covers only {@code domain..}, and
+     * {@code applicationMustNotDependOnAdaptersOrInfrastructure} forbids only this project's own
+     * adapter/infrastructure packages - neither says anything about the application layer
+     * depending on the <em>framework</em>. So
+     * {@code AskInsuranceKnowledgeUseCase} reading {@code SecurityContextHolder} broke no rule and
+     * survived review after review: nothing failed when it appeared.
+     *
+     * <p>Spring's stereotype and configuration-binding annotations are exempt. Forbidding those
+     * would mean hand-rolling a container, which buys nothing - what must not cross the line is
+     * framework <em>behaviour</em>: security contexts, web and servlet types, persistence,
+     * messaging, Spring AI clients. "Who is calling" is now asked through
+     * {@code SecurityEventPort#currentPrincipalId}, implemented on the infrastructure side.
+     */
+    @Test
+    @DisplayName("application must not depend on framework behaviour, only on wiring annotations")
+    void applicationMustNotDependOnFrameworkBehaviour() {
+        noClasses().that().resideInAPackage(BASE_PACKAGE + ".application..")
+                .should().dependOnClassesThat(
+                        resideInAnyPackage(
+                                "org.springframework..",
+                                "jakarta.servlet..",
+                                "org.apache.kafka..",
+                                "jakarta.persistence..",
+                                "java.sql..")
+                                .and(not(resideInAnyPackage(
+                                        "org.springframework.stereotype..",
+                                        "org.springframework.boot.context.properties.."))))
+                .because("the application layer orchestrates domain logic through ports; the only "
+                        + "framework it may name is the wiring that declares it a bean (ADR-001)")
                 .check(importedClasses);
     }
 
