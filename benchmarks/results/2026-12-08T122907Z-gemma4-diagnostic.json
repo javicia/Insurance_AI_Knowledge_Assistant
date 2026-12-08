@@ -1,0 +1,56 @@
+{
+  "measuredAt": "2026-12-08T122907Z",
+  "host": "i5-10500 6C/12T, 31.8 GB RAM, no GPU offload",
+  "systemPromptVersion": "insurance-rag-system-prompt-v1.0",
+  "question": "Con una franquicia de 600 € y un daño peritado de 5.000 €, ¿cuál es la indemnización que me corresponde?",
+  "purpose": "re-evaluate gemma4 after the num_ctx fix freed ~7,4 GB; block 6 recorded a client timeout at 4m57s as a load failure",
+  "candidate": {
+    "model": "gemma4:latest",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 64,
+      "temperature": 0.1,
+      "num_thread": 12,
+      "num_batch": 128
+    },
+    "think": false,
+    "loadSeconds": 300.4490244,
+    "promptEvalSeconds": 24.604897,
+    "promptTokens": 1287,
+    "evalTokens": 64,
+    "tokensPerSecond": 6.418578575687327,
+    "doneReason": "length",
+    "totalSeconds": 337.06835230000434,
+    "ttftSeconds": 327.19573140000284,
+    "answer": "La documentación disponible menciona ejemplos de cálculos de indemnización con diferentes escenarios, pero no contiene una regla general o un ejemplo específico que permita calcular la indemnización exacta basándose únicamente en una franquicia de 600 € y un daño peritado de 5.000 €.\n\nPor lo tanto, la documentación",
+    "thinkingChars": 0,
+    "loaded": [
+      "not-loaded",
+      "0"
+    ]
+  },
+  "incumbent": {
+    "model": "llama3.2:3b",
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 64,
+      "temperature": 0.1,
+      "num_thread": 12
+    },
+    "think": null,
+    "loadSeconds": 66.4633209,
+    "promptEvalSeconds": 15.448101,
+    "promptTokens": 1378,
+    "evalTokens": 64,
+    "tokensPerSecond": 8.626912326981545,
+    "doneReason": "length",
+    "totalSeconds": 91.38039060000301,
+    "ttftSeconds": 83.95844660000148,
+    "answer": "Con base en el contexto proporcionado, puedo ayudarte a determinar la indemnización que corresponde en tu caso específico. Sin embargo, es importante tener en cuenta que la decisión final debe ser tomada por un profesional humano.\n\nEn primer lugar, debemos calcular la cantidad de daño total después de aplic",
+    "thinkingChars": 0,
+    "loaded": [
+      "4096",
+      "2.6 GB"
+    ]
+  }
+}

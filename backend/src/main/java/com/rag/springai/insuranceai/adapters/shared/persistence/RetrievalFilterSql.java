@@ -47,12 +47,56 @@ public final class RetrievalFilterSql {
                 WHERE x.document_version_id = (metadata ->> 'documentVersionId')::uuid)""";
 
     /**
-     * Appends {@code AND metadata ->> 'field' = ?} conditions (one per non-null filter field) to
-     * {@code sql} and the matching values, in the same order, to {@code params}. Always appends the
-     * synthetic-document exclusion (see {@link #EXCLUDE_SYNTHETIC}), which binds no parameter.
+     * FASE 36 (bloque 3). Excludes chunks whose document version is registered as
+     * {@code TEST_FIXTURE} in {@code document_corpus_scope}.
+     *
+     * <p>Eleven of the 37 documents in the main corpus arrived from E2E and earlier-phase test
+     * runs. They were not inert: in the FASE 35 anti-overfitting battery, <em>"¿Me cubre el seguro
+     * la rotura de una tubería en el baño de casa?"</em> came back {@code DOCUMENT_GROUNDED} with
+     * {@code Home Premium Policy} - a HOME insurance test fixture - among its eight citations. The
+     * functional corpus is motor insurance; a home-insurance fixture must never be able to support
+     * an answer from this assistant.
+     *
+     * <p><b>Why a separate table from {@link #EXCLUDE_SYNTHETIC}.</b> The two statements mean
+     * different things and merging them would destroy information. That one says "this is
+     * synthetic rubbish that should never have been here"; this one says "this is a legitimate
+     * test fixture that does not belong to the functional corpus". Test documents must stay
+     * available to the tests that need them, so the scope is <em>named</em> rather than listed as
+     * excluded - naming it is what makes including it again a configuration decision instead of a
+     * data change.
+     *
+     * <p>Identified by provenance, never by language: the source filename is not among the 26
+     * curated corpus PDFs, and the document has a single chunk where curated ones have 42 to 156.
+     * See {@code V13__test_fixture_corpus_scope.sql} for the full reasoning, including the
+     * document a laxer criterion would have isolated by mistake.
      */
-    public static void appendConditions(StringBuilder sql, List<Object> params, RetrievalFilter filter) {
+    private static final String EXCLUDE_TEST_FIXTURES = """
+             AND NOT EXISTS (
+                SELECT 1 FROM document_corpus_scope s
+                WHERE s.document_version_id = (metadata ->> 'documentVersionId')::uuid
+                  AND s.scope = 'TEST_FIXTURE')""";
+
+    /**
+     * Appends {@code AND metadata ->> 'field' = ?} conditions (one per non-null filter field) to
+     * {@code sql} and the matching values, in the same order, to {@code params}. Always appends
+     * the synthetic-document exclusion ({@link #EXCLUDE_SYNTHETIC}) and, unless
+     * {@code includeTestFixtures} is set, the test-fixture exclusion
+     * ({@link #EXCLUDE_TEST_FIXTURES}). Neither binds a parameter.
+     *
+     * <p><b>Why {@code includeTestFixtures} is a parameter and not a {@link RetrievalFilter}
+     * field.</b> {@code RetrievalFilter} models <em>metadata restrictions a caller asks for</em>
+     * (this document, this page, this classification). Which corpus the deployment serves is not
+     * that: it is a property of the environment, decided once at configuration time, and no
+     * caller in the application layer should be able to vary it per question. Putting it on the
+     * record would also have meant touching 7 construction sites and 37 {@code none()} calls to
+     * express something none of them care about.
+     */
+    public static void appendConditions(StringBuilder sql, List<Object> params, RetrievalFilter filter,
+            boolean includeTestFixtures) {
         sql.append(EXCLUDE_SYNTHETIC);
+        if (!includeTestFixtures) {
+            sql.append(EXCLUDE_TEST_FIXTURES);
+        }
         if (filter.documentId() != null) {
             sql.append(" AND metadata ->> 'documentId' = ?");
             params.add(filter.documentId().toString());

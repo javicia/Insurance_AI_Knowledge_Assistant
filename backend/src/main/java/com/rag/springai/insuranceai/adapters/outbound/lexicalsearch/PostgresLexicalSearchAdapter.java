@@ -103,10 +103,21 @@ public class PostgresLexicalSearchAdapter implements LexicalSearchPort {
 
     private final String tableName;
 
+    /**
+     * FASE 36 (bloque 3): si el retrieval incluye los documentos marcados como `TEST_FIXTURE` en
+     * `document_corpus_scope`. Falso en el despliegue funcional; verdadero sólo donde las pruebas
+     * necesitan ese material (entorno aislado o perfil de pruebas). Es configuración del entorno,
+     * no una decisión por consulta.
+     */
+    private final boolean includeTestFixtures;
+
     public PostgresLexicalSearchAdapter(JdbcTemplate jdbcTemplate,
             @org.springframework.beans.factory.annotation.Value("${insurance-ai.rag.vector-table:vector_store}")
-            String configuredTable) {
+            String configuredTable,
+            @org.springframework.beans.factory.annotation.Value("${insurance-ai.rag.corpus.include-test-fixtures:false}")
+            boolean includeTestFixtures) {
         this.jdbcTemplate = jdbcTemplate;
+        this.includeTestFixtures = includeTestFixtures;
         if (!ALLOWED_TABLE_NAMES.contains(configuredTable)) {
             throw new IllegalArgumentException("insurance-ai.rag.vector-table must be one of "
                     + ALLOWED_TABLE_NAMES + ", but was '" + configuredTable + "'");
@@ -148,7 +159,7 @@ public class PostgresLexicalSearchAdapter implements LexicalSearchPort {
                 """.formatted(TEXT_SEARCH_CONFIG, tableName));
         List<Object> params = new ArrayList<>();
         params.add(query);
-        RetrievalFilterSql.appendConditions(sql, params, filter);
+        RetrievalFilterSql.appendConditions(sql, params, filter, includeTestFixtures);
         sql.append("""
                 )
                 SELECT id, content, metadata, lexical_rank, query_term_count,

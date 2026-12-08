@@ -82,7 +82,7 @@ class AskInsuranceKnowledgeUseCaseTest {
 
     private final AskInsuranceKnowledgeUseCase useCase = new AskInsuranceKnowledgeUseCase(hybridRetrievalService,
             llmProvider, documentRepository, properties, inputGuardService, promptRepository, auditService,
-            meterRegistry, securityEventLogger, new GeneralAiFallbackPolicy(properties), new GeneralAiBudgetLedger(properties, com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference(), java.time.Clock.systemDefaultZone()), new com.rag.springai.insuranceai.application.benchmark.LlmCostCalculator(com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference()), new QueryScopeClassifier(), new SufficientEvidencePolicy(properties));
+            meterRegistry, securityEventLogger, new GeneralAiFallbackPolicy(properties), new GeneralAiBudgetLedger(properties, com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference(), java.time.Clock.systemDefaultZone()), new com.rag.springai.insuranceai.application.benchmark.LlmCostCalculator(com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference()), new QueryScopeClassifier(), new InsuranceLineClassifier("auto"), new NumericClaimVerifier(), new ExclusionPolarityVerifier(), new SufficientEvidencePolicy(properties));
 
     @BeforeEach
     void stubGuardsAsClean() {
@@ -156,7 +156,7 @@ class AskInsuranceKnowledgeUseCaseTest {
     private AskInsuranceKnowledgeUseCase useCaseWithProperties(InsuranceAiProperties props) {
         return new AskInsuranceKnowledgeUseCase(hybridRetrievalService, llmProvider, documentRepository, props,
                 inputGuardService, promptRepository, auditService, meterRegistry, securityEventLogger,
-                new GeneralAiFallbackPolicy(props), new GeneralAiBudgetLedger(props, com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference(), java.time.Clock.systemDefaultZone()), new com.rag.springai.insuranceai.application.benchmark.LlmCostCalculator(com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference()), new QueryScopeClassifier(), new SufficientEvidencePolicy(props));
+                new GeneralAiFallbackPolicy(props), new GeneralAiBudgetLedger(props, com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference(), java.time.Clock.systemDefaultZone()), new com.rag.springai.insuranceai.application.benchmark.LlmCostCalculator(com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference()), new QueryScopeClassifier(), new InsuranceLineClassifier("auto"), new NumericClaimVerifier(), new ExclusionPolarityVerifier(), new SufficientEvidencePolicy(props));
     }
 
     private HybridRetrievalOutcome outcomeOf(RetrievalOutcome retrievalOutcome, HybridRetrievalResult... candidates) {

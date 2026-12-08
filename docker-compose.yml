@@ -300,6 +300,31 @@ services:
       # models release their memory after an hour of inactivity instead of holding ~3 GB forever.
       SPRING_AI_OLLAMA_CHAT_OPTIONS_KEEP_ALIVE: ${INSURANCE_AI_OLLAMA_KEEP_ALIVE:-60m}
       SPRING_AI_OLLAMA_EMBEDDING_OPTIONS_KEEP_ALIVE: ${INSURANCE_AI_OLLAMA_KEEP_ALIVE:-60m}
+      # FASE 36 (optimizacion de inferencia). Mismo razonamiento que el keep-alive de arriba, y
+      # por eso estan aqui y no como variables OLLAMA_*: son campos `options` de la peticion, de
+      # modo que afectan SOLO a este backend. El servidor Ollama de este host lo comparten otros
+      # proyectos, y exportar OLLAMA_CONTEXT_LENGTH les cambiaria el contexto sin avisar.
+      #
+      # El valor por defecto no era modesto: `ollama ps` media 10 GB y contexto 65536 para un
+      # modelo de 2,0 GB, de los cuales 7168 MiB eran cache KV de un contexto que el producto no
+      # usa -medido sobre 206 peticiones reales: p50=915, p95=1103, max=1205 tokens de prompt, y
+      # 1514 contando la respuesta-. Nadie eligio 65536: `ollama serve --help` documenta que
+      # OLLAMA_CONTEXT_LENGTH se autodimensiona ("4k/32k/256k based on VRAM") y la peticion no
+      # enviaba num_ctx, asi que no habia nada que lo sobrescribiera.
+      #
+      # Se repiten aqui los valores de application.yaml a proposito: este fichero es lo que lee
+      # quien opera el despliegue, y un parametro de inferencia invisible en el compose es como
+      # estos llegaron a 65536. La justificacion completa de cada numero esta en application.yaml.
+      SPRING_AI_OLLAMA_CHAT_OPTIONS_NUM_CTX: ${INSURANCE_AI_OLLAMA_NUM_CTX:-4096}
+      SPRING_AI_OLLAMA_CHAT_OPTIONS_NUM_PREDICT: ${INSURANCE_AI_OLLAMA_NUM_PREDICT:-512}
+      SPRING_AI_OLLAMA_CHAT_OPTIONS_TEMPERATURE: ${INSURANCE_AI_OLLAMA_TEMPERATURE:-0.1}
+      SPRING_AI_OLLAMA_CHAT_OPTIONS_TOP_K: ${INSURANCE_AI_OLLAMA_TOP_K:-40}
+      SPRING_AI_OLLAMA_CHAT_OPTIONS_TOP_P: ${INSURANCE_AI_OLLAMA_TOP_P:-0.9}
+      # 12 (todos los procesadores logicos del i5-10500), medido - no deducido: la regla habitual
+      # "tantos hilos como nucleos fisicos" dio 7,30 tok/s frente a 8,49 con 12, y el procesado
+      # del prompt bajo de 23,2 s a 16,1 s (scripts/fase36_ollama_thread_ab.py). Bajar a 6 si
+      # alguna vez se permite mas de una generacion simultanea.
+      SPRING_AI_OLLAMA_CHAT_OPTIONS_NUM_THREAD: ${INSURANCE_AI_OLLAMA_NUM_THREAD:-12}
       # FASE 34: the vector table holding bge-m3 (1024-dim) embeddings. `vector_store` keeps its
       # 2.037 original fake v1 (1536-dim) vectors untouched, which is what makes the rollback in
       # docs/operations/FASE_34_DESPLIEGUE_Y_ROLLBACK_ES.md a configuration change and not a

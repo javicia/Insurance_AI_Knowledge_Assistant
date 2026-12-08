@@ -1,0 +1,22 @@
+{
+  "dataset": "evaluation_dataset.csv",
+  "cases": 255,
+  "isolatedSources": [
+    "claims-procedure-fase6.pdf",
+    "claims.pdf",
+    "e2e_claims.pdf",
+    "e2e_kafkadown_probe.pdf",
+    "e2e_policy.pdf",
+    "e2e_test_policy.pdf",
+    "exclusions.pdf",
+    "fire-safety-fase6.pdf",
+    "home-policy.pdf",
+    "home-premium-fase6.pdf",
+    "travel.pdf"
+  ],
+  "onlyIsolatedFixtures": [],
+  "partlyIsolated": [],
+  "noMatchingDocument": [],
+  "partiallyUnresolvedSlugs": [],
+  "verdict": "RULED OUT: every expected document resolves to a FUNCTIONAL document, so block 3's fixture isolation did NOT cause the GROUNDED drop. A different explanation is required."
+}

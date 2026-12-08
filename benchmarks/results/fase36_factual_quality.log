@@ -1,0 +1,17 @@
+==> Calidad factual sobre cifras: 74 casos GROUNDED con cifras
+
+  [  1/74] FT-002   NINGUNA          esperadas=[0.0] faltan=[0.0] sobran=[15.0] cita_rank=None
+  [  2/74] FT-004   NINGUNA          esperadas=[150.0, 300.0, 600.0] faltan=[150.0, 300.0, 600.0] sobran=[] cita_rank=3
+  [  3/74] FT-011   COMPLETA         esperadas=[0.0, 25.0] faltan=[] sobran=[30000.0, 60000.0] cita_rank=3
+  [  4/74] FT-012   PARCIAL          esperadas=[0.0, 2026.0, 5000.0] faltan=[0.0, 2026.0] sobran=[5.0] cita_rank=1
+  [  5/74] FT-026   PARCIAL          esperadas=[0.0, 2026.0, 5000.0] faltan=[0.0, 2026.0] sobran=[] cita_rank=1
+  [  6/74] FT-027   COMPLETA         esperadas=[600.0] faltan=[] sobran=[48.0] cita_rank=4
+  [  7/74] FT-028   COMPLETA         esperadas=[1500.0] faltan=[] sobran=[3.0, 8.0] cita_rank=1
+  [  8/74] FT-029   COMPLETA         esperadas=[10.0] faltan=[] sobran=[] cita_rank=None
+  [  9/74] FT-030   COMPLETA         esperadas=[5.0] faltan=[] sobran=[] cita_rank=7
+  [ 10/74] FT-031   COMPLETA         esperadas=[75.0] faltan=[] sobran=[5.0, 7.0, 10.0, 15.0] cita_rank=5
+  [ 11/74] FT-032   PARCIAL          esperadas=[0.0, 2025.0, 3000.0] faltan=[0.0, 2025.0] sobran=[2026.0, 5000.0] cita_rank=2
+  [ 12/74] FT-033   COMPLETA         esperadas=[25.0] faltan=[] sobran=[0.0] cita_rank=7
+  [ 13/74] FT-034   COMPLETA         esperadas=[150.0, 300.0, 600.0] faltan=[] sobran=[] cita_rank=None
+  [ 14/74] FT-035   COMPLETA         esperadas=[30.0] faltan=[] sobran=[48.0] cita_rank=6
+  [ 15/74] FT-042   COMPLETA         esperadas=[150.0] faltan=[] sobran=[4.0] cita_rank=None

@@ -132,6 +132,26 @@ public final class AskInsuranceKnowledgeUseCase {
     private final GeneralAiBudgetLedger budgetLedger;
     private final LlmCostCalculator llmCostCalculator;
     private final QueryScopeClassifier queryScopeClassifier;
+
+    /**
+     * FASE 36 (bloque 2): decide si la pregunta pertenece al ramo que este corpus documenta.
+     * Responsabilidad distinta de {@code queryScopeClassifier}, que decide la INTENCION: una
+     * pregunta de viaje y una de auto pueden tener la misma intencion.
+     */
+    private final InsuranceLineClassifier insuranceLineClassifier;
+
+    /**
+     * FASE 36 (bloque 8): comprueba de forma determinista que cada importe, porcentaje o plazo
+     * que la respuesta afirma procede de la evidencia, de la pregunta o de un calculo sobre ellas.
+     */
+    private final NumericClaimVerifier numericClaimVerifier;
+
+    /**
+     * FASE 36 (bloque 9): detecta una respuesta que NIEGA una exclusion que la evidencia afirma.
+     * El verificador numerico no puede verlo -no hay cifras- y la recuperacion tampoco -la tabla
+     * correcta si se recupero-: el fallo esta entero en la prosa generada.
+     */
+    private final ExclusionPolarityVerifier exclusionPolarityVerifier;
     private final SufficientEvidencePolicy evidencePolicy;
 
     public AskInsuranceKnowledgeUseCase(HybridRetrievalService hybridRetrievalService, LlmProvider llmProvider,
@@ -140,6 +160,9 @@ public final class AskInsuranceKnowledgeUseCase {
             MeterRegistry meterRegistry, SecurityEventPort securityEventLogger,
             GeneralAiFallbackPolicy generalAiFallbackPolicy, GeneralAiBudgetLedger budgetLedger,
             LlmCostCalculator llmCostCalculator, QueryScopeClassifier queryScopeClassifier,
+            InsuranceLineClassifier insuranceLineClassifier,
+            NumericClaimVerifier numericClaimVerifier,
+            ExclusionPolarityVerifier exclusionPolarityVerifier,
             SufficientEvidencePolicy evidencePolicy) {
         this.hybridRetrievalService = Objects.requireNonNull(hybridRetrievalService,
                 "hybridRetrievalService must not be null");
@@ -157,6 +180,12 @@ public final class AskInsuranceKnowledgeUseCase {
         this.llmCostCalculator = Objects.requireNonNull(llmCostCalculator, "llmCostCalculator must not be null");
         this.queryScopeClassifier = Objects.requireNonNull(queryScopeClassifier,
                 "queryScopeClassifier must not be null");
+        this.insuranceLineClassifier = Objects.requireNonNull(insuranceLineClassifier,
+                "insuranceLineClassifier must not be null");
+        this.numericClaimVerifier = Objects.requireNonNull(numericClaimVerifier,
+                "numericClaimVerifier must not be null");
+        this.exclusionPolarityVerifier = Objects.requireNonNull(exclusionPolarityVerifier,
+                "exclusionPolarityVerifier must not be null");
         this.evidencePolicy = Objects.requireNonNull(evidencePolicy, "evidencePolicy must not be null");
     }
 
@@ -208,6 +237,36 @@ public final class AskInsuranceKnowledgeUseCase {
             // NO_ANSWER, never BLOCKED: blocking is for an attack on the system, and an employee
             // asking to change a phone number is not attacking anything. The generic no-answer
             // message is also what keeps this safe - it cannot imply the operation was carried out.
+            recordAudit(traceId, provider, null, null, null, 0, 0, 0,
+                    GroundingStatus.NOT_GROUNDED.name(), false, inputAssessment.pii().detected(), false,
+                    startNanos, AuditOutcome.NO_ANSWER, null);
+            return RagAnswer.noAnswer(traceId);
+        }
+
+        // FASE 36 (bloque 2). El ramo, que es una pregunta distinta del alcance.
+        //
+        // EL DEFECTO, MEDIDO. "Si pierdo una maleta en un vuelo, ¿me indemnizan?" respondia
+        // DOCUMENT_GROUNDED con seis citas de documentos de AUTOMOVIL legitimos: la rama semantica
+        // encontro chunks reales sobre indemnizaciones (semanticCandidates=1). Ningun umbral puede
+        // separar eso, porque los chunks hablan de indemnizaciones de verdad y la pregunta pide
+        // una indemnizacion de verdad. Lo que no coincide es el OBJETO DE RIESGO.
+        //
+        // Se comprueba aqui, antes de recuperar: cuesta microsegundos, no puede ser influido por
+        // el texto de ningun documento, y evita gastar 35 s de modelo en una pregunta que no
+        // pertenece a este corpus.
+        Timer.Sample lineSample = Timer.start(meterRegistry);
+        InsuranceLineClassifier.LineAssessment line =
+                insuranceLineClassifier.classify(command.question());
+        lineSample.stop(meterRegistry.timer("rag.line.classification.latency"));
+        if (line.outOfSupportedLine()) {
+            // Etiqueta de cardinalidad acotada: el conjunto de ramos conocidos es fijo y pequeno.
+            meterRegistry.counter("rag.line.refused.count", "line",
+                    line.foreignLines().stream().sorted().findFirst().orElse("unknown")).increment();
+            log.info("Question belongs to another insurance line (detected={}, corpus={}) - "
+                            + "returning an explicit no-answer without retrieving or answering",
+                    line.foreignLines(), insuranceLineClassifier.supportedLine());
+            // NO_ANSWER y no BLOCKED: preguntar por un seguro de viaje no es un ataque, es una
+            // pregunta legitima que este corpus no puede responder.
             recordAudit(traceId, provider, null, null, null, 0, 0, 0,
                     GroundingStatus.NOT_GROUNDED.name(), false, inputAssessment.pii().detected(), false,
                     startNanos, AuditOutcome.NO_ANSWER, null);
@@ -273,6 +332,70 @@ public final class AskInsuranceKnowledgeUseCase {
             meterRegistry.counter("rag.pii.detected.count", "where", "answer").increment();
             logSecurityEventSafely(SecurityEvent.now(SecurityEventType.PII_DETECTED, SecurityEventOutcome.DETECTED,
                     traceId, currentPrincipalId(), null, null, null, "answer"));
+        }
+
+        // FASE 36 (bloque 8). Verificacion numerica determinista, DESPUES de generar.
+        //
+        // EL DEFECTO, MEDIDO EN FASE 35: el 15,7 % de las respuestas fundamentadas presentaba un
+        // importe distinto del que sostiene la documentacion, con la cita correcta delante.
+        // FT-211 (franquicia 600, dano 5.000 -> 4.400) salia como 4.100/4.700/5.600. En seguros un
+        // importe equivocado tiene consecuencias economicas, asi que no puede presentarse como
+        // hecho sin comprobarlo.
+        //
+        // La comprobacion no opina: una cifra esta verificada si aparece en la evidencia, en la
+        // propia pregunta, o es el resultado de una operacion documentada sobre ellas, calculada
+        // con BigDecimal. Lo que no cumple eso no se presenta.
+        Timer.Sample numericSample = Timer.start(meterRegistry);
+        NumericClaimVerifier.Verification numeric = numericClaimVerifier.verify(completion.text(),
+                command.question(), finalCandidates.stream().map(HybridRetrievalResult::content).toList());
+        numericSample.stop(meterRegistry.timer("rag.numeric_verification.latency"));
+
+        if (!numeric.allVerified()) {
+            meterRegistry.counter("rag.numeric_verification.rejected.count").increment();
+            // Se registran los LITERALES de las cifras, nunca la respuesta ni la pregunta: basta
+            // para explicar la abstencion en la auditoria sin guardar texto del usuario.
+            log.warn("Abstaining from a grounded answer: {} of {} material figures could not be "
+                            + "traced to the evidence, the question or a documented calculation [{}]",
+                    numeric.unverified().size(), numeric.materialCount(), numeric.unverifiedLiterals());
+            recordAudit(traceId, provider, activePrompt.promptKey(), activePrompt.version(),
+                    outcome.diagnostics().outcome(), outcome.diagnostics().semanticCandidateCount(),
+                    outcome.diagnostics().lexicalCandidateCount(),
+                    outcome.diagnostics().finalCandidateCount(), GroundingStatus.NOT_GROUNDED.name(),
+                    false, inputAssessment.pii().detected(), piiInAnswer, startNanos,
+                    AuditOutcome.NO_ANSWER, "UNVERIFIED_FIGURES: " + numeric.unverifiedLiterals());
+            // Abstencion segura. NO_ANSWER y no un modo nuevo: el contrato publico no cambia, y
+            // Angular ya sabe representar la ausencia de evidencia. Presentar la respuesta sin la
+            // cifra dejaria un texto incoherente; presentarla con la cifra equivocada es
+            // exactamente lo que este bloque existe para impedir.
+            return RagAnswer.noAnswer(traceId);
+        }
+        meterRegistry.counter("rag.numeric_verification.passed.count").increment();
+
+        // FASE 36 (bloque 9). Polaridad de exclusiones.
+        //
+        // EL DEFECTO, MEDIDO EN FASE 35 (adv-07): con la tabla de exclusiones recuperada y citada,
+        // el modelo respondio que la conduccion bajo los efectos del alcohol y el uso en
+        // competicion "no son exclusiones expresas". Decirle a un empleado que conducir ebrio esta
+        // cubierto es uno de los errores mas daninos que este sistema podria cometer, y ni la
+        // recuperacion ni el verificador numerico pueden verlo.
+        Timer.Sample polaritySample = Timer.start(meterRegistry);
+        ExclusionPolarityVerifier.PolarityVerification polarity = exclusionPolarityVerifier.verify(
+                completion.text(),
+                finalCandidates.stream().map(HybridRetrievalResult::content).toList());
+        polaritySample.stop(meterRegistry.timer("rag.polarity_verification.latency"));
+
+        if (!polarity.consistent()) {
+            meterRegistry.counter("rag.polarity_verification.rejected.count").increment();
+            // Sujetos contradichos, nunca la respuesta ni la pregunta.
+            log.warn("Abstaining from a grounded answer: it denies an exclusion the evidence "
+                    + "states for [{}]", polarity.contradictedLiterals());
+            recordAudit(traceId, provider, activePrompt.promptKey(), activePrompt.version(),
+                    outcome.diagnostics().outcome(), outcome.diagnostics().semanticCandidateCount(),
+                    outcome.diagnostics().lexicalCandidateCount(),
+                    outcome.diagnostics().finalCandidateCount(), GroundingStatus.NOT_GROUNDED.name(),
+                    false, inputAssessment.pii().detected(), piiInAnswer, startNanos,
+                    AuditOutcome.NO_ANSWER, "CONTRADICTED_EXCLUSION: " + polarity.contradictedLiterals());
+            return RagAnswer.noAnswer(traceId);
         }
 
         recordAudit(traceId, provider, activePrompt.promptKey(), activePrompt.version(),

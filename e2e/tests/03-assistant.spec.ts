@@ -23,18 +23,40 @@ test.describe('AI Assistant', () => {
     await expect(page.getByLabel('Ask a question')).toBeVisible();
   });
 
+  /**
+   * FASE 36: this test used to ask "Is water damage from a burst pipe covered?" and it started
+   * failing in real Chrome - no citations rendered.
+   *
+   * It was not a regression. A corpus query showed the only two chunks in the whole database
+   * mentioning "burst pipe" or "water damage" belong to `home-policy.pdf` and
+   * `home-premium-fase6.pdf`, both isolated as `TEST_FIXTURE` by FASE 36 block 3, with zero
+   * non-fixture chunks on the subject. So this test was asserting that the product grounds an
+   * answer on documents it is now required NOT to retrieve: the refusal was correct, and the
+   * test was encoding a dependency on a test fixture.
+   *
+   * The question is replaced, not the assertion - "a grounded answer carries citations" is still
+   * exactly what is checked. The replacement was chosen by asking the real deployed pipeline
+   * (scripts/fase36_grounding_candidates.py), which returned DOCUMENT_GROUNDED with 8 citations
+   * in 27,5 s. Guessing a question that "looks answerable" is how the original dependency got
+   * here.
+   *
+   * The inner timeout goes from 60 s to 180 s for an independent measured reason: across five
+   * grounded candidates the slowest real answer took 85,3 s (llama3.2:3b generates at ~8,5
+   * tokens/s on this CPU-only host), so 60 s was below the product's own latency. 180 s matches
+   * the backend's read timeout towards Ollama, which is the real ceiling.
+   */
   test('a question about ingested documentation returns a grounded answer with citations', async ({ page }) => {
-    await page.getByLabel('Ask a question').fill('Is water damage from a burst pipe covered?');
+    await page.getByLabel('Ask a question').fill('¿Cuál es el plazo para comunicar un siniestro?');
     await page.getByRole('button', { name: /^send$/i }).click();
 
     // The user's own message is echoed immediately.
-    await expect(page.locator('.message-bubble--user')).toContainText('burst pipe');
+    await expect(page.locator('.message-bubble--user')).toContainText('plazo para comunicar');
 
     // The assistant answers, and the answer carries verifiable citations - the core product
     // promise ("grounded, with citations you can verify").
     const assistantBubble = page.locator('.message-bubble--assistant').last();
-    await expect(assistantBubble).toBeVisible({ timeout: 60_000 });
-    await expect(assistantBubble.locator('app-citation-list')).toBeVisible({ timeout: 60_000 });
+    await expect(assistantBubble).toBeVisible({ timeout: 180_000 });
+    await expect(assistantBubble.locator('app-citation-list')).toBeVisible({ timeout: 180_000 });
   });
 
   test('a question with no supporting evidence renders the explicit no-answer state', async ({ page }) => {

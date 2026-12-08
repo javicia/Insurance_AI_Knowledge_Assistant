@@ -53,10 +53,96 @@ spring:
           # FASE 34: the local chat model. Named here rather than relying on Spring AI's own
           # default (`mistral`, which is not pulled on this host and would fail at the first
           # question) so that running the backend outside Docker works too. Measured on this
-          # machine: 94,7 s to cold-load, then sub-second generation - which is what sized the
-          # 180 s read timeout, and why keep-alive is a requirement and not an optimisation.
+          # machine: 94,7 s to cold-load - which is what sized the 180 s read timeout, and why
+          # keep-alive is a requirement and not an optimisation.
           model: ${INSURANCE_AI_CHAT_MODEL:llama3.2:3b}
           keep-alive: ${INSURANCE_AI_OLLAMA_KEEP_ALIVE:60m}
+          #
+          # ---------------------------------------------------------------- FASE 36: inference
+          #
+          # Everything below was UNSET until FASE 36, and unset does not mean modest. Measured on
+          # the running host with `ollama ps`: llama3.2:3b - a 2,0 GB model - occupied 10 GB at a
+          # context of 65536 tokens. The Ollama server log itemises it:
+          #
+          #     load_tensors:  CPU model buffer size =   618.98 MiB
+          #     load_tensors:  CPU_REPACK model buffer size = 1299.38 MiB
+          #     llama_kv_cache: size = 7168.00 MiB ( 65536 cells, 28 layers )
+          #     sched_reserve:  CPU compute buffer size =  544.05 MiB
+          #
+          # So 7,0 GB of the 10 GB is KV cache for a context the product never uses. Nobody chose
+          # 65536: `ollama serve --help` documents OLLAMA_CONTEXT_LENGTH as defaulting to
+          # "4k/32k/256k based on VRAM" with LLAMA_ARG_FIT=on auto-fitting unset memory options,
+          # and because the request carried no num_ctx there was nothing to override it. The same
+          # goes for temperature 0,8 - the llama.cpp sampling default. Neither the Modelfile
+          # (`ollama show --parameters` lists only stop tokens) nor any OLLAMA_* variable
+          # (only OLLAMA_MODELS is set on this host) specified them.
+          #
+          # These are sent PER REQUEST rather than exported as OLLAMA_CONTEXT_LENGTH on purpose:
+          # the Ollama server is shared with other projects on this machine, and a global change
+          # would silently resize their contexts too.
+          #
+          # Property names verified against the metadata inside
+          # spring-ai-autoconfigure-model-ollama-2.0.0.jar by
+          # scripts/fase36_verify_ollama_options.py - a misspelt option binds to nothing, leaving
+          # the model at Ollama's default while this file reads as if it had been tuned.
+
+          # Measured over 206 real chat requests in the Ollama server log, counting the whole
+          # prompt (system instructions + question + 8 retrieved chunks + metadata):
+          # p50=915, p95=1103, max=1205 tokens. Prompt plus answer peaked at 1514, and across
+          # 451 requests the log recorded ZERO truncations.
+          #
+          # 4096 therefore leaves 2,7x headroom over the measured maximum and cuts the KV cache
+          # from 7168 MiB to 448 MiB (the log's own 0,109 MiB/token), freeing ~6,5 GB. 2048 was
+          # rejected as measured-but-tight: it would leave only ~530 tokens of margin, so one
+          # longer answer or one extra chunk would start truncating evidence - and silently
+          # dropping a contract clause is a correctness failure, not a performance one.
+          num-ctx: ${INSURANCE_AI_OLLAMA_NUM_CTX:4096}
+
+          # Bounds the answer. Insurance answers are short and citation-backed; without a bound
+          # the only stop is the model's own, and at the measured 7,6 tokens/s on CPU every extra
+          # 100 tokens costs ~13 s of user-visible latency.
+          num-predict: ${INSURANCE_AI_OLLAMA_NUM_PREDICT:512}
+
+          # 0,8 is a creative-writing default and the wrong objective here: the answer must be a
+          # faithful reading of the retrieved clauses, and FASE 35 measured 15,7 % of grounded
+          # answers stating an amount the documentation does not support. Near-zero also makes a
+          # benchmark re-run comparable instead of a fresh sample.
+          temperature: ${INSURANCE_AI_OLLAMA_TEMPERATURE:0.1}
+
+          # Ollama's own defaults, stated explicitly so the sampling configuration is reproducible
+          # from this file rather than inherited from whatever the server version happens to use.
+          top-k: ${INSURANCE_AI_OLLAMA_TOP_K:40}
+          top-p: ${INSURANCE_AI_OLLAMA_TOP_P:0.9}
+
+          # 12 = every logical CPU of this host's i5-10500 (6C/12T; `ollama ps` reports
+          # "100% CPU" - there is no GPU offload here).
+          #
+          # This value was 6 for one commit, on the standard reasoning: llama.cpp is memory-
+          # bandwidth bound, hyperthread siblings share an execution unit, so threads should
+          # match PHYSICAL cores. scripts/fase36_ollama_thread_ab.py measured it instead - same
+          # prompt, temperature 0 with a fixed seed, a warm-up request discarded, three timed
+          # runs each - and the rule of thumb lost on both metrics:
+          #
+          #     threads   generation    prompt processing
+          #        6       7,30 tok/s        23,2 s
+          #        8       6,94 tok/s        20,7 s
+          #       12       8,49 tok/s        16,1 s
+          #
+          # Generation is +16 % and prompt processing -31 %. The 8-thread generation figure sits
+          # below 6 and is the reason the generation column alone would not have been enough to
+          # decide - at three samples that inversion is inside the noise. Prompt processing is
+          # what settles it: it falls monotonically with thread count, and it is measured from
+          # each configuration's warm-up request because that is the only UNCACHED one. On every
+          # repeat llama.cpp's prompt cache returns the identical prompt in 0,1 s instead of
+          # 20 s, which is also why the first battery's TTFT column was meaningless.
+          #
+          # Why saturating all 12 logical cores is acceptable here despite the twelve containers
+          # sharing this host: generation is single-request (one synchronous question at a time),
+          # and the services it competes with - PostgreSQL, Kafka, Keycloak - are idle while a
+          # question is being answered. The documented risk is concurrency: FASE 35 measured a
+          # 146,6 s worst case at concurrency 5, and that figure will not improve by giving one
+          # request every core. Lower this to 6 if generative concurrency is ever raised above 1.
+          num-thread: ${INSURANCE_AI_OLLAMA_NUM_THREAD:12}
       init:
         # Do NOT let Spring AI pull models on startup. A pull is a multi-hundred-megabyte network
         # operation that would turn a misconfigured model name into a silent download instead of

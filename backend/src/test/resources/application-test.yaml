@@ -32,6 +32,18 @@ insurance-ai:
     # decoupling was meant to remove - the fix is to be explicit, not to re-couple the properties.
     embedding-provider: fake
   rag:
+    corpus:
+      # FASE 36 (bloque 2). El corpus de las pruebas es MULTI-RAMO a proposito: el dataset
+      # interno de evaluacion abarca hogar, viaje, mascotas, marina, vida, cyber y legal porque
+      # su trabajo es ejercitar los caminos de rechazo. Con `auto` el clasificador de ramo
+      # rechazaria correctamente esos casos, y las etiquetas GROUNDED del dataset interno
+      # asumen que todos los ramos estan en alcance: `EvaluationIntegrationTest` paso de 1,0 a
+      # 67/68 de tasa de grounding, sin ninguna abstencion en los logs.
+      #
+      # `any` es por tanto la configuracion VERDADERA para este corpus, no una forma de
+      # silenciar la comprobacion. El despliegue real documenta solo automovil y mantiene el
+      # valor por defecto `auto`.
+      insurance-line: any
     semantic:
       # Test-only override of the fake embedding provider's similarity distribution - never the
       # production value (application.yaml keeps 0.75 untouched). See docs/rag/HYBRID_SEARCH.md

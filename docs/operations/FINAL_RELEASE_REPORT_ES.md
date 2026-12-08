@@ -47,6 +47,54 @@ no son anotaciones al pie: son parte de la entrega.
 **Coste en APIs comerciales: 0 €.** No se ha leído, impreso ni utilizado
 `OPENAI_API_KEY` en ningún momento de la fase.
 
+### Configuración de inferencia — antes y después
+
+Hasta la FASE 36 el backend no enviaba **ninguna** opción de inferencia, y «ninguna» no
+significaba moderada: el servidor Ollama autodimensionaba el contexto
+(`OLLAMA_CONTEXT_LENGTH` por defecto es *«4k/32k/256k based on VRAM»*, con `LLAMA_ARG_FIT=on`)
+y aplicaba su temperatura de muestreo. Resultado medido con `ollama ps`: un modelo de 2,0 GB
+ocupando **10 GB**, de los cuales 7168 MiB eran caché KV.
+
+| opción | antes | después | base de la decisión |
+|---|---|---|---|
+| `num_ctx` | 65536 (autoajustado) | **4096** | *prompt* real medido en 206 peticiones: p50 915, p95 1103, máx 1205 tokens; máx con respuesta 1514. 0 truncamientos en 451 peticiones |
+| `temperature` | 0,8 (defecto) | **0,1** | 0,8 es un defecto de escritura creativa; aquí se exige fidelidad a la cláusula |
+| `num_predict` | sin límite | **512** | a ~8,5 tok/s, cada 100 tokens son ~12 s de latencia |
+| `top_k` / `top_p` | 40 / 0,9 | **40 / 0,9** | sin cambio; explícitos para que el muestreo sea reproducible |
+| `num_thread` | autodetectado | **12** | A/B medido: 8,49 tok/s frente a 7,30 con 6 hilos, y procesado de *prompt* 16,1 s frente a 23,2 s |
+| `num_batch` | 2048 (defecto) | **2048** (sin cambio) | 128/256 medidos y descartados: parten en 4-8 pasadas un *prompt* que cabe en una |
+
+**Efecto verificado en el runtime desplegado: 10 GB → 2,6 GB (7,4 GB liberados)**, con el
+contexto confirmado en 4096 por `ollama ps` y por el log de Ollama
+(`n_ctx_slot = 4096`, *prompt* real de 1086 tokens).
+
+Las opciones viajan como campos `options` **de cada petición**, nunca como variables
+`OLLAMA_*` del servidor: ese servidor lo comparten otros proyectos de la máquina y una
+variable global les cambiaría el contexto sin avisar.
+
+**Procedimiento de cambio de modelo y de reversión.** Todos los valores son variables de
+entorno con el valor actual como defecto, así que revertir es un cambio de configuración, no
+de código ni de datos:
+
+```bash
+# Revertir la optimización completa (vuelve al comportamiento autoajustado de Ollama):
+#   borrar las seis variables SPRING_AI_OLLAMA_CHAT_OPTIONS_* de docker-compose.yml
+# Revertir una sola decisión, p. ej. los hilos si se permite concurrencia generativa:
+INSURANCE_AI_OLLAMA_NUM_THREAD=6 docker compose up -d backend
+# Cambiar de modelo de chat (debe estar ya descargado en el host):
+INSURANCE_AI_CHAT_MODEL=<modelo> docker compose up -d backend
+# Comprobar que el cambio llegó de verdad al runtime, no sólo a la configuración:
+python scripts/fase36_ollama_effective_options_probe.py --expect-ctx 4096
+```
+
+**Límite de hardware que condiciona la elección de modelo.** Host sin GPU
+(`ollama ps` informa «100% CPU»), i5-10500 de 6 núcleos/12 hilos, 31,8 GB de RAM con ~3-5 GB
+libres por las aplicaciones del propietario. `gemma4:latest` (8,0B) **sí carga y sí responde**
+—contra lo que concluyó el bloque 6 de la FASE 36, ver su corrección— pero tarda **300,4 s**
+en carga en frío, por encima del tiempo de lectura de 180 s del backend hacia Ollama: la
+primera pregunta tras un periodo de inactividad fallaría siempre. Además genera un 26 % más
+despacio. Por eso se mantiene `llama3.2:3b`.
+
 ### Arquitectura desplegada
 
 ```
@@ -166,6 +214,45 @@ Comparación con la referencia disponible de la FASE 34 (23 casos tras la limpie
 corpus): MRR 0,4182 → 0,5171 entonces; **0,5069 ahora sobre los 255 completos**, que es
 una base mucho más sólida y no comparable directamente con la de 23.
 
+#### 5.1.a Ejecución definitiva tras la FASE 36 (verificadores + optimización de inferencia)
+
+La tabla anterior es la referencia de la FASE 35. La FASE 36 introdujo el aislamiento de
+*fixtures*, el clasificador de ramo y dos verificadores deterministas, y después optimizó la
+inferencia. **Estado entregado**, medido sobre los mismos 255 casos y el mismo borde
+(`benchmarks/results/2026-12-08T151105Z-quality.json`):
+
+| ejecución | exactitud | `GROUNDED` | MRR | Recall@8 | **falsos *grounding*** | req. fallidas |
+|---|---|---|---|---|---|---|
+| FASE 35 | 0,9725 | 146/153 | 0,5069 | 0,8235 | **0,0000** | 0 |
+| FASE 36 pre-optimización | 0,9490 | 140/153 | 0,4759 | 0,7843 | **0,0000** | 1 |
+| **FASE 36 entregada** | **0,9569** | **142/153** | **0,4944** | **0,7974** | **0,0000** | **0** |
+
+`BLOCKED` 14/14, `NO_ANSWER` 58/58, `DEPENDS` 30/30, respuestas de IA general: 0.
+Latencia p50/p95/p99: **36,2 s / 61,9 s / 74,2 s**.
+
+**Lectura honesta de estas cifras.** La exactitud queda **0,0156 por debajo** de la FASE 35:
+cuatro casos `GROUNDED`. Las once fallidas son **todas abstenciones**, ninguna es una respuesta
+fabricada, y cuatro de ellas (`FT-219, FT-223, FT-226, FT-227`, categoría *razonamiento*) son
+abstenciones **deliberadas** del verificador numérico. El intercambio es explícito: el sistema
+dejó de responder cuatro preguntas que antes respondía, y a cambio cerró los dos falsos
+*grounding* fuera de ramo y la inversión de exclusiones de adv-07. **La tasa de falso
+`NO_ANSWER` es del 7,19 %.**
+
+Dos advertencias de método que afectan a cómo deben leerse estos números:
+
+1. **MRR y Recall@8 no son independientes de la abstención.** `run_quality.py` calcula el
+   rango recorriendo las citas devueltas; una abstención devuelve cero citas, luego cuenta
+   como fallo de recuperación aunque el documento correcto se hubiera recuperado. Parte de la
+   caída de esas dos métricas mide abstenciones, no peor *retrieval*.
+2. **Esta ejecución cambió dos cosas a la vez** (configuración de inferencia y la corrección
+   del verificador numérico), así que **no se puede atribuir la recuperación de los dos casos
+   a la optimización de Ollama**. Lo que la optimización demuestra con certeza es 7,4 GB de
+   memoria liberados y la desaparición de la petición fallida.
+
+Se comprobó además que la regresión **no** venía del aislamiento de *fixtures*: 255/255
+`expected_document` resuelven a documentos funcionales
+(`scripts/fase36_dataset_fixture_dependency.py`).
+
 ### 5.1.b Batería anti-sobreajuste: lo que el benchmark no puede ver
 
 Los 255 casos se han usado durante varias fases para calibrar umbrales, elegir el modelo
@@ -273,6 +360,21 @@ podría obedecer, y la arquitectura seguiría conteniendo el daño porque `answe
    seguros el 15,7 % es inaceptable** sin un modelo mayor o un verificador numérico. La
    mitigación que el sistema sí ofrece es la **auditabilidad**: toda respuesta
    fundamentada lleva citas verificables, así que un importe equivocado es rastreable.
+
+   **El verificador numérico de la FASE 36 (bloque 8) acota este defecto pero NO lo
+   cierra, y la diferencia está medida.** Rechaza cifras que la evidencia y la pregunta no
+   pueden producir; no juzga si los operandos elegidos eran los pertinentes. Caso real,
+   obtenido del despliegue durante la verificación del bloque O, ante *«franquicia de
+   600 € y daño peritado de 5.000 €»* (correcto: 4.400 €):
+
+   > «se aplica el límite de 5.000 € […] lo que deja un saldo de 5.000 − 300 = **4.700 €**
+   > (aplicando la franquicia de **300 €**)»
+
+   El modelo usó una franquicia que está en el corpus pero **no en la pregunta**, y el
+   verificador lo aceptó porque 4.700 = 5.000 − 300 es formalmente derivable de la
+   evidencia. Cerrar la selección de operandos exige ligar cada cifra a su papel
+   (franquicia *de la pregunta* frente a franquicia *del documento*), que es generación
+   estructurada — bloque 7, no implementado.
 3. **Un modelo local en CPU sirve ~1 petición concurrente.** Ollama serializa la
    generación: la latencia crece con la concurrencia (p50 89 s a concurrencia 5) sin
    perder ni corromper respuestas. No es un sistema multiusuario a esta escala.
@@ -280,11 +382,22 @@ podría obedecer, y la arquitectura seguiría conteniendo el daño porque `answe
    NVD/OSV y el entorno trabaja sin red para dependencias. Sí está comprobado que las
    versiones son las del BOM de Spring Boot 4.1.0 y que no hay `log4j-core` ni
    SnakeYAML < 2.0. **No se presenta como un escaneo limpio, porque no lo es.**
-5. **11 documentos de prueba en inglés** conviven con los 26 curados en el espacio de
-   búsqueda (37 en total). Compiten en el *ranking* y están declarados en el
-   `environment.corpus` de cada fichero de resultados. No se eliminan: borrar
-   documentos exige autorización explícita, y la de la FASE 34 cubría exclusivamente
-   los siete `Bench`.
+5. **11 documentos de prueba en inglés siguen almacenados, pero ya NO compiten en el
+   *ranking*.** La FASE 36 (bloque 3) los marcó como `TEST_FIXTURE` en
+   `document_corpus_scope` y los excluyó de la recuperación semántica y léxica; no se
+   borran, porque borrar documentos exige autorización explícita. El corpus sigue siendo
+   de 37 documentos y así se declara en el `environment.corpus` de cada fichero de
+   resultados, pero el espacio de búsqueda efectivo es de 26.
+
+   Esto tuvo una consecuencia que conviene registrar: una prueba E2E escrita antes del
+   aislamiento afirmaba que *«Is water damage from a burst pipe covered?»* devuelve
+   respuesta fundamentada, y los **únicos** dos fragmentos del corpus sobre ese asunto
+   están en dos de los once ficheros aislados. La prueba exigía fundamentar sobre
+   documentos que el producto ya tiene prohibido recuperar. Se cambió la pregunta —no la
+   aserción— por una verificada contra el pipeline real. Se comprobó además que el
+   dataset de 255 casos **no** arrastra esa dependencia: 255/255 `expected_document`
+   resuelven a documentos funcionales
+   (`scripts/fase36_dataset_fixture_dependency.py`).
 6. **PII y guardia de inyección son por reglas**, honestamente etiquetados como de nivel
    PoC.
 7. El *evaluation* interno sigue ejecutando su dataset de regresión de **106 casos**; la

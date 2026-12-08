@@ -102,7 +102,7 @@ class AskInsuranceKnowledgeUseCaseFallbackTest {
         InsuranceAiProperties props = properties(fallbackEnabled, allowPii);
         return new AskInsuranceKnowledgeUseCase(hybridRetrievalService, llmProvider, documentRepository, props,
                 inputGuardService, promptRepository, auditService, meterRegistry, securityEventLogger,
-                new GeneralAiFallbackPolicy(props), new GeneralAiBudgetLedger(props, com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference(), java.time.Clock.systemDefaultZone()), new com.rag.springai.insuranceai.application.benchmark.LlmCostCalculator(com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference()), new QueryScopeClassifier(), new SufficientEvidencePolicy(props));
+                new GeneralAiFallbackPolicy(props), new GeneralAiBudgetLedger(props, com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference(), java.time.Clock.systemDefaultZone()), new com.rag.springai.insuranceai.application.benchmark.LlmCostCalculator(com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference()), new QueryScopeClassifier(), new InsuranceLineClassifier("auto"), new NumericClaimVerifier(), new ExclusionPolarityVerifier(), new SufficientEvidencePolicy(props));
     }
 
     @Test
@@ -248,7 +248,7 @@ class AskInsuranceKnowledgeUseCaseFallbackTest {
                 new GeneralAiBudgetLedger(props, com.rag.springai.insuranceai.application.benchmark.LlmPricing
                         .reference(), java.time.Clock.systemDefaultZone()),
                 new com.rag.springai.insuranceai.application.benchmark.LlmCostCalculator(
-                        com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference()), new QueryScopeClassifier(), new SufficientEvidencePolicy(props));
+                        com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference()), new QueryScopeClassifier(), new InsuranceLineClassifier("auto"), new NumericClaimVerifier(), new ExclusionPolarityVerifier(), new SufficientEvidencePolicy(props));
 
         RagAnswer answer = useCase.ask(new AskInsuranceKnowledgeCommand(GENERAL_QUESTION, TraceId.generate()));
 

@@ -76,10 +76,21 @@ public class PgVectorStoreAdapter implements VectorSearchPort, VectorIndexPort {
     private final JdbcTemplate jdbcTemplate;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
+    /**
+     * FASE 36 (bloque 3): si el retrieval incluye los documentos marcados como `TEST_FIXTURE` en
+     * `document_corpus_scope`. Debe valer lo MISMO que en PostgresLexicalSearchAdapter: las dos
+     * ramas se fusionan por id de chunk, y filtrar distinto fusionaria dos corpus distintos. Las
+     * dos leen la misma propiedad, asi que no pueden desalinearse por configuracion.
+     */
+    private final boolean includeTestFixtures;
+
     public PgVectorStoreAdapter(JdbcTemplate jdbcTemplate,
             @org.springframework.beans.factory.annotation.Value("${insurance-ai.rag.vector-table:vector_store}")
-            String configuredTable) {
+            String configuredTable,
+            @org.springframework.beans.factory.annotation.Value("${insurance-ai.rag.corpus.include-test-fixtures:false}")
+            boolean includeTestFixtures) {
         this.jdbcTemplate = jdbcTemplate;
+        this.includeTestFixtures = includeTestFixtures;
         if (!ALLOWED_TABLE_NAMES.contains(configuredTable)) {
             throw new IllegalArgumentException("insurance-ai.rag.vector-table must be one of "
                     + ALLOWED_TABLE_NAMES + ", but was '" + configuredTable + "'. The value is interpolated into "
@@ -110,7 +121,7 @@ public class PgVectorStoreAdapter implements VectorSearchPort, VectorIndexPort {
         double maxDistance = 1.0 - similarityThreshold;
         StringBuilder filterClause = new StringBuilder();
         List<Object> filterParams = new ArrayList<>();
-        RetrievalFilterSql.appendConditions(filterClause, filterParams, filter);
+        RetrievalFilterSql.appendConditions(filterClause, filterParams, filter, includeTestFixtures);
         String sql = PgVectorStore.PgDistanceType.COSINE_DISTANCE.similaritySearchSqlTemplate.formatted(tableName,
                 filterClause.toString());
 

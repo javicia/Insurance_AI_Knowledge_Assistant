@@ -1,0 +1,201 @@
+{
+  "measuredAt": "2026-12-08T121356Z",
+  "model": "llama3.2:3b",
+  "host": "i5-10500 6C/12T, 31.8 GB RAM, no GPU offload",
+  "systemPromptVersion": "insurance-rag-system-prompt-v1.0",
+  "fixedOptions": {
+    "num_ctx": 4096,
+    "num_predict": 512,
+    "temperature": 0.0,
+    "seed": 42,
+    "top_k": 40,
+    "top_p": 0.9
+  },
+  "repeatsPerThreadCount": 3,
+  "warmupDiscarded": true,
+  "results": [
+    {
+      "threads": 6,
+      "loaded": [
+        "4096",
+        "2.6 GB"
+      ],
+      "samples": [
+        {
+          "attempt": 0,
+          "warmup": true,
+          "totalSeconds": 68.94732849999855,
+          "ttftSeconds": 28.435899700001755,
+          "promptEvalSeconds": 23.201096,
+          "promptTokens": 1378,
+          "evalTokens": 300,
+          "tokensPerSecond": 7.405394420069863,
+          "answerChars": 1217
+        },
+        {
+          "attempt": 1,
+          "warmup": false,
+          "totalSeconds": 50.54079009999987,
+          "ttftSeconds": 2.440214800000831,
+          "promptEvalSeconds": 0.126422,
+          "promptTokens": 1378,
+          "evalTokens": 313,
+          "tokensPerSecond": 6.507242279993829,
+          "answerChars": 1309
+        },
+        {
+          "attempt": 2,
+          "warmup": false,
+          "totalSeconds": 45.33936070000345,
+          "ttftSeconds": 2.449938600002497,
+          "promptEvalSeconds": 0.130327,
+          "promptTokens": 1378,
+          "evalTokens": 313,
+          "tokensPerSecond": 7.297876224755003,
+          "answerChars": 1309
+        },
+        {
+          "attempt": 3,
+          "warmup": false,
+          "totalSeconds": 44.76297109999723,
+          "ttftSeconds": 2.422708699996292,
+          "promptEvalSeconds": 0.122559,
+          "promptTokens": 1378,
+          "evalTokens": 313,
+          "tokensPerSecond": 7.392533814819532,
+          "answerChars": 1309
+        }
+      ],
+      "medianTokensPerSecond": 7.297876224755003,
+      "medianTotalSeconds": 45.33936070000345,
+      "medianPromptEvalSeconds": 0.126422,
+      "medianTtftSeconds": 2.440214800000831,
+      "deterministicLength": true,
+      "evalTokenCounts": [
+        313
+      ]
+    },
+    {
+      "threads": 8,
+      "loaded": [
+        "4096",
+        "2.6 GB"
+      ],
+      "samples": [
+        {
+          "attempt": 0,
+          "warmup": true,
+          "totalSeconds": 65.56587130000116,
+          "ttftSeconds": 26.15941120000207,
+          "promptEvalSeconds": 20.695677,
+          "promptTokens": 1378,
+          "evalTokens": 330,
+          "tokensPerSecond": 8.37428379255072,
+          "answerChars": 1228
+        },
+        {
+          "attempt": 1,
+          "warmup": false,
+          "totalSeconds": 45.21229780000431,
+          "ttftSeconds": 2.45211879999988,
+          "promptEvalSeconds": 0.135241,
+          "promptTokens": 1378,
+          "evalTokens": 338,
+          "tokensPerSecond": 7.904781342639273,
+          "answerChars": 1334
+        },
+        {
+          "attempt": 2,
+          "warmup": false,
+          "totalSeconds": 52.8003475000005,
+          "ttftSeconds": 2.4773300000015297,
+          "promptEvalSeconds": 0.125066,
+          "promptTokens": 1378,
+          "evalTokens": 338,
+          "tokensPerSecond": 6.7168059671945235,
+          "answerChars": 1334
+        },
+        {
+          "attempt": 3,
+          "warmup": false,
+          "totalSeconds": 51.468232599996554,
+          "ttftSeconds": 2.7613178999963566,
+          "promptEvalSeconds": 0.15141,
+          "promptTokens": 1378,
+          "evalTokens": 338,
+          "tokensPerSecond": 6.938571777112957,
+          "answerChars": 1334
+        }
+      ],
+      "medianTokensPerSecond": 6.938571777112957,
+      "medianTotalSeconds": 51.468232599996554,
+      "medianPromptEvalSeconds": 0.135241,
+      "medianTtftSeconds": 2.4773300000015297,
+      "deterministicLength": true,
+      "evalTokenCounts": [
+        338
+      ]
+    },
+    {
+      "threads": 12,
+      "loaded": [
+        "4096",
+        "2.6 GB"
+      ],
+      "samples": [
+        {
+          "attempt": 0,
+          "warmup": true,
+          "totalSeconds": 135.09693320000224,
+          "ttftSeconds": 91.76363500000298,
+          "promptEvalSeconds": 16.053505,
+          "promptTokens": 1378,
+          "evalTokens": 346,
+          "tokensPerSecond": 7.985183192564862,
+          "answerChars": 1340
+        },
+        {
+          "attempt": 1,
+          "warmup": false,
+          "totalSeconds": 30.112427000000025,
+          "ttftSeconds": 2.41482339999493,
+          "promptEvalSeconds": 0.104649,
+          "promptTokens": 1378,
+          "evalTokens": 235,
+          "tokensPerSecond": 8.485478565825575,
+          "answerChars": 794
+        },
+        {
+          "attempt": 2,
+          "warmup": false,
+          "totalSeconds": 29.900578799999494,
+          "ttftSeconds": 2.435822699997516,
+          "promptEvalSeconds": 0.120992,
+          "promptTokens": 1378,
+          "evalTokens": 235,
+          "tokensPerSecond": 8.556655051341204,
+          "answerChars": 794
+        },
+        {
+          "attempt": 3,
+          "warmup": false,
+          "totalSeconds": 32.63464799999929,
+          "ttftSeconds": 2.615151500001957,
+          "promptEvalSeconds": 0.116934,
+          "promptTokens": 1378,
+          "evalTokens": 235,
+          "tokensPerSecond": 7.827939882754116,
+          "answerChars": 794
+        }
+      ],
+      "medianTokensPerSecond": 8.485478565825575,
+      "medianTotalSeconds": 30.112427000000025,
+      "medianPromptEvalSeconds": 0.116934,
+      "medianTtftSeconds": 2.435822699997516,
+      "deterministicLength": true,
+      "evalTokenCounts": [
+        235
+      ]
+    }
+  ]
+}

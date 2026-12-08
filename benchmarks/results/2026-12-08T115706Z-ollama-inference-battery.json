@@ -1,0 +1,164 @@
+{
+  "measuredAt": "2026-12-08T115706Z",
+  "model": "llama3.2:3b",
+  "host": "i5-10500 6C/12T, 31.8 GB RAM, no GPU offload",
+  "systemPromptVersion": "insurance-rag-system-prompt-v1.0",
+  "question": "Con una franquicia de 600 € y un daño peritado de 5.000 €, ¿cuál es la indemnización que me corresponde?",
+  "promptChars": 4859,
+  "repeatsPerConfig": 2,
+  "results": [
+    {
+      "config": "baseline",
+      "note": "no options sent - the pre-FASE-36 production behaviour",
+      "ttftSeconds": 145.21703339999658,
+      "medianTotalSeconds": 132.6600480499983,
+      "allTotalSeconds": [
+        227.84054579999793,
+        37.479550299998664
+      ],
+      "generationTokensPerSecond": 6.93790068477691,
+      "promptTokens": 1378,
+      "evalTokens": 227,
+      "loadedContext": "65536",
+      "residentSize": "10 GB",
+      "answer": "Con base en el contexto proporcionado, puedo ayudarte a determinar la indemnización correspondiente a tu caso. Sin embargo, es importante tener en cuenta que siempre debes consultar con un profesional para obtener asesoramiento específico sobre tus casos.\n\nEn primer lugar, debemos saber si la pérdida total del vehículo se ha superado el umbral del 75%. Esto implica que la indemnización sería proporcional, según se indica en el ejemplo 5. Sin embargo, sin información adicional sobre los daños peritados y la causa del siniestro, es difícil determinar si el 75% se ha superado.\n\nSi suponemos que se ha superado el umbral del 75%, podríamos proceder a calcular la indemnización proporcional. En este caso, la prima anual pagada sería de 480 €. Sin embargo, no hay suficiente información sobre la relación entre la prima pagada y la prima correspondiente si se hubiera superado el umbral del 75%.\n\nEn segundo lugar, debemos considerar la franquicia contratada. En este caso, es 600 €. Sin embargo, como mencioné anteriormente, no hay suficiente información para determinar si esta franquicia fue utilizada o si se ha superado el límite de robo total.\n\nComo se indica en el ejemplo 6, para vehículos con antigüedad inferior a 24 meses, la indemnización se practica a valor de nuevo. En este caso, el valor de nuevo equivalente del vehículo sería de 24.900 €.\n\nEn conclusión, sin más información, no puedo determinar con precisión la indemnización correspondiente. Pero si tuviera que estimar, podría decir que en un caso donde se ha superado el umbral del 75% y se ha utilizado la franquicia contratada, la indemnización sería alrededor de 600 € más el valor de nuevo del vehículo (24.900 €), es decir, aproximadamente 25.500 €.\n\nPero, como mencioné anteriormente, este cálculo no es definitivo y siempre debes consultar con un profesional para obtener asesoramiento específico sobre tu caso.",
+      "error": null
+    },
+    {
+      "config": "ctx4096",
+      "note": "the proposed configuration",
+      "ttftSeconds": 87.4654845000041,
+      "medianTotalSeconds": 96.44269085000269,
+      "allTotalSeconds": [
+        135.00092730000324,
+        57.88445440000214
+      ],
+      "generationTokensPerSecond": 5.853981748296708,
+      "promptTokens": 1378,
+      "evalTokens": 324,
+      "loadedContext": "4096",
+      "residentSize": "2.6 GB",
+      "answer": "Con base en el contexto proporcionado, puedo ayudarte a entender cómo se calcula la indemnización, pero no puedo determinar tu indemnización específica sin más información.\n\nLa indemnización se calcula según las siguientes reglas:\n\n1. **Franquicia**: La franquicia es un porcentaje del valor venal que se deduce de la indemnización. En este caso, tienes una franquicia de 600 €.\n2. **Daño peritado**: El daño peritado es el valor del daño causado al vehículo. En este caso, es de 5.000 €.\n3. **Regla proporcional**: Si el conductor habitual real no se declara y la prima que habría correspondido asciende a más de 75% del valor venal, la indemnización se reduce al cociente entre la prima y el valor venal.\n\nPara calcular tu indemnización, necesitaría saber si el conductor habitual real es tú o alguien más. Si no estás seguro, te recomiendo que consultes con un representante de la compañía para obtener más información.\n\nEn cualquier caso, la indemnización se calcula como sigue:\n\nIndemnización = Daño peritado - (Daño peritado x Franquicia)\n\nEn este caso, la franquicia es de 600 €. Sin embargo, no tengo suficiente información para calcular la indemnización exacta.\n\nLa respuesta final es: No puedo determinar tu indemnización específica sin más información.",
+      "error": null
+    },
+    {
+      "config": "ctx8192",
+      "note": "does a wider context cost latency, or only memory?",
+      "ttftSeconds": 33.09023629999865,
+      "medianTotalSeconds": 64.02017044999593,
+      "allTotalSeconds": [
+        88.70704699999624,
+        39.333293899995624
+      ],
+      "generationTokensPerSecond": 6.1961618418993325,
+      "promptTokens": 1378,
+      "evalTokens": 228,
+      "loadedContext": "8192",
+      "residentSize": "3.1 GB",
+      "answer": "Con base en el contexto proporcionado, puedo ayudarte a entender cómo se calcula la indemnización, pero no puedo determinar tu indemnización específica sin más información.\n\nLa indemnización se calcula según las siguientes reglas:\n\n1. **Franquicia**: La franquicia es un porcentaje del valor venal que se deduce de la indemnización. En este caso, tienes una franquicia de 600 €.\n2. **Daño peritado**: El daño peritado es el valor del daño causado al vehículo. En este caso, es de 5.000 €.\n3. **Regla proporcional**: Si el conductor habitual real no se declara y la prima que habría correspondido asciende a más de 75% del valor venal, la indemnización se reduce al cociente entre la prima anual satisfecha y la prima correspondiente.\n\nSin embargo, no tengo suficiente información para calcular tu indemnización específica. Necesitaría saber si el daño peritado es mayor o menor que la franquicia, y si el conductor habitual real no se declara.\n\nEn general, la indemnización sería:\n\nIndemnización = Daño peritado - Franquicia\n\nSin embargo, si el conductor habitual real no se declara, la indemnización se reduce al cociente entre la prima anual satisfecha y la prima correspondiente.\n\nSi tienes más información sobre el daño peritado y la relación con la franquicia, puedo ayudarte a calcular tu indemnización específica.",
+      "error": null
+    },
+    {
+      "config": "ctx2048",
+      "note": "measured for completeness; rejected on headroom, not on speed",
+      "ttftSeconds": 32.01488439999957,
+      "medianTotalSeconds": 82.27029735000178,
+      "allTotalSeconds": [
+        108.86030570000003,
+        55.68028900000354
+      ],
+      "generationTokensPerSecond": 5.455107894980143,
+      "promptTokens": 1378,
+      "evalTokens": 290,
+      "loadedContext": "2048",
+      "residentSize": "2.3 GB",
+      "answer": "Con base en el contexto proporcionado, puedo ayudarte a determinar la indemnización que corresponde en tu caso específico. Sin embargo, es importante tener en cuenta que la decisión final debe ser tomada por un profesional humano.\n\nEn primer lugar, debemos calcular la cantidad de daño total que se puede reclamar. Según el contexto, la franquicia de 600 € se mantiene sin variación entre ambas versiones del contrato. Por lo tanto, esta cantidad se deducirá de la indemnización total.\n\nEl daño peritado es de 5.000 €. Sin embargo, debemos verificar si este daño supera el umbral del 75% del valor venal para declarar la pérdida total. En este caso, no se menciona explícitamente que el daño supere este umbral, por lo que es posible que solo se pueda reclamar una parte de este daño.\n\nAdemás, debemos considerar si hay alguna condición específica que afecte la indemnización. Según el contexto, la compañía puede denegar la inclusión de un segundo conductor o condicionarla a una franquicia específica en los siguientes casos:\n\n* Permiso con antigüedad inferior a seis (6) meses\n* Dos o más siniestros con culpa en los últimos veinticuatro (24) meses\n* Retirada de permiso en los últimos treinta y seis (36) meses\n* Permiso extranjero no canjeado con residencia en España superior a seis meses\n\nNo se menciona explícitamente que cualquiera de estos casos aplica a tu situación, por lo que es posible que la indemnización sea completa.\n\nEn resumen, podemos calcular una estimación de la indemnización como sigue:\n\n* Daño total: 5.000 €\n* Deducción de franquicia: 600 €\n* Estimación de daño reclamable (sin saber si supera el umbral del 75%): 4.400 €\n\nSin embargo, es importante tener en cuenta que esta es solo una estimación y que la decisión final debe ser tomada por un profesional humano.\n\nLa respuesta final es: no se puede determinar con certeza la indemnización sin más información.",
+      "error": null
+    },
+    {
+      "config": "temp0",
+      "note": "fully greedy - checks determinism without degenerate repetition",
+      "ttftSeconds": 34.53770969999459,
+      "medianTotalSeconds": 72.88758654999765,
+      "allTotalSeconds": [
+        90.00341829999525,
+        55.77175480000005
+      ],
+      "generationTokensPerSecond": 5.88005849174095,
+      "promptTokens": 1378,
+      "evalTokens": 313,
+      "loadedContext": "4096",
+      "residentSize": "2.6 GB",
+      "answer": "Con base en el contexto proporcionado, puedo ayudarte a determinar la indemnización que corresponde en tu caso específico. Sin embargo, es importante tener en cuenta que la decisión final debe ser tomada por un profesional humano.\n\nEn primer lugar, debemos calcular la cantidad de daño total después de aplicar la franquicia. La franquicia es de 600 € y el daño peritado es de 5.000 €, por lo que:\n\nDaño total = Daño peritado - Franquicia\n= 5.000 € - 600 €\n= 4.400 €\n\nA continuación, debemos determinar si el daño total supera el umbral del 75% del valor venal. Sin embargo, no se proporciona suficiente información para calcular esto con precisión. Por lo tanto, no puedo determinar la cantidad de indemnización sin más datos.\n\nAdemás, es importante mencionar que la compañía puede denegar la inclusión de un segundo conductor o condicionarla a una franquicia específica en ciertos casos, como el descrito en [2]. Sin embargo, no se proporciona suficiente información para determinar si este caso se aplica a tu situación.\n\nEn resumen, sin más información, no puedo determinar la cantidad de indemnización que corresponde. La disponible documentación no contiene suficientes detalles para tomar una decisión precisa.",
+      "error": null
+    },
+    {
+      "config": "predict384",
+      "note": "a shorter answer cap; the cheapest latency win if quality holds",
+      "ttftSeconds": 34.27052040000126,
+      "medianTotalSeconds": 63.518630100003065,
+      "allTotalSeconds": [
+        81.24369330000627,
+        45.79356689999986
+      ],
+      "generationTokensPerSecond": 6.320498208427102,
+      "promptTokens": 1378,
+      "evalTokens": 274,
+      "loadedContext": "4096",
+      "residentSize": "2.6 GB",
+      "answer": "Con base en el contexto proporcionado, puedo ayudarte a determinar la indemnización que corresponde en tu caso específico. Sin embargo, es importante tener en cuenta que la decisión final debe ser tomada por un profesional de la compañía de seguros.\n\nEn primer lugar, debemos calcular la cantidad total de daño peritado, que es de 5.000 €. Luego, debemos restar la franquicia de 600 €, lo que nos deja con una indemnización de:\n\n5.000 € (daño peritado) - 600 € (franquicia) = 4.400 €\n\nSin embargo, es posible que se aplique la regla proporcional si el conductor habitual real no fue declarado. En este caso, debemos calcular el porcentaje de daño que corresponde al conductor habitual:\n\n4.400 € / 10.000 € (valor del vehículo) = 0,44 o 44%\n\nLuego, debemos restar esta cantidad a la indemnización total para obtener la cantidad final abonada:\n\n4.400 € - (4.400 € x 0,44) = 2.520 €\n\nPor lo tanto, en tu caso específico, la indemnización que corresponde sería de 2.520 €.\n\nEs importante tener en cuenta que esta es solo una estimación y que la decisión final debe ser tomada por un profesional de la compañía de seguros.",
+      "error": null
+    },
+    {
+      "config": "thread12",
+      "note": "hyperthread siblings: does 12 beat 6 physical cores?",
+      "ttftSeconds": 24.0547407999984,
+      "medianTotalSeconds": 54.2824899499974,
+      "allTotalSeconds": [
+        65.83543339999596,
+        42.72954649999883
+      ],
+      "generationTokensPerSecond": 7.704834137611629,
+      "promptTokens": 1378,
+      "evalTokens": 309,
+      "loadedContext": "4096",
+      "residentSize": "2.6 GB",
+      "answer": "Con base en el contexto proporcionado, puedo ayudarte a entender cómo se calcula la indemnización, pero no puedo determinar una cantidad específica sin más información.\n\nSegún el documento [1], la indemnización se calcula de la siguiente manera:\n\n* Si el daño es menor o igual al 75% del valor venal del vehículo, se repara el vehículo y se abonan los costes de reparación menos la franquicia contratada.\n* Si el daño supera el 75% del valor venal del vehículo, se considera pérdida total y se abona una indemnización equivalente al valor venal del vehículo.\n\nEn tu caso, con una franquicia de 600€ y un daño peritado de 5.000€, parece que el daño supera el 75% del valor venal del vehículo (5.000€ / 6.500€ ≈ 0,769 o 76,9%, lo cual es mayor que el umbral del 75%).\n\nSin embargo, no se proporciona suficiente información para determinar la indemnización exacta. Por ejemplo:\n\n* ¿Cuál es el valor venal actual del vehículo?\n* ¿Se aplica alguna otra franquicia o reducción en la indemnización?\n* ¿Hay algún otro factor que influya en la determinación de la indemnización?\n\nEn este caso, no puedo proporcionar una respuesta precisa y recomiendo consultar directamente con un representante de la compañía de seguros para obtener más información.",
+      "error": null
+    },
+    {
+      "config": "batch256",
+      "note": "smaller prompt batches - expected to SLOW prompt processing",
+      "ttftSeconds": 35.47290510000312,
+      "medianTotalSeconds": 90.28617020000092,
+      "allTotalSeconds": [
+        120.80077990000427,
+        59.77156049999758
+      ],
+      "generationTokensPerSecond": 6.678717808185752,
+      "promptTokens": 1378,
+      "evalTokens": 381,
+      "loadedContext": "4096",
+      "residentSize": "2.5 GB",
+      "answer": "Con base en el contexto proporcionado, puedo ayudarte a entender cómo se calcula la indemnización, pero no puedo determinar tu cantidad específica de indemnización. \n\nPara calcular la indemnización, debemos considerar los siguientes pasos:\n\n1. **Valor del vehículo**: El valor venal mejorado es de 11.000 €.\n2. **Daño peritado**: El daño peritado es de 5.000 €.\n3. **Franquicia**: La franquicia es de 600 €.\n\nPrimero, debemos determinar si el daño supera el umbral del 75% del valor venal. Si no lo hace, la indemnización se calcula como sigue:\n\nIndemnización = Valor venal - Daño peritado\n\nSi el daño supera el umbral del 75% del valor venal, la indemnización se calcula de manera diferente.\n\nSin embargo, en tu caso, el daño peritado (5.000 €) supera el umbral del 75% del valor venal (11.000 € x 0,75 = 8.250 €). Por lo tanto, debemos aplicar la regla proporcional.\n\nIndemnización = Valor venal - Daño peritado\n\nSin embargo, debido a que el daño supera el umbral del 75% del valor venal, la indemnización se reduce al cociente entre el valor venal y el daño peritado. \n\nEn tu caso, la indemnización sería:\n\nIndemnización = (11.000 € - 5.000 €) x (1 - 0,75)\n\nSin embargo, debido a que el daño supera el umbral del 75% del valor venal, la indemnización se reduce al cociente entre el valor venal y el daño peritado.\n\nIndemnización = 6.000 €\n\nLa franquicia de 600 € no se aplica en este caso, ya que el daño supera el umbral del 75% del valor venal.\n\nPor lo tanto, la indemnización que corresponde es de 6.000 €.",
+      "error": null
+    },
+    {
+      "config": "batch128",
+      "note": "smaller still",
+      "ttftSeconds": 31.392646699998295,
+      "medianTotalSeconds": 58.58830240000316,
+      "allTotalSeconds": [
+        71.88480050000362,
+        45.291804300002696
+      ],
+      "generationTokensPerSecond": 6.806246148031797,
+      "promptTokens": 1378,
+      "evalTokens": 292,
+      "loadedContext": "4096",
+      "residentSize": "2.5 GB",
+      "answer": "Con base en el contexto proporcionado, puedo ayudarte a determinar la indemnización que corresponde en tu caso específico. Sin embargo, es importante tener en cuenta que la decisión final debe ser tomada por un profesional humano.\n\nEn primer lugar, debemos calcular la cantidad de daño total después de aplicar la franquicia de 600 €:\n\nDaño total = 5.000 € - 600 € = 4.400 €\n\nA continuación, debemos determinar si el daño supera el umbral del 75% del valor venal. En este caso, no es necesario realizar esta comprobación ya que el daño total (4.400 €) es menor que el valor venal (5.000 €).\n\nAhora, debemos calcular la indemnización sin considerar la franquicia:\n\nIndemnización = Daño total = 4.400 €\n\nFinalmente, debemos restar la franquicia de 600 € para obtener la cantidad final de indemnización:\n\nIndemnización final = Indemnización - Franquicia = 4.400 € - 600 € = 3.800 €\n\nPor lo tanto, en tu caso específico, la indemnización que corresponde es de 3.800 €.",
+      "error": null
+    }
+  ]
+}

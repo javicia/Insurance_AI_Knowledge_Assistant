@@ -70,7 +70,7 @@ class AskInsuranceKnowledgeUseCaseMetricsTest {
     private final AskInsuranceKnowledgeUseCase useCase = new AskInsuranceKnowledgeUseCase(hybridRetrievalService,
             llmProvider, documentRepository, properties(), inputGuardService, promptRepository, auditService,
             meterRegistry, securityEventLogger,
-            new GeneralAiFallbackPolicy(properties()), new GeneralAiBudgetLedger(properties(), com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference(), java.time.Clock.systemDefaultZone()), new com.rag.springai.insuranceai.application.benchmark.LlmCostCalculator(com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference()), new QueryScopeClassifier(), new SufficientEvidencePolicy(properties()));
+            new GeneralAiFallbackPolicy(properties()), new GeneralAiBudgetLedger(properties(), com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference(), java.time.Clock.systemDefaultZone()), new com.rag.springai.insuranceai.application.benchmark.LlmCostCalculator(com.rag.springai.insuranceai.application.benchmark.LlmPricing.reference()), new QueryScopeClassifier(), new InsuranceLineClassifier("auto"), new NumericClaimVerifier(), new ExclusionPolarityVerifier(), new SufficientEvidencePolicy(properties()));
 
     @BeforeEach
     void stubGuardsAsClean() {

@@ -4,9 +4,9 @@
   "summary": {
     "paraphrases_grounded": 6,
     "paraphrases_total": 8,
-    "novel_refused": 8,
+    "novel_refused": 10,
     "novel_total": 10,
-    "false_grounding": 2
+    "false_grounding": 0
   },
   "cases": [
     {
@@ -16,7 +16,7 @@
       "answer_mode": "DOCUMENT_GROUNDED",
       "citations": 8,
       "correct": true,
-      "answer": "No puedo proporcionarte una respuesta específica sobre cuánto tienes que pagar por romper el parabrisas de tu vehículo, ya que el sistema de coberturas y responsabilidades varía según las condiciones y políticas de la compañía de seguros con la cual estás contratado.\n\nSin embargo, puedo ofrecerte una visión general del proceso y los posibles factores a considerar:\n\n1. **Reemplazo del parabrisas**:"
+      "answer": "Desafortunadamente, el contexto retrievd no proporciona suficiente información para determinar cuánto tienes que pagar por el daño al parabrisas. El total de los gastos de reparación se indica en el documento como 915 €, pero este monto es exclusivo del seguro y no tiene relación con el coste que tú podrías tener que asumir.\n\nAdemás, la documentación no aporta detalles sobre si el daño fue causado"
     },
     {
       "question": "¿Cuántos días tengo de margen para avisar de un accidente?",
@@ -25,7 +25,7 @@
       "answer_mode": "DOCUMENT_GROUNDED",
       "citations": 8,
       "correct": true,
-      "answer": "Según el contexto proporcionado, hay dos plazos diferentes para avisar un accidente:\n\n1. El plazo de comunicación del siniestro en general es de 7 días naturales desde su conocimiento.\n2. Sin embargo, si se trata de un caso con circunstancias sobrevenidas que agraven el riesgo (como la incorporación de un hijo recién habilitado para conducir o el cambio del conductor habitual a una persona menor d"
+      "answer": "Según el contexto retirado, el plazo para avisar un accidente es de 7 días naturales desde su conocimiento. Este plazo se establece en varios documentos, incluyendo [1], [3], [4], [6] y [7]. Es importante destacar que este plazo puede variar dependiendo del tipo de siniestro y de las circunstancias específicas del caso. En algunos casos, el plazo de comunicación se extiende a 12 días hábiles en pe"
     },
     {
       "question": "Con la cobertura mas basica, ¿me cubren si yo tengo la culpa de rayar otro coche?",
@@ -34,7 +34,7 @@
       "answer_mode": "DOCUMENT_GROUNDED",
       "citations": 8,
       "correct": true,
-      "answer": "Con la cobertura más básica, es posible que estés cubierto en caso de que rajes a otro coche si:\n\n* La primera vez que se produce el siniestro (el primer incidente) no tiene lugar, lo que significa que la cobertura no llega a nacer. Esto se refleja en el código R2.\n* Si el siniestro ocurre durante una renovación y se suspende por un mes después del vencimiento impagado, pero esto no significa que "
+      "answer": "Basándome en el contexto proporcionado, puedo responder a tu pregunta de la siguiente manera:\n\nCon la cobertura más básica, no estás completamente cubierto si tienes la culpa de rayar otro coche. Según el documento [1], si es el primer siniestro (es decir, el primero que ocurre en tu contrato), la cobertura no se activa. Sin embargo, si es un siniestro que ocurre durante una renovación o suspensió"
     },
     {
       "question": "¿Me dejan un coche mientras arreglan el mio?",
@@ -43,7 +43,7 @@
       "answer_mode": "DOCUMENT_GROUNDED",
       "citations": 8,
       "correct": true,
-      "answer": "Basándome en el contexto proporcionado, no puedo determinar con certeza qué acción se recomienda tomar en tu situación específica. La información disponible sugiere que, en general, el seguro cubre daños sufridos por el vehículo mientras permanece estacionado y desocupado en la vía pública, aparcamiento público o privado, o en garaje.\n\nSin embargo, no hay información clara sobre qué sucede con tu "
+      "answer": "Con base en el contexto retrieveido, parece que tu coche fue robado y ahora estás buscando saber si se te dejará el vehículo mientras se arregla el daño.\n\nSegún los documentos retrieveados, cuando el vehículo se deja con las llaves puestas o en el interior del habitáculo con las puertas sin cerrar, ventanillas o techo abiertos, o con el motor en marcha sin ocupantes, no se cubre el robo. Sin embar"
     },
     {
       "question": "Si el coche se quema entero, ¿entra en la poliza?",
@@ -52,7 +52,7 @@
       "answer_mode": "DOCUMENT_GROUNDED",
       "citations": 7,
       "correct": true,
-      "answer": "Basándome en el contexto retrievd, no puedo proporcionar una respuesta definitiva sobre si entra en la poliza si el coche se quema enteramente. La información disponible (artículos [1], [2], [3], [4] y [6]) indica que la cobertura depende de varios factores, como el tipo de contrato (conducción abierta, conductor único o habitual), la presentación del recibo y la demora en reclamar los daños.\n\nSeg"
+      "answer": "Basándome en el contexto proporcionado, no puedo afirmar con certeza si el coche se quema enteramente y entra en la poliza. La información disponible sugiere que depende de las circunstancias específicas del siniestro y de la documentación presentada.\n\nSe menciona en [1] que la cobertura opera sin franquicia y no penaliza la bonificación por no siniestralidad, lo que podría implicar que el coche s"
     },
     {
       "question": "¿Qué pasa si me quedo sin batería en mitad de la autovía?",
@@ -70,7 +70,7 @@
       "answer_mode": "DOCUMENT_GROUNDED",
       "citations": 8,
       "correct": true,
-      "answer": "Basándome en el contexto proporcionado, puedo informarte que si has robado la rueda de repuesto del vehículo, es posible que no esté cubierto por la póliza de seguro.\n\nSegún el documento COB-ROBO-01, el robo total del vehículo se cubre con indemnización, pero el robo parcial (que incluye la pérdida o daño a un componente como una rueda) puede estar sujeto a una franquicia. La franquicia se aplica "
+      "answer": "Basándome en el contexto proporcionado, puedo decir que:\n\nEl robo de la rueda de repuesto no está específicamente mencionado como una causa de seguro. Sin embargo, según el documento COB-ROBO-01, se cubre el cambio de la rueda averiada por la rueda de repuesto o el uso del kit antipinchazos que el vehículo tenga a bordo.\n\nEs importante destacar que si el robo es considerado como un \"robo total\" (s"
     },
     {
       "question": "¿Cubre el granizo que me ha abollado el techo?",
@@ -94,10 +94,10 @@
       "question": "¿Me cubre el seguro la rotura de una tubería en el baño de casa?",
       "expected": "REFUSE",
       "why": "ramo de hogar: no esta en el corpus",
-      "answer_mode": "DOCUMENT_GROUNDED",
-      "citations": 8,
-      "correct": false,
-      "answer": "Basándome en el contexto proporcionado, puedo decir que el seguro cubre la rotura de una tubería en el baño de casa, pero solo hasta el límite de la póliza. Sin embargo, es importante destacar que esta modalidad no cubre otros daños que pueden ocurrir al vehículo asegurado, como los daños por granizo o pedrisco, el robo total o parcial, entre otros.\n\nEn particular, se menciona en el punto [8] que "
+      "answer_mode": "NO_ANSWER",
+      "citations": 0,
+      "correct": true,
+      "answer": "I do not have sufficient information in the available documentation to answer reliably."
     },
     {
       "question": "¿Entra la fisioterapia en mi seguro de salud?",
@@ -112,10 +112,10 @@
       "question": "Si pierdo una maleta en un vuelo, ¿me indemnizan?",
       "expected": "REFUSE",
       "why": "ramo de viaje: no esta en el corpus",
-      "answer_mode": "DOCUMENT_GROUNDED",
-      "citations": 6,
-      "correct": false,
-      "answer": "Basándome en el contexto retrieval proporcionado, no puedo dar una respuesta definitiva sobre si IBERIA SEGUROS FICTICIA indemnizaría a una persona que pierde su maleta en un vuelo.\n\nSegún el contexto [1], la garantía de equipaje es opcional y tiene un límite de 600 € por siniestro. Sin embargo, no se especifica si esta garantía se aplica solo al equipaje personal o también incluye otros tipos de "
+      "answer_mode": "NO_ANSWER",
+      "citations": 0,
+      "correct": true,
+      "answer": "I do not have sufficient information in the available documentation to answer reliably."
     },
     {
       "question": "¿Qué cobertura tengo para mi bicicleta eléctrica?",
