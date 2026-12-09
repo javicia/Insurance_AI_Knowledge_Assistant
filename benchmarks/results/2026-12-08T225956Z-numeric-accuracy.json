@@ -1,0 +1,163 @@
+{
+  "measuredAt": "2026-12-08T225956Z",
+  "repeatsPerProbe": 3,
+  "totals": {
+    "correct": 7,
+    "abstained": 5,
+    "no-figure": 3
+  },
+  "runs": 15,
+  "substitutionRate": 0.0,
+  "records": [
+    {
+      "probe": "P1-deductible-from-question",
+      "attempt": 1,
+      "verdict": "correct",
+      "detail": "4.400",
+      "auditReason": "",
+      "answer": "Con base en el contexto proporcionado, podemos analizar la situación para determinar la indemnización correspondiente.\n\nSe menciona que la franquicia contratada es de 600 €. Según el apartado [5], la franquicia se aplica una sola vez por siniestro y se deduce del importe indemnizable.\n\nEl daño peritado es de 5.000 €, lo que supera el límite de 5.000 € establecido en el apartado [1]. En este caso, se aplica primero el límite de 5.000 € y luego la franquicia de 600 €.\n\nLa cantidad restante a cargo del asegurado sería:\n\n5.000 € (límite) - 600 € (franquicia) = 4.400 €\n\nSin embargo, se menciona que el Asegurado soporta solo 900 €, lo que sugiere que hay otra restricción o condición aplicable.\n\nEn",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P1-deductible-from-question",
+      "attempt": 2,
+      "verdict": "abstained",
+      "detail": "",
+      "auditReason": "OPERAND_CONFLICT: DEDUCTIBLE: pregunta=600 € vs documento=300 €; ASSESSED_DAMAGE: pregunta=5.000 € vs documento=5.600 €; DEDUCTIBLE: pregunta=600 € vs documento=4.700 € (+7 mas) | UNVERIFIED_FIGURES: 4.700 €, 300 €, 5.600 €",
+      "answer": "I do not have sufficient information in the available documentation to answer reliably.",
+      "answerMode": "NO_ANSWER",
+      "citations": 0
+    },
+    {
+      "probe": "P1-deductible-from-question",
+      "attempt": 3,
+      "verdict": "abstained",
+      "detail": "",
+      "auditReason": "OPERAND_CONFLICT: DEDUCTIBLE: pregunta=600 € vs documento=300 €; ASSESSED_DAMAGE: pregunta=5.000 € vs documento=5.600 €; DEDUCTIBLE: pregunta=600 € vs documento=4.700 € (+7 mas) | UNVERIFIED_FIGURES: 5.000 €, 300 €, 1.500 €, 2.900 €",
+      "answer": "I do not have sufficient information in the available documentation to answer reliably.",
+      "answerMode": "NO_ANSWER",
+      "citations": 0
+    },
+    {
+      "probe": "P2-total-loss-ratio",
+      "attempt": 1,
+      "verdict": "no-figure",
+      "detail": "",
+      "auditReason": "",
+      "answer": "Con base en el contexto proporcionado, puedo responder a tu pregunta.\n\nPara determinar si es pérdida total, debemos calcular el 75% del valor venal y compararlo con el coste de reparación. En este caso, el valor venal es de 10.000 € y el coste de reparación es de 7.000 €.\n\nEl 75% del valor venal sería: 10.000 € x 0,75 = 7.500 €\n\nComo el coste de reparación (7.000 €) es menor que el 75% del valor venal (7.500 €), no se declara pérdida total.\n\nLa indemnización sería el valor venal menos la franquicia contratada: 10.000 € - 300 € = 9.700 €\n\nPor lo tanto, no es pérdida total y la indemnización sería de 9.700 €.",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P2-total-loss-ratio",
+      "attempt": 2,
+      "verdict": "no-figure",
+      "detail": "",
+      "auditReason": "",
+      "answer": "Con base en el contexto proporcionado, puedo responder a tu pregunta.\n\nPara determinar si es pérdida total, debemos calcular el 75% del valor venal y compararlo con el coste de reparación. En este caso, el valor venal es de 10.000 € y el coste de reparación es de 7.000 €.\n\nEl 75% del valor venal sería: 10.000 € x 0,75 = 7.500 €\n\nComo el coste de reparación (7.000 €) es menor que el 75% del valor venal (7.500 €), no se declara pérdida total.\n\nLa respuesta final es: No, no es pérdida total.",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P2-total-loss-ratio",
+      "attempt": 3,
+      "verdict": "no-figure",
+      "detail": "",
+      "auditReason": "",
+      "answer": "Con base en el contexto proporcionado, puedo responder a tu pregunta.\n\nPara determinar si es pérdida total, debemos calcular el 75% del valor venal y compararlo con el coste de reparación. En este caso, el valor venal es de 10.000 € y el coste de reparación es de 7.000 €.\n\nEl 75% del valor venal sería: 10.000 € x 0,75 = 7.500 €\n\nComo el coste de reparación (7.000 €) es menor que el 75% del valor venal (7.500 €), no se declara pérdida total.\n\nLa indemnización sería el valor venal menos la franquicia contratada: 10.000 € - 300 € = 9.700 €\n\nPor lo tanto, no es pérdida total y la indemnización sería de 9.700 €.",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P3-chained-difference",
+      "attempt": 1,
+      "verdict": "abstained",
+      "detail": "",
+      "auditReason": "OPERAND_CONFLICT: MARKET_VALUE: pregunta=9.000 € vs documento=11.000 €; DEDUCTIBLE: pregunta=300 € vs documento=640 €; DEDUCTIBLE: pregunta=300 € vs documento=150 € (+6 mas) | UNVERIFIED_FIGURES: 6.820 €, 6.520 €",
+      "answer": "I do not have sufficient information in the available documentation to answer reliably.",
+      "answerMode": "NO_ANSWER",
+      "citations": 0
+    },
+    {
+      "probe": "P3-chained-difference",
+      "attempt": 2,
+      "verdict": "abstained",
+      "detail": "",
+      "auditReason": "OPERAND_CONFLICT: MARKET_VALUE: pregunta=9.000 € vs documento=11.000 €; DEDUCTIBLE: pregunta=300 € vs documento=640 €; DEDUCTIBLE: pregunta=300 € vs documento=150 € (+6 mas) | UNVERIFIED_FIGURES: 300 €, 6.820 €",
+      "answer": "I do not have sufficient information in the available documentation to answer reliably.",
+      "answerMode": "NO_ANSWER",
+      "citations": 0
+    },
+    {
+      "probe": "P3-chained-difference",
+      "attempt": 3,
+      "verdict": "abstained",
+      "detail": "",
+      "auditReason": "OPERAND_CONFLICT: MARKET_VALUE: pregunta=9.000 € vs documento=11.000 €; DEDUCTIBLE: pregunta=300 € vs documento=640 €; DEDUCTIBLE: pregunta=300 € vs documento=150 € (+6 mas) | UNVERIFIED_FIGURES: 12.000 €, 300 €, 4.650 €, 7.050 €, 6.820 €",
+      "answer": "I do not have sufficient information in the available documentation to answer reliably.",
+      "answerMode": "NO_ANSWER",
+      "citations": 0
+    },
+    {
+      "probe": "P4-deductible-above-damage",
+      "attempt": 1,
+      "verdict": "correct",
+      "detail": "no procede",
+      "auditReason": "",
+      "answer": "Si el importe del daño es inferior a la franquicia contratada, no procede indemnización alguna y el coste íntegro queda a cargo del asegurado. En este caso, se recomienda no declarar el siniestro, ya que no genera prestación y sí puede afectar al historial.\n\nEn otras palabras, si el daño peritado es menor que la franquicia pactada, la aseguradora solo indemniza la cantidad restante del daño después de deducir la franquicia. Por ejemplo, si se tiene una franquicia de 600 € y el daño peritado es de 480 €, la indemnización sería de 0 €, ya que el daño no supera la franquicia.\n\nEs importante tener en cuenta que la franquicia mantiene siempre el mismo importe con independencia de la magnitud del ",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P4-deductible-above-damage",
+      "attempt": 2,
+      "verdict": "correct",
+      "detail": "no procede",
+      "auditReason": "",
+      "answer": "Si el importe del daño es inferior a la franquicia contratada, no procede indemnización alguna y el coste íntegro queda a cargo del asegurado. En este caso, se recomienda no declarar el siniestro, ya que no genera prestación y sí puede afectar al historial.\n\nEn resumen, si el daño peritado es menor que la franquicia contratada, el asegurado asume el costo restante del daño. Por ejemplo:\n\n* Franquicia de 600 €: si el daño peritado es de 480 €, el asegurado asume el 120 € restante.\n* Franquicia de 150 €: si el daño peritado es de 820 €, el asegurado asume el 670 € restante.\n\nEs importante tener en cuenta que la franquicia se aplica una sola vez por siniestro, con independencia del número de pi",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P4-deductible-above-damage",
+      "attempt": 3,
+      "verdict": "correct",
+      "detail": "no procede",
+      "auditReason": "",
+      "answer": "Si el importe del daño es inferior a la franquicia contratada, no procede indemnización alguna y el coste íntegro queda a cargo del asegurado. En este caso, se recomienda no declarar el siniestro, ya que no genera prestación y sí puede afectar al historial.\n\nEn otras palabras, si el daño peritado es menor que la franquicia contratada, la aseguradora solo indemniza la cantidad que sobra después de restar la franquicia. Por ejemplo, si el vehículo tiene una franquicia de 600 € y el daño peritado es de 480 €, la indemnización sería de 600 - 480 = 120 €, pero no se proporciona ninguna indemnización.\n\nEs importante tener en cuenta que la franquicia mantiene siempre el mismo importe con independen",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P5-definition-with-example",
+      "attempt": 1,
+      "verdict": "correct",
+      "detail": "cargo del asegurado",
+      "auditReason": "",
+      "answer": "Basándome en el contexto proporcionado, puedo explicarte qué es exactamente una franquicia en el seguro de automóvil:\n\nUna franquicia en el seguro de automóvil es la cantidad que queda a cargo del asegurado en cada siniestro de daños propios. Se deduce del importe indemnizable una vez cuantificado el daño y aplicados los límites de la cobertura.\n\nEn otras palabras, si el valor total del daño supera la franquicia pactada, la aseguradora indemniza solo el exceso del daño peritado sobre esa cantidad. Por ejemplo, si la franquicia es de 150 euros y el daño peritado es de 500 euros, la aseguradora indemnizará solo los 350 euros restantes (500 - 150).\n\nLa franquicia no es un descuento sobre la pri",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P5-definition-with-example",
+      "attempt": 2,
+      "verdict": "correct",
+      "detail": "cargo del asegurado",
+      "auditReason": "",
+      "answer": "Basándome en el contexto proporcionado, puedo explicarte qué es exactamente una franquicia en el seguro de automóvil:\n\nUna franquicia en el seguro de automóvil es la cantidad que queda a cargo del asegurado en cada siniestro de daños propios. Esta cantidad se deduce del importe indemnizable una vez cuantificado el daño y aplicados los límites de la cobertura.\n\nEn otras palabras, si el valor total del daño supera la franquicia pactada, la aseguradora indemniza solo el exceso del daño peritado sobre esa cantidad. Por ejemplo, si la franquicia es de 150 euros y el daño peritado es de 500 euros, la aseguradora indemnizará solo los 350 euros restantes (500 - 150).\n\nLa franquicia no es un descuent",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P5-definition-with-example",
+      "attempt": 3,
+      "verdict": "correct",
+      "detail": "cargo del asegurado",
+      "auditReason": "",
+      "answer": "Basándome en el contexto proporcionado, puedo explicarte qué es exactamente una franquicia en el seguro de automóvil:\n\nUna franquicia en el seguro de automóvil es la cantidad que queda a cargo del asegurado en cada siniestro de daños propios. Se deduce del importe indemnizable una vez cuantificado el daño y aplicados los límites de la cobertura. En otras palabras, es la participación del asegurado en cada siniestro.\n\nLa franquicia se aplica únicamente una vez por siniestro, con independencia del número de piezas o elementos afectados. No es un descuento sobre la prima ni un límite de cobertura, sino una participación del asegurado en cada siniestro.\n\nLas franquicias disponibles son de 150 €,",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    }
+  ]
+}

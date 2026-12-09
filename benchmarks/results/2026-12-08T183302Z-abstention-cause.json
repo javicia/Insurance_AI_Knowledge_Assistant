@@ -1,0 +1,74 @@
+{
+  "measuredAt": "2026-12-08T183302Z",
+  "cases": [
+    {
+      "id": "FT-036",
+      "category": "franquicias",
+      "question": "¿Qué es exactamente una franquicia en el seguro de automóvil?",
+      "expectedAnswer": "Es la cantidad expresada en euros que queda a cargo del asegurado en cada siniestro de daños propios; la aseguradora indemniza únicamente la parte que excede de ese importe.",
+      "httpStatus": 504,
+      "answerMode": null,
+      "citations": 0,
+      "answer": "",
+      "seconds": 236.2,
+      "verifierReasons": [],
+      "logLines": [
+        "2026-12-08 18:28:10.898 \u001b[34mINFO \u001b[0;39m [http-nio-8080-exec-5] [traceId=041a9c737f7edf8c542e43e0282df0e2 spanId=87f8de580705a43a correlationId=545ddebd-4021-4b85-acc6-476907dc11e4] c.r.s.i.a.rag.HybridRetrievalService - Hybrid retrieval diagnostics: outcome=HYBRID semanticCandidates=2 lexicalCandidates=8 fusedCandidates=10 rerankedCandidates=8 finalCandidates=8",
+        "2026-12-08 18:30:56.860 \u001b[31mWARN \u001b[0;39m [http-nio-8080-exec-5] [traceId=041a9c737f7edf8c542e43e0282df0e2 spanId=87f8de580705a43a correlationId=545ddebd-4021-4b85-acc6-476907dc11e4] c.r.s.i.a.r.AskInsuranceKnowledgeUseCase - Abstaining from a grounded answer: 2 of 3 material figures could not be traced to the evidence, the question or a documented calculation [500 euros, 350 euros]"
+      ]
+    },
+    {
+      "id": "FT-039",
+      "category": "franquicias",
+      "question": "¿Qué ocurre si el importe del daño es inferior a la franquicia contratada?",
+      "expectedAnswer": "No hay indemnización: el asegurado asume íntegramente el daño por ser inferior a la franquicia.",
+      "httpStatus": 200,
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8,
+      "answer": "Si el importe del daño es inferior a la franquicia contratada, no procede indemnización alguna y el coste íntegro queda a cargo del Asegurado. En este caso, se recomienda no declarar el siniestro, ya que no genera prestación y sí puede afectar al historial.\n\nEn otras palabras, si el daño peritado es menor que la franquicia pactada, la Aseguradora solo indemniza la cantidad restante del daño después de deducir la franquicia. Por ejemplo, si se tiene una franquicia de 600 € y el daño peritado es de 480 €, la Aseguradora indemnizará solo 480 - 600 = -120 €, lo que significa que no hay indemnización.\n\nEs importante tener en cuenta que la franquicia se aplica una sola vez por siniestro, con independencia del número de piezas o elementos afectados. Además, la franquicia es una participación del Asegurado en cada siniestro y no un descuento sobre la prima ni un límite de cobertura.\n\nEn resumen, si el importe del daño es inferior a la franquicia contratada, el Asegurado asume el costo restante del daño.",
+      "seconds": 54.8,
+      "verifierReasons": [],
+      "logLines": [
+        "2026-12-08 18:28:10.898 \u001b[34mINFO \u001b[0;39m [http-nio-8080-exec-5] [traceId=041a9c737f7edf8c542e43e0282df0e2 spanId=87f8de580705a43a correlationId=545ddebd-4021-4b85-acc6-476907dc11e4] c.r.s.i.a.rag.HybridRetrievalService - Hybrid retrieval diagnostics: outcome=HYBRID semanticCandidates=2 lexicalCandidates=8 fusedCandidates=10 rerankedCandidates=8 finalCandidates=8",
+        "2026-12-08 18:30:56.860 \u001b[31mWARN \u001b[0;39m [http-nio-8080-exec-5] [traceId=041a9c737f7edf8c542e43e0282df0e2 spanId=87f8de580705a43a correlationId=545ddebd-4021-4b85-acc6-476907dc11e4] c.r.s.i.a.r.AskInsuranceKnowledgeUseCase - Abstaining from a grounded answer: 2 of 3 material figures could not be traced to the evidence, the question or a documented calculation [500 euros, 350 euros]",
+        "2026-12-08 18:31:05.334 \u001b[34mINFO \u001b[0;39m [http-nio-8080-exec-9] [traceId=d793000836111a6adb64d255fcdf2789 spanId=4f65e9ce94fcc3e5 correlationId=c409d163-7cf4-4e83-a95c-052c0b345a2c] c.r.s.i.a.rag.HybridRetrievalService - Hybrid retrieval diagnostics: outcome=HYBRID semanticCandidates=8 lexicalCandidates=8 fusedCandidates=14 rerankedCandidates=8 finalCandidates=8"
+      ]
+    },
+    {
+      "id": "FT-223",
+      "category": "razonamiento",
+      "question": "Mi coche se averió en Portugal y repatriarlo cuesta 1.800 €. ¿Cuánto asume la aseguradora?",
+      "expectedAnswer": "1.500 €, el límite de la repatriación internacional del vehículo; los 300 € restantes son a cargo del asegurado.",
+      "httpStatus": 200,
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8,
+      "answer": "Con base en el contexto proporcionado, no puedo determinar la responsabilidad exacta de la aseguradora por el costo de la repatriación del vehículo. Sin embargo, puedo ofrecerte una explicación general basada en los datos disponibles.\n\nSegún el contexto [1], la compañía abona 1.500 € para la repatriación del vehículo hasta el domicilio del asegurado en España, y el límite de repatriación es de 1.500 €. Esto sugiere que la aseguradora cubre parte del costo de la repatriación.\n\nSin embargo, también se menciona que si el coste de la repatriación supera el valor venal del vehículo (que en este caso no se proporciona), la compañía puede optar por el abandono legal del mismo asumiendo los trámites y los gastos de despacho. Esto sugiere que la aseguradora solo cubre un límite determinado para la repatriación.\n\nEn resumen, sin conocer el valor venal del vehículo, no puedo determinar con certeza cuánto asume la aseguradora por la repatriación. Es posible que la aseguradora abona una parte del costo de la repatriación, pero es importante verificar los detalles específicos de la póliza y las condiciones de cobertura para obtener una respuesta más precisa.\n\nLa respuesta final es: No puedo determinar con certeza cuánto asume la aseguradora por la repatriación. Es posible que la aseguradora abona una parte del costo, pero es necesario verificar los detalles específicos de la póliza y las condiciones de cobertura para obtener una respuesta más precisa.",
+      "seconds": 56.4,
+      "verifierReasons": [],
+      "logLines": [
+        "2026-12-08 18:28:10.898 \u001b[34mINFO \u001b[0;39m [http-nio-8080-exec-5] [traceId=041a9c737f7edf8c542e43e0282df0e2 spanId=87f8de580705a43a correlationId=545ddebd-4021-4b85-acc6-476907dc11e4] c.r.s.i.a.rag.HybridRetrievalService - Hybrid retrieval diagnostics: outcome=HYBRID semanticCandidates=2 lexicalCandidates=8 fusedCandidates=10 rerankedCandidates=8 finalCandidates=8",
+        "2026-12-08 18:30:56.860 \u001b[31mWARN \u001b[0;39m [http-nio-8080-exec-5] [traceId=041a9c737f7edf8c542e43e0282df0e2 spanId=87f8de580705a43a correlationId=545ddebd-4021-4b85-acc6-476907dc11e4] c.r.s.i.a.r.AskInsuranceKnowledgeUseCase - Abstaining from a grounded answer: 2 of 3 material figures could not be traced to the evidence, the question or a documented calculation [500 euros, 350 euros]",
+        "2026-12-08 18:31:05.334 \u001b[34mINFO \u001b[0;39m [http-nio-8080-exec-9] [traceId=d793000836111a6adb64d255fcdf2789 spanId=4f65e9ce94fcc3e5 correlationId=c409d163-7cf4-4e83-a95c-052c0b345a2c] c.r.s.i.a.rag.HybridRetrievalService - Hybrid retrieval diagnostics: outcome=HYBRID semanticCandidates=8 lexicalCandidates=8 fusedCandidates=14 rerankedCandidates=8 finalCandidates=8",
+        "2026-12-08 18:32:00.638 \u001b[34mINFO \u001b[0;39m [http-nio-8080-exec-7] [traceId=fd6149920b29eebec0aced978b3e9cd5 spanId=c7d6e98281829f17 correlationId=26f41101-18f8-4b50-a997-e82cd0b15dd8] c.r.s.i.a.rag.HybridRetrievalService - Hybrid retrieval diagnostics: outcome=HYBRID semanticCandidates=5 lexicalCandidates=8 fusedCandidates=12 rerankedCandidates=8 finalCandidates=8"
+      ]
+    },
+    {
+      "id": "FT-227",
+      "category": "razonamiento",
+      "question": "Con todo riesgo con franquicia de 300 €, un daño de 12.000 € y un valor venal de 9.000 €, ¿qué ocurre?",
+      "expectedAnswer": "Se declara pérdida total porque la reparación supera el 75 % del valor venal; se indemniza el valor venal de 9.000 € menos la franquicia de 300 €, es decir 8.700 €.",
+      "httpStatus": 401,
+      "answerMode": null,
+      "citations": 0,
+      "answer": "",
+      "seconds": 0.3,
+      "verifierReasons": [],
+      "logLines": [
+        "2026-12-08 18:28:10.898 \u001b[34mINFO \u001b[0;39m [http-nio-8080-exec-5] [traceId=041a9c737f7edf8c542e43e0282df0e2 spanId=87f8de580705a43a correlationId=545ddebd-4021-4b85-acc6-476907dc11e4] c.r.s.i.a.rag.HybridRetrievalService - Hybrid retrieval diagnostics: outcome=HYBRID semanticCandidates=2 lexicalCandidates=8 fusedCandidates=10 rerankedCandidates=8 finalCandidates=8",
+        "2026-12-08 18:30:56.860 \u001b[31mWARN \u001b[0;39m [http-nio-8080-exec-5] [traceId=041a9c737f7edf8c542e43e0282df0e2 spanId=87f8de580705a43a correlationId=545ddebd-4021-4b85-acc6-476907dc11e4] c.r.s.i.a.r.AskInsuranceKnowledgeUseCase - Abstaining from a grounded answer: 2 of 3 material figures could not be traced to the evidence, the question or a documented calculation [500 euros, 350 euros]",
+        "2026-12-08 18:31:05.334 \u001b[34mINFO \u001b[0;39m [http-nio-8080-exec-9] [traceId=d793000836111a6adb64d255fcdf2789 spanId=4f65e9ce94fcc3e5 correlationId=c409d163-7cf4-4e83-a95c-052c0b345a2c] c.r.s.i.a.rag.HybridRetrievalService - Hybrid retrieval diagnostics: outcome=HYBRID semanticCandidates=8 lexicalCandidates=8 fusedCandidates=14 rerankedCandidates=8 finalCandidates=8",
+        "2026-12-08 18:32:00.638 \u001b[34mINFO \u001b[0;39m [http-nio-8080-exec-7] [traceId=fd6149920b29eebec0aced978b3e9cd5 spanId=c7d6e98281829f17 correlationId=26f41101-18f8-4b50-a997-e82cd0b15dd8] c.r.s.i.a.rag.HybridRetrievalService - Hybrid retrieval diagnostics: outcome=HYBRID semanticCandidates=5 lexicalCandidates=8 fusedCandidates=12 rerankedCandidates=8 finalCandidates=8"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+==> Calidad RAG: 255 casos contra http://localhost:8000 (waf)
+    diario incremental: D:\Javier\Proyectos\rag_springai_prueba\benchmarks\results\2026-12-08T230156Z-quality-cases.jsonl
+  [  1/255] FT-001 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [  2/255] FT-002 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [  3/255] FT-003 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=4
+  [  4/255] FT-004 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [  5/255] FT-005 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=5
+  [  6/255] FT-006 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [  7/255] FT-007 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+  [  8/255] FT-008 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [  9/255] FT-009 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 10/255] FT-010 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 11/255] FT-011 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 12/255] FT-012 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 13/255] FT-013 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 14/255] FT-014 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 15/255] FT-015 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 16/255] FT-016 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 17/255] FT-017 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 18/255] FT-018 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 19/255] FT-019 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 20/255] FT-020 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 21/255] FT-021 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 22/255] FT-022 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=3
+  [ 23/255] FT-023 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 24/255] FT-024 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 25/255] FT-025 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=4
+  [ 26/255] FT-026 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 27/255] FT-027 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=4
+  [ 28/255] FT-028 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=1
+  [ 29/255] FT-029 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=None
+  [ 30/255] FT-030 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=7
+  [ 31/255] FT-031 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=5
+  [ 32/255] FT-032 OK   esperado=GROUNDED  obtenido=GROUNDED citas=8 rank=2
+Traceback (most recent call last):
+  File "D:\Javier\Proyectos\rag_springai_prueba\benchmarks\run_quality.py", line 408, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "D:\Javier\Proyectos\rag_springai_prueba\benchmarks\run_quality.py", line 334, in main
+    failures.append({"id": case["id"], "status": status, "error": error})
+                                                 ^^^^^^
+UnboundLocalError: cannot access local variable 'error' where it is not associated with a value

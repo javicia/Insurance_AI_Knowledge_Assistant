@@ -39,6 +39,18 @@ public record NumericFigure(BigDecimal value, Unit unit, String literal) {
     public enum Unit {
         /** Monetary amount, euros. */
         EUR,
+        /**
+         * A monetary amount in a currency that is NOT the euro.
+         *
+         * <p>The corpus is denominated entirely in euros, so this exists to make a currency
+         * switch <em>detectable</em> rather than to support multi-currency arithmetic. Before it,
+         * {@code "5.000 USD"} matched no unit at all and became a {@link #COUNT}, which
+         * {@link #isMaterial()} discards - so an answer that silently changed the currency was
+         * not merely unverified, it was invisible. Being a single unit rather than one per
+         * currency is deliberate: EUR never matches it, which is the whole requirement, and
+         * modelling exchange rates the documentation does not state would invent facts.
+         */
+        FOREIGN_CURRENCY,
         /** Percentage, 0-100. */
         PERCENT,
         /** A period expressed in days, months or years - normalized to days. */
@@ -85,8 +97,14 @@ public record NumericFigure(BigDecimal value, Unit unit, String literal) {
                     // 4400 | 75
                     + "|\\d+"
                     + ")"
-                    // Unidad opcional inmediatamente despues, con o sin espacio.
-                    + "\\s*(?<unit>%|por ?ciento|eur(?:os)?\\b|€|dias?\\b|días?\\b|meses?\\b|mes\\b|anos?\\b|años?\\b)?",
+                    // Unidad opcional inmediatamente despues, con o sin espacio. El orden importa:
+                    // `eur` antes que las divisas extranjeras, y `usd|dolar|\$` antes de que `\b`
+                    // pueda cortar en mitad de un simbolo.
+                    + "\\s*(?<unit>%|por ?ciento|eur(?:os)?\\b|€"
+                    + "|usd\\b|dolar(?:es)?\\b|dólar(?:es)?\\b|\\$"
+                    + "|gbp\\b|libras?\\b|£"
+                    + "|chf\\b|francos?\\b"
+                    + "|dias?\\b|días?\\b|meses?\\b|mes\\b|anos?\\b|años?\\b)?",
             Pattern.CASE_INSENSITIVE);
 
     /**
@@ -98,10 +116,27 @@ public record NumericFigure(BigDecimal value, Unit unit, String literal) {
      * verifier starts producing noise instead of findings.
      */
     public static List<NumericFigure> extractAll(String text) {
+        return locateAll(text).stream().map(Located::figure).toList();
+    }
+
+    /**
+     * A figure together with where it was written.
+     *
+     * <p>The offsets exist so a caller can read the words around a number, which is what
+     * {@link OperandRoleReader} needs in order to tell a deductible from an assessed damage.
+     * Searching for the literal afterwards would not do: {@code "300 €"} can appear several times
+     * in one passage meaning something different each time, and resolving that with
+     * {@code indexOf} would attach the first occurrence's role to all of them.
+     */
+    public record Located(NumericFigure figure, int start, int end) {
+    }
+
+    /** Every number in {@code text}, in order of appearance, with its position. */
+    public static List<Located> locateAll(String text) {
         if (text == null || text.isBlank()) {
             return List.of();
         }
-        List<NumericFigure> figures = new ArrayList<>();
+        List<Located> figures = new ArrayList<>();
         Matcher m = NUMBER.matcher(text);
         while (m.find()) {
             String raw = m.group("num");
@@ -117,7 +152,8 @@ public record NumericFigure(BigDecimal value, Unit unit, String literal) {
             if (unit == Unit.DAYS) {
                 value = toDays(value, unitToken);
             }
-            figures.add(new NumericFigure(value, unit, m.group().trim()));
+            figures.add(new Located(new NumericFigure(value, unit, m.group().trim()),
+                    m.start(), m.end()));
         }
         return List.copyOf(figures);
     }
@@ -140,6 +176,11 @@ public record NumericFigure(BigDecimal value, Unit unit, String literal) {
         }
         if (t.startsWith("eur") || t.equals("€")) {
             return Unit.EUR;
+        }
+        if (t.startsWith("usd") || t.startsWith("dolar") || t.startsWith("dólar") || t.equals("$")
+                || t.startsWith("gbp") || t.startsWith("libra") || t.equals("£")
+                || t.startsWith("chf") || t.startsWith("franco")) {
+            return Unit.FOREIGN_CURRENCY;
         }
         return Unit.DAYS;
     }
@@ -186,7 +227,7 @@ public record NumericFigure(BigDecimal value, Unit unit, String literal) {
      * wrong - a verifier that abstains on accurate information is worse than the defect.
      */
     public boolean isMaterial() {
-        return unit == Unit.EUR || unit == Unit.PERCENT;
+        return unit == Unit.EUR || unit == Unit.PERCENT || unit == Unit.FOREIGN_CURRENCY;
     }
 
     @Override

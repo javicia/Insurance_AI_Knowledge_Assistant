@@ -53,14 +53,14 @@
 | 15 | Observabilidad del pipeline nuevo | `PENDING` |
 | 16 | Evaluation y Governance | `PENDING` |
 | 17 | Angular y experiencia de usuario | `PENDING` |
-| 18 | Pruebas funcionales completas en navegador | `VERIFIED` (Chrome real, 48/48; 1 prueba dependía de un *fixture* aislado) |
+| 18 | Pruebas funcionales completas en navegador | `VERIFIED` (Chrome real, **49/49**; backend 731, gateway 19, frontend 69) |
 | 19 | Pruebas end-to-end del nuevo pipeline | `PENDING` |
 | 20 | Seguridad y análisis de vulnerabilidades | `PENDING` |
 | 21 | Refactorización y auditoría de arquitectura | `PENDING` |
 | 22 | Limpieza definitiva del repositorio | `PARCIAL` (eliminado `TmpDebugTest`, un borrador sin aserciones; sin pasada completa del árbol) |
 | 23 | Documentación final | `PENDING` |
 | 24 | Regresión completa | `VERIFIED` (backend **693/693** tras el bloque O; gateway 19, frontend 69; 1 regresión hallada y corregida) |
-| 25 | Benchmark final autoritativo | `VERIFIED` (255/255; exactitud 0,9569; falsos *grounding* 0,0000) |
+| 25 | Benchmark final autoritativo | `VERIFIED` (255/255; exactitud **0,9647**; falsos *grounding* 0,0000; 0 peticiones fallidas) |
 | 26 | Despliegue final | `VERIFIED` (`5e545f4-fase36`) |
 | 27 | Integridad, recuperación y rollback | `VERIFIED` (0 huérfanos, 13/13 migraciones) |
 | 28 | Release gate definitivo | `PENDING` |
@@ -1144,6 +1144,170 @@ escalonado de 220/200/180 s y sin una sola petición perdida en 255.
 | `scripts/fase36_benchmark_progress.py` | progreso y ritmo del banco de 255 casos en ejecución |
 | `scripts/fase36_benchmark_compare.py` | compara las tres ejecuciones autoritativas y nombra las fallidas |
 | `e2e/playwright.fase36.config.ts` | suite de sistema en Chrome real |
+
+---
+
+## Bloque O2 — Vinculación semántica de operandos numéricos · `VERIFIED`
+
+**Objetivo.** Cerrar el defecto que el bloque O dejó abierto: el verificador aceptaba
+`5.000 − 300 = 4.700 €` para una pregunta que había dado una franquicia de **600 €**
+(correcto: 4.400 €), porque 300 € está en la evidencia y la resta era derivable.
+
+### O2.1 La referencia correcta, y la regresión real
+
+El bloque O comparó 0,9569 contra 0,9490, que **no es la referencia autoritativa**. La
+inmediatamente anterior es la FASE 35: **0,9725** (248/255). Corregido:
+
+| ejecución | exactitud | GROUNDED | MRR | Recall@8 | falsos *grounding* |
+|---|---|---|---|---|---|
+| **FASE 35 (referencia)** | **0,9725** | 146/153 | 0,5069 | 0,8235 | 0,0000 |
+| FASE 36 pre-optimización | 0,9490 | 140/153 | 0,4759 | 0,7843 | 0,0000 |
+| FASE 36 post-optimización | 0,9569 | 142/153 | 0,4944 | 0,7974 | 0,0000 |
+
+`scripts/fase36_regression_matrix.py` compara los 255 casos uno a uno y comprueba primero la
+comparabilidad: entorno, topología y dataset son **idénticos**; sólo difieren `captured_at` y
+`git_commit`, que es el código bajo prueba. Resultado:
+
+- **4 regresiones, 0 correcciones. Neto −4.** Los «cuatro casos netos» son por tanto
+  exactamente cuatro casos individuales, sin compensaciones ocultas — el encargo advertía de
+  no suponerlo y la matriz lo demuestra.
+- Las cuatro son `DOCUMENT_GROUNDED → NO_ANSWER`, y en las cuatro **el documento esperado SÍ
+  se recuperó** (rangos 4, 1, 6, 2). **No hay regresión de recuperación**: es abstención de
+  los verificadores.
+
+### O2.2 Causa raíz de cada regresión, desde la auditoría
+
+Los motivos no se dedujeron: están persistidos en `ai_audit_records`. En la ventana del
+*benchmark* hubo **4 `UNVERIFIED_FIGURES` y 0 `CONTRADICTED_EXCLUSION`**, que coinciden
+exactamente con las cuatro regresiones:
+
+| caso | cifra rechazada | veredicto |
+|---|---|---|
+| FT-036 | `1.000€` | **falso rechazo** — un ejemplo ilustrativo en una definición |
+| FT-039 | `0 €` | **falso rechazo** — «no hay indemnización» es la respuesta correcta |
+| FT-223 | `73%` | rechazo correcto (1.500/1.800 = 83 %, no 73 %) |
+| FT-227 | `10.350 €, 9.050 €` | rechazo correcto — ambas inventadas |
+
+Dos de cuatro eran defectos del verificador; dos, el verificador funcionando.
+
+### O2.3 El contrato tipado
+
+`NumericOperand(figure, role, provenance, sourceReference)`, con `Role` {DEDUCTIBLE,
+ASSESSED_DAMAGE, MARKET_VALUE, REPAIR_COST, COVERAGE_LIMIT, THRESHOLD_PERCENT, INDEMNITY,
+UNKNOWN} y `Provenance` {USER_SUPPLIED, CONTRACT_RETRIEVED, BUSINESS_RULE_CONSTANT,
+CALCULATED, UNKNOWN}. `OperandRoleReader` lee el rol por la pista léxica **más cercana** al
+número; `OperandGroundingPolicy` decide la precedencia.
+
+**No hay prioridad universal.** La precedencia la fija *quién aportó el rol*: un supuesto
+hipotético (la pregunta aporta operandos) se resuelve con los valores del usuario; una consulta
+contractual (no los aporta) con los del documento. `Intent` se deduce de los propios operandos,
+no de la redacción.
+
+### O2.4 Cuatro iteraciones, medidas en el sistema desplegado
+
+Esto es lo que costó, y cada paso se midió con `scripts/fase36_numeric_accuracy_probe.py`
+(5 sondas × 3 repeticiones = 15 ejecuciones reales por el borde; a temperatura 0,1 una sola
+muestra por caso mide suerte, no comportamiento):
+
+| iteración | correctas | **sustituciones** | abstenciones |
+|---|---|---|---|
+| 1 — *shadowing* del operando contradicho | 26,7 % | **13,3 %** | 33,3 % |
+| 2 — + indemnización ligada al cálculo | 40,0 % | **6,7 %** | 26,7 % |
+| 3 — + enumeración aritmética de resultados sustituidos | 40,0 % | **0 %** | **53,3 %** |
+| **4 — + ventana estricta en la evidencia** | **46,7 %** | **0 %** | 33,3 % |
+
+Por qué cada iteración fue necesaria:
+
+1. **No bastó el *shadowing*.** Retirar la franquicia contradicha hace indeducible
+   `5.000 − 300`, y el sistema **siguió respondiendo 4.700 € en 2 de 3 ejecuciones**: esa cifra
+   aparece **literalmente** en un ejemplo resuelto de la Guía de Indemnizaciones, y «la cifra
+   está en la evidencia» la avalaba.
+2. **Ligar la indemnización** al valor calculado lo detectó cuando la respuesta la formulaba
+   como indemnización. Una de cada tres se escapó: el modelo escribió el importe sin una pista
+   que el lector de roles reconozca.
+3. **Enumerar aritméticamente** los resultados que dan los operandos contradichos llevó la
+   sustitución a **0 %** — pero con una ventana de 48 caracteres en la evidencia la precisión de
+   roles se derrumba (una pregunta real generó **14 conflictos**, incluido
+   `DEDUCTIBLE: 300 € vs 6.820 €`) y el sistema pasó a **abstenerse en TODAS** las preguntas
+   numéricas. Es exactamente lo que el encargo prohíbe.
+4. **Ventana estricta (32 car.) para texto recuperado**, generosa (48) para la pregunta. Una
+   pregunta son dos cláusulas del propio usuario; un *chunk* son cientos de palabras donde
+   `franquicia` aparece una vez y le siguen doce importes ajenos. Mejor en **ambos** ejes.
+
+> **Nota de método.** La primera versión del lector de roles no funcionaba en absoluto:
+> normalizaba acentos con el idioma habitual (descomponer NFD y borrar las marcas), que
+> **acorta** la cadena, de modo que todos los desplazamientos de `NumericFigure.locateAll`
+> quedaban desalineados y **ningún rol se leía nunca**. Lo detectó la batería en su primera
+> ejecución. También hubo que quitar `por siniestro` de las pistas de límite: al ir postpuesto
+> quedaba a dos caracteres del número en «...franquicia es de 300 € por siniestro» y vencía a
+> la `franquicia` que estaba siete caracteres detrás, de modo que la franquicia se leía como
+> límite y el conflicto no podía detectarse.
+
+### O2.5 Batería de aceptación
+
+`OperandGroundingAcceptanceTest`, **31 casos parametrizados, 31/31**. Cubre lo que el encargo
+enumera: sustitución de franquicias, importes del usuario, importes contractuales, conflictos,
+varias franquicias en un documento, límites y sublímites, porcentajes, el cero, franquicia
+superior al daño, redondeo monetario, formatos españoles, **divisas distintas** (se añadió
+`Unit.FOREIGN_CURRENCY`: antes `5.000 USD` no casaba con ninguna unidad, se convertía en
+`COUNT` y resultaba **invisible**), unidades incompatibles, evidencia irrelevante, citas
+correctas con resultado incorrecto y resultado correcto por operandos incorrectos.
+
+**La mitad de los casos deben ACEPTARSE.** No es simetría decorativa: el encargo dice que
+llegar a cero errores rechazando todo no es éxito, y una regresión en cualquiera de las dos
+columnas hace fallar la suite.
+
+Dos **límites residuales** quedan fijados por tests propios en lugar de ocultos:
+`theKnownResidualLimitIsRecorded` (sin pista léxica no hay rol, y sin rol no hay conflicto) y
+`theEllipticalListingLimitIsRecorded` («; la de lunas, 150 €» deja la cifra sin rol con la
+ventana estricta). Cerrarlos exige generación estructurada — bloque 7, no implementado.
+
+### O2.6 Presupuesto de contexto
+
+`PromptContextBudget` + guarda en `OllamaLlmAdapter` (7/7 tests). llama.cpp **no rechaza** un
+*prompt* largo: **descarta tokens**, y los descarta de un *prompt* cuyo inicio lleva las
+instrucciones de seguridad y cuyo centro lleva la evidencia. La respuesta vuelve fluida y con
+citas, indistinguible de una buena. Se estima de forma **pesimista** (3,0 car./token frente a
+los 3,53 medidos) y se emiten `rag.llm.context_budget.exceeded.count` y `.near.count`. No se
+rechaza la petición: truncar da respuesta degradada, rechazar no da ninguna. Lo que no puede
+es pasar desapercibido.
+
+### O2.7 Parámetros efectivos, leídos del runtime
+
+Del propio log de Ollama, no de la configuración:
+
+```
+top_k = 40, top_p = 0.900, temp = 0.100     <- los valores configurados
+repeat_last_n = 64, repeat_penalty = 1.100  <- defectos de llama.cpp, no fijados aquí
+n_ctx_slot = 4096, n_keep = 4
+cache state: 2 prompts, 281.124 MiB (limits: 8192.000 MiB, 4096 tokens)
+n_slots = 1                                  <- concurrencia generativa = 1
+prompt processing 78,91 tok/s, generation 8,23-8,33 tok/s
+```
+
+`keep_alive` 60 m confirmado por `ollama ps`. `num_predict` 512 está presente en el contenedor
+y sólo es observable cuando una respuesta lo alcanzaría (`done_reason=length`); las medidas
+dieron 227-381 tokens, así que **no se declara verificado por efecto**, sólo por configuración.
+
+### O2.8 Dos defectos de instrumentación descubiertos al medir
+
+Ninguno afecta al producto, los dos invalidan medidas, y por eso se registran.
+
+**1. El tiempo de espera del arnés no acota la respuesta completa.** En la ejecución final,
+**FT-032 tardó 27.881 s (7,7 h)** y terminó **correctamente**; el resto de los casos no pasó de
+60 s. `benchmark.yaml` declara `request_timeout_seconds: 240`, pero el arnés lo pasa a
+`urllib.request.urlopen`, donde es un tiempo de espera **por operación de socket**, no un plazo
+para la respuesta entera: una respuesta que gotea no lo agota nunca. Consecuencia práctica: un
+único caso atascado puede inmovilizar una ejecución de tres horas, y la ETA calculada sobre la
+media queda inservible (58 h frente a las ~3 h reales).
+
+**2. Saturar los 12 procesadores lógicos inanicia al resto del host.** El atasco de FT-032
+coincide exactamente con unas compilaciones de gateway y frontend lanzadas en paralelo, y la
+suite de Vitest del frontend murió con `Worker exited unexpectedly` tras compilar
+correctamente. **Confirmado después por contraste**: con el host libre esa misma suite pasa
+**69/69 en 40 s**. Era inanición de recursos, no un defecto — y es el riesgo que
+`num_thread: 12` lleva documentado desde el bloque O materializándose: con una sola generación
+en vuelo el ajuste es correcto, pero **no deja margen para trabajo concurrente**.
 
 ---
 

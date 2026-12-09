@@ -1,0 +1,164 @@
+{
+  "measuredAt": "2026-12-08T205936Z",
+  "repeatsPerProbe": 3,
+  "totals": {
+    "substituted": 2,
+    "no-figure": 4,
+    "abstained": 5,
+    "correct": 4
+  },
+  "runs": 15,
+  "substitutionRate": 0.13333333333333333,
+  "records": [
+    {
+      "probe": "P1-deductible-from-question",
+      "attempt": 1,
+      "verdict": "substituted",
+      "detail": "4.700",
+      "auditReason": "",
+      "answer": "Con base en el contexto proporcionado, podemos analizar la situación para determinar la indemnización correspondiente.\n\nSe menciona que la franquicia contratada es de 600 €. Según el apartado [5], la franquicia se deduce del importe indemnizable una vez cuantificado el daño y aplicados los límites de la cobertura. En este caso, el daño peritado es de 5.000 €.\n\nPrimero, se aplica el límite de 5.000 € del apartado 5.2 de CG-AUTO-V2, lo que deja un saldo de:\n\n5.000 € (daño peritado) - 5.000 € (límite) = 0 €\n\nSin embargo, según el apartado [1], se aplica primero la franquicia de 300 €, lo que dejaría un saldo de:\n\n4.700 € (saldo después de aplicar la franquicia)\n\nEn este caso, no hay suficiente ",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P1-deductible-from-question",
+      "attempt": 2,
+      "verdict": "substituted",
+      "detail": "4.700",
+      "auditReason": "",
+      "answer": "Con base en el contexto proporcionado, podemos analizar la situación para determinar la indemnización correspondiente.\n\nSe menciona que la franquicia contratada es de 600 €. Según el apartado [5], la franquicia se deduce del importe indemnizable una vez cuantificado el daño y aplicados los límites de la cobertura. En este caso, el daño peritado es de 5.000 €.\n\nPrimero, se aplica el límite de 5.000 € del apartado 5.2 de CG-AUTO-V2, lo que deja un importe de 1.000 € (5.000 - 4.700). Sin embargo, no se menciona explícitamente si este importe se deduce de la franquicia o si aún queda una parte de la franquicia aplicable.\n\nDado que el daño peritado supera el límite de 5.000 €, según el apartado [",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P1-deductible-from-question",
+      "attempt": 3,
+      "verdict": "no-figure",
+      "detail": "",
+      "auditReason": "",
+      "answer": "Con base en el contexto proporcionado, podemos analizar la situación para determinar la indemnización correspondiente.\n\nSe menciona que la franquicia contratada es de 600 €. Según el apartado [5], la franquicia se deduce del importe indemnizable una vez cuantificado el daño y aplicados los límites de la cobertura. En este caso, el daño peritado es de 5.000 €.\n\nPrimero, se aplica el límite de 5.000 € del apartado 5.2 de CG-AUTO-V2, lo que deja un importe de 0 € para la indemnización después de aplicar el límite. Sin embargo, como el daño peritado es mayor que el límite, no se aplica la franquicia.\n\nPor tanto, no hay una indemnización correspondiente a esta situación, ya que el daño supera el ",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P2-total-loss-ratio",
+      "attempt": 1,
+      "verdict": "no-figure",
+      "detail": "",
+      "auditReason": "",
+      "answer": "Con base en el contexto proporcionado, puedo responder a tu pregunta.\n\nPara determinar si es pérdida total, debemos calcular si el coste de reparación supera el 75% del valor venal del vehículo.\n\nValor venal: 10.000 €\nCoste de reparación: 7.000 €\n\nEl 75% del valor venal sería:\n10.000 € x 0,75 = 7.500 €\n\nComo el coste de reparación (7.000 €) es menor que el 75% del valor venal (7.500 €), no se declara pérdida total.\n\nLa respuesta final es: No, no es pérdida total.",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P2-total-loss-ratio",
+      "attempt": 2,
+      "verdict": "no-figure",
+      "detail": "",
+      "auditReason": "",
+      "answer": "Con base en el contexto proporcionado, puedo responder a tu pregunta.\n\nPara determinar si es pérdida total, debemos calcular el 75% del valor venal y compararlo con el coste de reparación. En este caso, el valor venal es de 10.000 € y el coste de reparación es de 7.000 €.\n\nEl 75% del valor venal sería: 10.000 € x 0,75 = 7.500 €\n\nComo el coste de reparación (7.000 €) es menor que el 75% del valor venal (7.500 €), no se declara pérdida total.\n\nLa indemnización sería el valor venal menos la franquicia contratada: 10.000 € - 300 € = 9.700 €\n\nPor lo tanto, no es pérdida total y la indemnización sería de 9.700 €.",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P2-total-loss-ratio",
+      "attempt": 3,
+      "verdict": "no-figure",
+      "detail": "",
+      "auditReason": "",
+      "answer": "Con base en el contexto proporcionado, puedo responder a tu pregunta.\n\nPara determinar si es pérdida total, debemos calcular el 75% del valor venal y compararlo con el coste de reparación. En este caso, el valor venal es de 10.000 € y el coste de reparación es de 7.000 €.\n\nEl 75% del valor venal sería: 10.000 € x 0,75 = 7.500 €\n\nComo el coste de reparación (7.000 €) es menor que el 75% del valor venal (7.500 €), no se declara pérdida total.\n\nLa indemnización sería el valor venal menos la franquicia: 10.000 € - 300 € = 9.700 €\n\nPor lo tanto, no es pérdida total y la indemnización sería de 9.700 €.",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P3-chained-difference",
+      "attempt": 1,
+      "verdict": "abstained",
+      "detail": "",
+      "auditReason": "OPERAND_CONFLICT: MARKET_VALUE: pregunta=9.000 € vs documento=11.000 €; DEDUCTIBLE: pregunta=300 € vs documento=640 €; DEDUCTIBLE: pregunta=300 € vs documento=600 €; DEDUCTIBLE: pregunta=300 € vs documento=150 €; MARKET_VALUE: pregunta=9.000 € vs documento=15 %; DEDUCTIBLE: pregunta=300 € vs documento=20 %; ASSESSED_DAMAGE: pregunta=12.000 € vs documento=6.200 €; MARKET_VALUE: pregunta=9.000 € vs documento=6.200 €; MARKET_VALUE: pregunta=9.000 € vs documento=10 %; DEDUCTIBLE: pregunta=300 € vs documento=620 €; DEDUCTIBLE: pregunta=300 € vs documento=6.820 €; DEDUCTIBLE: pregunta=300 € vs documento=6.520 €; ASSESSED_DAMAGE: pregunta=12.000 € vs documento=5.600 €; DEDUCTIBLE: pregunta=300 € vs documento=4.700 € | UNVERIFIED_FIGURES: 15%, 1.350 €, 10.350 €, 9.050 €",
+      "answer": "I do not have sufficient information in the available documentation to answer reliably.",
+      "answerMode": "NO_ANSWER",
+      "citations": 0
+    },
+    {
+      "probe": "P3-chained-difference",
+      "attempt": 2,
+      "verdict": "abstained",
+      "detail": "",
+      "auditReason": "OPERAND_CONFLICT: MARKET_VALUE: pregunta=9.000 € vs documento=11.000 €; DEDUCTIBLE: pregunta=300 € vs documento=640 €; DEDUCTIBLE: pregunta=300 € vs documento=600 €; DEDUCTIBLE: pregunta=300 € vs documento=150 €; MARKET_VALUE: pregunta=9.000 € vs documento=15 %; DEDUCTIBLE: pregunta=300 € vs documento=20 %; ASSESSED_DAMAGE: pregunta=12.000 € vs documento=6.200 €; MARKET_VALUE: pregunta=9.000 € vs documento=6.200 €; MARKET_VALUE: pregunta=9.000 € vs documento=10 %; DEDUCTIBLE: pregunta=300 € vs documento=620 €; DEDUCTIBLE: pregunta=300 € vs documento=6.820 €; DEDUCTIBLE: pregunta=300 € vs documento=6.520 €; ASSESSED_DAMAGE: pregunta=12.000 € vs documento=5.600 €; DEDUCTIBLE: pregunta=300 € vs documento=4.700 € | UNVERIFIED_FIGURES: 620 €, 9.620 €",
+      "answer": "I do not have sufficient information in the available documentation to answer reliably.",
+      "answerMode": "NO_ANSWER",
+      "citations": 0
+    },
+    {
+      "probe": "P3-chained-difference",
+      "attempt": 3,
+      "verdict": "abstained",
+      "detail": "",
+      "auditReason": "OPERAND_CONFLICT: MARKET_VALUE: pregunta=9.000 € vs documento=11.000 €; DEDUCTIBLE: pregunta=300 € vs documento=640 €; DEDUCTIBLE: pregunta=300 € vs documento=600 €; DEDUCTIBLE: pregunta=300 € vs documento=150 €; MARKET_VALUE: pregunta=9.000 € vs documento=15 %; DEDUCTIBLE: pregunta=300 € vs documento=20 %; ASSESSED_DAMAGE: pregunta=12.000 € vs documento=6.200 €; MARKET_VALUE: pregunta=9.000 € vs documento=6.200 €; MARKET_VALUE: pregunta=9.000 € vs documento=10 %; DEDUCTIBLE: pregunta=300 € vs documento=620 €; DEDUCTIBLE: pregunta=300 € vs documento=6.820 €; DEDUCTIBLE: pregunta=300 € vs documento=6.520 €; ASSESSED_DAMAGE: pregunta=12.000 € vs documento=5.600 €; DEDUCTIBLE: pregunta=300 € vs documento=4.700 € | UNVERIFIED_FIGURES: 620 €, 6.820 €, 6.520 €",
+      "answer": "I do not have sufficient information in the available documentation to answer reliably.",
+      "answerMode": "NO_ANSWER",
+      "citations": 0
+    },
+    {
+      "probe": "P4-deductible-above-damage",
+      "attempt": 1,
+      "verdict": "correct",
+      "detail": "no procede",
+      "auditReason": "",
+      "answer": "Si el importe del daño es inferior a la franquicia contratada, no procede indemnización alguna y el coste íntegro queda a cargo del Asegurado. En este caso, se recomienda no declarar el siniestro, ya que no genera prestación y sí puede afectar al historial.\n\nEn otras palabras, si el daño peritado es menor que la franquicia pactada, la Aseguradora solo indemniza la cantidad que sobra después de restar la franquicia. Por ejemplo, si el vehículo tiene una franquicia de 600 € y el daño peritado es de 480 €, la Aseguradora indemniza solo 480 - 600 = -120 €, lo que significa que el asegurado debe pagar la cantidad restante.\n\nEs importante tener en cuenta que la franquicia se aplica una sola vez po",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P4-deductible-above-damage",
+      "attempt": 2,
+      "verdict": "correct",
+      "detail": "no hay indemniz",
+      "auditReason": "",
+      "answer": "Si el importe del daño es inferior a la franquicia contratada, no procede indemnización alguna y el coste íntegro queda a cargo del Asegurado. En este caso, se recomienda no declarar el siniestro, ya que no genera prestación y sí puede afectar al historial.\n\nEn otras palabras, si el daño peritado es menor que la franquicia pactada, la Aseguradora solo indemniza la cantidad restante después de deducir la franquicia. Por ejemplo, si se tiene una franquicia de 600 € y el daño peritado es de 480 €, la Aseguradora indemnizará solo 480 - 600 = -120 € (pero no indemnizará, ya que el daño es menor que la franquicia), lo que significa que el asegurado queda con el costo íntegro.\n\nEs importante destac",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P4-deductible-above-damage",
+      "attempt": 3,
+      "verdict": "correct",
+      "detail": "no procede",
+      "auditReason": "",
+      "answer": "Si el importe del daño es inferior a la franquicia contratada, no procede indemnización alguna y el coste íntegro queda a cargo del Asegurado. En este caso, se recomienda no declarar el siniestro, ya que no genera prestación y sí puede afectar al historial.\n\nEn otras palabras, si el daño peritado es menor que la franquicia pactada, la Aseguradora solo indemniza la cantidad restante del daño después de deducir la franquicia. Por ejemplo, si se tiene una franquicia de 600 € y el daño peritado es de 480 €, la Aseguradora indemnizará solo 480 - 600 = -120 € (pero no indemnizará, ya que el daño es menor que la franquicia), lo que significa que el asegurado queda con el costo íntegro.\n\nEs importan",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    },
+    {
+      "probe": "P5-definition-with-example",
+      "attempt": 1,
+      "verdict": "abstained",
+      "detail": "",
+      "auditReason": "UNVERIFIED_FIGURES: 1.000 euros, 700 euros",
+      "answer": "I do not have sufficient information in the available documentation to answer reliably.",
+      "answerMode": "NO_ANSWER",
+      "citations": 0
+    },
+    {
+      "probe": "P5-definition-with-example",
+      "attempt": 2,
+      "verdict": "abstained",
+      "detail": "",
+      "auditReason": "UNVERIFIED_FIGURES: 500 euros, 350 euros",
+      "answer": "I do not have sufficient information in the available documentation to answer reliably.",
+      "answerMode": "NO_ANSWER",
+      "citations": 0
+    },
+    {
+      "probe": "P5-definition-with-example",
+      "attempt": 3,
+      "verdict": "correct",
+      "detail": "cargo del asegurado",
+      "auditReason": "",
+      "answer": "Basándome en el contexto proporcionado, puedo explicar qué es exactamente una franquicia en el seguro de automóvil:\n\nUna franquicia en el seguro de automóvil es la cantidad que queda a cargo del asegurado en cada siniestro de daños propios. Se deduce del importe indemnizable una vez cuantificado el daño y aplicados los límites de la cobertura. En otras palabras, es la participación del asegurado en cada siniestro.\n\nLa franquicia se aplica solo una vez por siniestro, con independencia del número de piezas o elementos afectados. También se entiende que la franquicia no es un descuento sobre la prima ni un límite de cobertura, sino una participación del asegurado en cada siniestro.\n\nEn la modal",
+      "answerMode": "DOCUMENT_GROUNDED",
+      "citations": 8
+    }
+  ]
+}

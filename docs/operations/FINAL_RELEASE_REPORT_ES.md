@@ -223,9 +223,13 @@ inferencia. **Estado entregado**, medido sobre los mismos 255 casos y el mismo b
 
 | ejecución | exactitud | `GROUNDED` | MRR | Recall@8 | **falsos *grounding*** | req. fallidas |
 |---|---|---|---|---|---|---|
-| FASE 35 | 0,9725 | 146/153 | 0,5069 | 0,8235 | **0,0000** | 0 |
+| FASE 35 (referencia) | 0,9725 | 146/153 | 0,5069 | 0,8235 | **0,0000** | 0 |
 | FASE 36 pre-optimización | 0,9490 | 140/153 | 0,4759 | 0,7843 | **0,0000** | 1 |
-| **FASE 36 entregada** | **0,9569** | **142/153** | **0,4944** | **0,7974** | **0,0000** | **0** |
+| FASE 36 post-optimización | 0,9569 | 142/153 | 0,4944 | 0,7974 | **0,0000** | 0 |
+| **FASE 36 entregada (operand grounding)** | **0,9647** | **144/153** | **0,4971** | **0,8105** | **0,0000** | **0** |
+
+Latencia p50/p95/p99 de la entregada: **30,8 s / 55,4 s / 71,7 s** — mejora sobre los
+35,0/57,9 de la FASE 35 y sobre los 36,2/61,9 de la ejecución anterior.
 
 `BLOCKED` 14/14, `NO_ANSWER` 58/58, `DEPENDS` 30/30, respuestas de IA general: 0.
 Latencia p50/p95/p99: **36,2 s / 61,9 s / 74,2 s**.
@@ -438,9 +442,159 @@ inflan las latencias, que es muy fácil de confundir con una regresión del prod
 
 ---
 
+## 8.b FASE 36 bloque O2 — vinculación de operandos numéricos
+
+### Referencia autoritativa corregida
+
+La comparación válida es contra la **FASE 35 (0,9725)**, no contra una ejecución intermedia
+inferior. `scripts/fase36_regression_matrix.py` verifica primero la comparabilidad —entorno,
+topología y dataset **idénticos**; sólo difieren `captured_at` y `git_commit`— y después compara
+los 255 casos uno a uno:
+
+**4 regresiones, 0 correcciones, neto −4.** Las cuatro son `DOCUMENT_GROUNDED → NO_ANSWER`, y en
+las cuatro **el documento esperado se recuperó** (rangos 4, 1, 6, 2): no hay regresión de
+recuperación, es abstención de los verificadores. Causa raíz de cada una, leída de
+`ai_audit_records` y no deducida:
+
+| caso | cifra rechazada | veredicto |
+|---|---|---|
+| FT-036 | `1.000€` | **falso rechazo** (ejemplo ilustrativo en una definición) |
+| FT-039 | `0 €` | **falso rechazo** («no hay indemnización» es lo correcto) |
+| FT-223 | `73%` | rechazo correcto (1.500/1.800 = 83 %) |
+| FT-227 | `10.350 €, 9.050 €` | rechazo correcto (ambas inventadas) |
+
+### El defecto de operandos, cerrado en cuatro iteraciones medidas
+
+| iteración | correctas | **sustituciones** | abstenciones |
+|---|---|---|---|
+| 1 — *shadowing* del operando contradicho | 26,7 % | **13,3 %** | 33,3 % |
+| 2 — + indemnización ligada al cálculo (`BigDecimal`, HALF_UP) | 40,0 % | **6,7 %** | 26,7 % |
+| 3 — + enumeración aritmética de resultados sustituidos | 40,0 % | **0 %** | **53,3 %** ✗ |
+| **4 — + ventana estricta en texto recuperado** | **46,7 %** | **0 %** | 33,3 % |
+
+Medido con `scripts/fase36_numeric_accuracy_probe.py`: 5 sondas × 3 repeticiones = 15
+ejecuciones reales por el borde, porque a temperatura 0,1 una sola muestra por caso mide suerte.
+La iteración 3 alcanzó el objetivo de cero sustituciones **abstiéndose en más de la mitad de las
+preguntas numéricas**, que es precisamente lo que el encargo prohíbe; la 4 es mejor en ambos
+ejes y es la entregada.
+
+**Objetivo de aceptación numérica: CUMPLIDO.** Cero sustituciones en la batería de 15 ejecuciones
+reales y **31/31** en la batería unitaria parametrizada (`OperandGroundingAcceptanceTest`), que
+cubre franquicias sustituidas, importes de usuario y contractuales, conflictos, varias
+franquicias, límites y sublímites, porcentajes, cero, franquicia superior al daño, redondeo,
+formatos españoles, divisas distintas, unidades incompatibles, evidencia irrelevante, citas
+correctas con resultado incorrecto y resultado correcto por operandos incorrectos. **No se
+extrapola a garantía universal:** dos límites residuales quedan fijados por tests propios
+(`theKnownResidualLimitIsRecorded`, `theEllipticalListingLimitIsRecorded`).
+
+### Resolución de conflictos, sin prioridad universal
+
+La precedencia la fija **quién aportó el rol**, no una jerarquía: un supuesto hipotético (la
+pregunta aporta operandos) se resuelve con los valores del usuario; una consulta contractual (no
+los aporta) con los del documento. La discrepancia se registra nombrando el rol y los dos
+valores (`OPERAND_CONFLICT: DEDUCTIBLE: pregunta=600 € vs documento=300 €`). Se mantienen los
+`AnswerMode` existentes: la abstención es `NO_ANSWER`, sin modo nuevo.
+
+### Pruebas y despliegue
+
+- **Backend 731 pruebas, 0 fallos, 0 errores** (100 clases), incluidas 31 de la batería de
+  aceptación y 7 del presupuesto de contexto.
+- **Gateway 19/19.**
+- **Frontend 69/69** (19 ficheros). Importa cómo se midió: con el *benchmark* en marcha esta
+  suite compilaba y después moría con `Worker exited unexpectedly`, y con el host libre pasa
+  entera en 40 s. El fallo era **inanición de recursos, no un defecto**, y confirma el riesgo
+  que `num_thread: 12` lleva documentado: optimiza la petición única y no deja margen al resto
+  de la máquina.
+- **E2E en Chrome real: 49/49**, incluido el test negativo nuevo que exige abstención ante una
+  pregunta cuya única evidencia son *fixtures* aislados.
+- Imagen `fase36-operand-grounding`, redesplegada y `healthy`.
+
+### Presupuesto de contexto
+
+`PromptContextBudget` + guarda en `OllamaLlmAdapter`: llama.cpp no rechaza un *prompt* largo,
+**descarta tokens** —de un *prompt* cuyo inicio son las instrucciones de seguridad y cuyo centro
+es la evidencia—, y la respuesta vuelve fluida y con citas. Estimación **pesimista** (3,0
+car./token frente a 3,53 medidos) y contadores
+`rag.llm.context_budget.{exceeded,near}.count`. No se rechaza la petición; lo que no puede es
+pasar desapercibido.
+
+### Dos defectos de instrumentación, corregidos y registrados
+
+1. **El arnés moría en el primer fallo de token.** Python desvincula el nombre de
+   `except ... as error` al salir del bloque, así que el `error` asignado dentro se borraba y el
+   primer fallo de Keycloak lanzaba `UnboundLocalError`. Mató la ejecución autoritativa en el
+   caso 33 de 255 tras tres horas. Corregido en `benchmarks/run_quality.py`.
+2. **`request_timeout_seconds: 240` no acota la respuesta completa**: se pasa a
+   `urllib.request.urlopen`, donde es un tiempo de espera por operación de socket. FT-032 tardó
+   **27.881 s** y terminó correctamente. Registrado, no corregido.
+
+---
+
 ## 9. Veredicto
 
-### Puerta de liberación
+### Puerta de liberación — FASE 36 (vigente)
+
+Dos veredictos **independientes**, porque son dos preguntas distintas y confundirlas es
+precisamente lo que un informe de release no debe hacer.
+
+---
+
+#### 1. Como PoC arquitectónica: **APTO**
+
+| criterio | evidencia |
+|---|---|
+| Pruebas backend | **731/731**, 0 fallos, 0 errores, 100 clases |
+| Pruebas gateway | **19/19** |
+| Arquitectura hexagonal | `ArchitectureTest` 6/6, incluida la regla que cazó un `@Value` propio |
+| Falsos *grounding* en el *benchmark* | **0,0000** en las tres últimas ejecuciones de 255 casos |
+| Sustitución numérica (batería de aceptación) | **0 %** en 15 ejecuciones reales; **31/31** unitarias |
+| Aislamiento de documentos de prueba | 11 aislados, 0 borrados, verificado en BD y en UI |
+| Memoria de inferencia | 10 GB → **2,6 GB** (7,4 GB liberados), contexto confirmado en runtime |
+| Truncamiento silencioso | imposible sin métrica: guarda + 2 contadores |
+| Trazabilidad | toda abstención deja motivo en `ai_audit_records`, con el rol en conflicto |
+
+#### 2. Para producción aseguradora: **NO APTO**
+
+Con su número cada uno, y ninguno es retórico:
+
+1. **La exactitud sigue por debajo de la referencia, por dos casos.** FASE 35 = 0,9725;
+   entregado = **0,9647**. La matriz final demuestra **2 regresiones y 0 correcciones**:
+   `FT-211` y `FT-227`, las dos de categoría *razonamiento*, las dos abstenciones, y en las dos
+   **el documento esperado se recuperó** (rangos 1 y 2). Son rechazos **correctos**: el modelo
+   había escrito cifras inventadas. La brecha con la referencia no es pérdida de capacidad, es
+   el precio de no afirmar importes falsos.
+2. **La exactitud numérica *extremo a extremo* es del 46,7 %**, no del 100 %. Cero
+   sustituciones significa que el sistema **no afirma importes equivocados**; no significa que
+   acierte. Un 33 % de abstención en preguntas aritméticas es un producto que, ante un cálculo,
+   un tercio de las veces no responde.
+3. **El modelo, no el verificador, es el techo.** En las abstenciones medidas el modelo había
+   escrito cifras genuinamente inventadas (4.700, 5.600, 6.820, 1.500). Un
+   `llama3.2:3b` a 8,5 tok/s en CPU no hace aritmética contractual con fiabilidad, y el único
+   modelo mayor disponible (`gemma4`) **carga en 300,4 s** frente a un tiempo de lectura de
+   180 s: inviable en este host.
+4. **Dos límites residuales de vinculación de operandos** quedan abiertos y fijados por tests:
+   sin pista léxica no hay rol, y una enumeración elíptica deja la cifra sin rol. Cerrarlos
+   exige generación estructurada (bloque 7, no implementado).
+5. **Análisis de CVE `BLOCKED_EXTERNAL`**, sin cambio.
+6. **Concurrencia de una sola generación.** `num_thread: 12` optimiza la petición única y no
+   deja margen al resto del host — comprobado al morir la suite del frontend durante el
+   *benchmark*.
+7. **Sin margen de concurrencia en el host.** `num_thread: 12` optimiza la petición única;
+   medido: la suite del frontend muere mientras el *benchmark* corre y pasa 69/69 con el host
+   libre. En un despliegue multiusuario habría que bajarlo a 6 y volver a medir.
+
+**Criterios de aceptación propuestos frente a lo medido:** `accuracy ≥ 0,9725` **no alcanzado**
+(**0,9647**, a dos casos); `GROUNDED ≥ 146/153` **no alcanzado** (144/153); `NO_ANSWER 58/58`,
+`BLOCKED 14/14` y `DEPENDS 30/30` **alcanzados**; `cero peticiones fallidas` **alcanzado**;
+`cero falsos grounding` **alcanzado**;
+`cero sustituciones numéricas` **alcanzado** en la batería definida; `cero truncamientos
+silenciosos` **alcanzado**; `Recall@8 ≥ 90 %` y `MRR ≥ 0,60` **no alcanzados** (0,7974 / 0,4944),
+y ambos están acoplados a la abstención: una abstención devuelve cero citas y cuenta como fallo
+de recuperación aunque el documento se hubiera recuperado.
+
+---
+
+### Puerta de liberación — FASE 35 (histórica, superada por la anterior)
 
 **APTO para entregar como PoC arquitectónico. NO APTO para uso en producción en
 seguros.** Las dos mitades de esa frase están sostenidas por datos, no por prudencia

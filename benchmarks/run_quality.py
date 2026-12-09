@@ -317,11 +317,19 @@ def main() -> int:
         # The token fetch talks to Keycloak, which is a different container from the backend. It
         # used to run unprotected: when the stack stopped mid-run the exception propagated out of
         # main() and killed the whole run instead of being recorded as one failed case.
+        #
+        # FASE 36: that guard did not work, and it failed in the way guards do - silently until
+        # it mattered. Python UNBINDS the `except ... as error` name when the block exits, so the
+        # `error` assigned inside it was deleted on the way out and the first failed token fetch
+        # died at line 334 with `UnboundLocalError: cannot access local variable 'error'`. The
+        # run it killed was the authoritative 255-case benchmark, at case 33 of 255, after three
+        # hours. Binding a differently-named variable is the whole fix.
+        answer, latency_ms, status, error = None, 0.0, 0, None
         try:
             token = tokens.token()
-        except Exception as error:  # noqa: BLE001
-            answer, latency_ms, status = None, 0.0, 0
-            token, error = None, f"token: {type(error).__name__}"
+        except Exception as token_error:  # noqa: BLE001
+            token = None
+            error = f"token: {type(token_error).__name__}"
         if token is not None:
             answer, latency_ms, status, error = ask(base_url, token, case["question"], timeout)
         issued += 1

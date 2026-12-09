@@ -1,13 +1,19 @@
 package com.rag.springai.insuranceai.application.rag;
 
 import com.rag.springai.insuranceai.domain.rag.NumericFigure;
+import com.rag.springai.insuranceai.domain.rag.NumericOperand;
+import com.rag.springai.insuranceai.domain.rag.OperandRoleReader;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * Checks that every amount, percentage and period an answer states can be traced to the evidence,
@@ -28,11 +34,15 @@ import java.util.Set;
  * clearly disqualified the previous release for production use.
  *
  * <p><b>Why a deterministic verifier and not a better model.</b> That was the FASE 35
- * recommendation, and FASE 36 measured it as unavailable: on this host {@code gemma4:latest}
- * (9,61 GB) and {@code deepseek-r1:14b} (8,99 GB) both fail to load with HTTP 500 after five
- * minutes, with ~1 GB of RAM free. But the substitution is the better engineering answer anyway: a
- * {@link BigDecimal} subtraction is not wrong 15,7 % of the time, and no model size makes
- * arithmetic a probabilistic matter again.
+ * recommendation. A larger model is not usable on this host, though the first measurement of why
+ * was wrong and is worth stating correctly: {@code gemma4:latest} does <em>not</em> "fail to
+ * load" - it loads and answers, but takes <b>300,4 s</b> to cold-load, which exceeds the
+ * backend's 180 s read timeout toward Ollama, so the first request after any idle period could
+ * never succeed. It also generates 26 % slower.
+ *
+ * <p>But the deterministic check is the better engineering answer regardless of model size: a
+ * {@link BigDecimal} subtraction is not wrong 15,7 % of the time, and no number of parameters
+ * makes arithmetic stop being probabilistic for a language model.
  *
  * <p><b>The rule.</b> A material figure is <em>verified</em> when it appears in the retrieved
  * evidence, or in the user's own question, or equals a value this class computed from those by a
@@ -58,7 +68,12 @@ public class NumericClaimVerifier {
      * reported too so coverage can be measured - the brief is explicit that reaching zero errors
      * by refusing every numeric question would not count as success.
      */
-    public record Verification(List<NumericFigure> unverified, int verifiedCount, int materialCount) {
+    public record Verification(List<NumericFigure> unverified, int verifiedCount, int materialCount,
+            List<OperandGroundingPolicy.Conflict> conflicts) {
+
+        public Verification(List<NumericFigure> unverified, int verifiedCount, int materialCount) {
+            this(unverified, verifiedCount, materialCount, List.of());
+        }
 
         public boolean allVerified() {
             return unverified.isEmpty();
@@ -69,6 +84,28 @@ public class NumericClaimVerifier {
             return unverified.stream().map(NumericFigure::toString).distinct()
                     .reduce((a, b) -> a + ", " + b).orElse("");
         }
+
+        /**
+         * Roles the question and the documentation filled differently.
+         *
+         * <p>Reported separately from {@link #unverifiedLiterals()} because the two mean different
+         * things to whoever reads the audit trail: an unverified literal is a figure with no
+         * support, whereas a conflict is a figure with support that belongs to a <em>different
+         * case</em> than the one asked about. Lumping them together is what made the 4.700 €
+         * answer look acceptable.
+         */
+        public String conflictSummary() {
+            // Capped at three: one real question produced fourteen conflict lines, which pushed
+            // the actual unverified figures off the end of the audit entry.
+            List<String> described = conflicts.stream()
+                    .map(OperandGroundingPolicy.Conflict::describe).distinct().toList();
+            String head = described.stream().limit(3).reduce((a, b) -> a + "; " + b).orElse("");
+            return described.size() > 3 ? head + " (+" + (described.size() - 3) + " mas)" : head;
+        }
+
+        public boolean hasOperandConflict() {
+            return !conflicts.isEmpty();
+        }
     }
 
     /**
@@ -78,24 +115,51 @@ public class NumericClaimVerifier {
      * 500, which is a worse outcome than the one it exists to prevent.
      */
     public Verification verify(String answer, String question, List<String> evidencePassages) {
-        List<NumericFigure> claimed = NumericFigure.extractAll(answer).stream()
-                .filter(NumericFigure::isMaterial)
-                .toList();
+        List<NumericFigure> claimed = claimsIn(answer);
+        OperandGroundingPolicy.Grounding grounding = policy.ground(question, evidencePassages);
+
         if (claimed.isEmpty()) {
-            return new Verification(List.of(), 0, 0);
+            return new Verification(List.of(), 0, 0, grounding.conflicts());
         }
 
-        Set<NumericFigure> sources = new LinkedHashSet<>(NumericFigure.extractAll(question));
-        if (evidencePassages != null) {
-            for (String passage : evidencePassages) {
-                sources.addAll(NumericFigure.extractAll(passage));
-            }
-        }
+        // The role-aware pool: operands the question contradicted have already been withheld by
+        // the policy, which is what makes a substituted deductible unreachable instead of
+        // derivable. See OperandGroundingPolicy for why removal beats recomputation here.
+        Set<NumericFigure> sources = grounding.usable().stream()
+                .map(NumericOperand::figure)
+                .collect(Collectors.toCollection(LinkedHashSet::new));
         Set<NumericFigure> derivable = deriveAll(sources);
+
+        // Figures the answer presents AS THIS CLAIM'S indemnity, which are held to the computed
+        // value rather than to mere presence in the evidence. See checkIndemnity.
+        Set<NumericFigure> statedIndemnities = grounding.hasExpectedIndemnity()
+                ? OperandRoleReader.read(answer, NumericOperand.Provenance.CALCULATED).stream()
+                        .filter(o -> o.hasRole(NumericOperand.Role.INDEMNITY))
+                        .map(NumericOperand::figure)
+                        .filter(f -> f.unit() == NumericFigure.Unit.EUR)
+                        .collect(Collectors.toCollection(LinkedHashSet::new))
+                : Set.of();
 
         List<NumericFigure> unverified = new ArrayList<>();
         int verified = 0;
         for (NumericFigure figure : claimed) {
+            if (isSubstitutedResult(figure, grounding)) {
+                // The answer to a question that was not asked: this amount is what the operation
+                // yields using an operand the question explicitly contradicted. Rejected
+                // regardless of documentary support, because the support belongs to the other
+                // case. Checked before the INDEMNITY rule since it does not depend on how the
+                // sentence is worded, which is the gap that let one run in three through.
+                unverified.add(figure);
+                continue;
+            }
+            if (statedIndemnities.stream().anyMatch(figure::matches)
+                    && !matchesExpectedIndemnity(figure, grounding)) {
+                // Presented as the result for a case whose operands the question fixed, and not
+                // equal to that result. Documentary support is irrelevant here: a worked example
+                // elsewhere in the corpus is not support for THIS claim.
+                unverified.add(figure);
+                continue;
+            }
             boolean supported = sources.stream().anyMatch(figure::matches)
                     || derivable.stream().anyMatch(figure::matches);
             if (supported) {
@@ -105,7 +169,138 @@ public class NumericClaimVerifier {
                 unverified.add(figure);
             }
         }
-        return new Verification(List.copyOf(unverified), verified, claimed.size());
+        return new Verification(List.copyOf(unverified), verified, claimed.size(),
+                grounding.conflicts());
+    }
+
+    /**
+     * Whether a figure offered as the indemnity equals the one the question's operands determine.
+     *
+     * <p>This is the rule that finally closed the measured defect, and the reason it was needed
+     * is worth stating. Shadowing the contract's contradicting deductible made 5.000 − 300
+     * unreachable by <em>derivation</em>, and the deployed system still answered 4.700 € in two
+     * of three runs - because {@code 4.700 €} appears <b>verbatim</b> in the indemnities guide as
+     * part of a worked example, and "the figure is in the evidence" was enough to pass.
+     *
+     * <p>For a limit or a documented deductible that rule is right. For a <em>result</em> it is
+     * not: an amount asserted as this claim's indemnity is a statement about the asker's case,
+     * and an example computed for somebody else's case is not evidence for it. So where the
+     * question determines the arithmetic, the result is computed and compared, to the cent.
+     */
+    private static boolean matchesExpectedIndemnity(NumericFigure figure,
+            OperandGroundingPolicy.Grounding grounding) {
+        return figure.value().setScale(2, RoundingMode.HALF_UP)
+                .compareTo(grounding.expectedIndemnity()) == 0;
+    }
+
+    /** Whether this amount is the result the operation gives with a contradicted operand. */
+    private static boolean isSubstitutedResult(NumericFigure figure,
+            OperandGroundingPolicy.Grounding grounding) {
+        if (figure.unit() != NumericFigure.Unit.EUR
+                || grounding.substitutedResults().isEmpty()) {
+            return false;
+        }
+        BigDecimal scaled = figure.value().setScale(2, RoundingMode.HALF_UP);
+        return grounding.substitutedResults().stream().anyMatch(v -> v.compareTo(scaled) == 0);
+    }
+
+    /**
+     * The figures in an answer that are actually factual claims about this case.
+     *
+     * <p>Two exclusions, both of them corrections of <b>measured false rejections</b> from the
+     * 255-case run of 2026-12-08, where four cases regressed against FASE 35 and two did so for
+     * no good reason. Each is a rule about what a claim <em>is</em>, not an exception carved out
+     * for a benchmark id.
+     *
+     * <ul>
+     *   <li><b>Zero.</b> FT-039 asks what happens when the damage is below the deductible, and the
+     *       correct answer is that nothing is paid. The model said {@code 0 €}, and the verifier
+     *       rejected it because no passage states {@code 0 €} literally - no passage ever will.
+     *       Zero is an assertion of <em>absence</em>, it carries no risk of economic
+     *       substitution, and demanding documentary support for it would force an abstention on
+     *       exactly the answer the documentation implies.</li>
+     *   <li><b>Illustrative examples.</b> FT-036 asks what a deductible <em>is</em>. The answer
+     *       was a correct definition that illustrated itself with "por ejemplo, 1.000 €", and the
+     *       whole answer was discarded over that one figure. A number introduced as an example is
+     *       explicitly not a claim about the user's policy, and the answer says so. Rejecting it
+     *       is the failure mode the brief warns about: reaching zero errors by refusing
+     *       everything.</li>
+     * </ul>
+     */
+    private List<NumericFigure> claimsIn(String answer) {
+        List<NumericFigure> claims = new ArrayList<>();
+        for (NumericFigure.Located located : NumericFigure.locateAll(answer)) {
+            NumericFigure figure = located.figure();
+            if (!figure.isMaterial() || figure.value().signum() == 0) {
+                continue;
+            }
+            if (isIllustrative(answer, located.start())) {
+                continue;
+            }
+            claims.add(figure);
+        }
+        return List.copyOf(claims);
+    }
+
+    /**
+     * Whether the figure at {@code start} falls inside a hypothetical clause.
+     *
+     * <p><b>Scoped to the sentence</b>, which is a correction of a measured failure rather than a
+     * refinement. The first version looked back a fixed 40 characters, and FT-036 still abstained
+     * in two of three runs on <em>"1.000 euros, 700 euros"</em>: the model writes <em>"Por
+     * ejemplo, con una franquicia de 1.000 euros y un daño de 700 euros..."</em>, where the
+     * second amount sits well beyond any fixed window and the first is reached only sometimes.
+     * A character count was the wrong unit - what makes those figures hypothetical is that they
+     * belong to the same clause as the cue.
+     *
+     * <p>The sentence boundary is also what keeps this from becoming a loophole. In <em>"Por
+     * ejemplo, una franquicia puede ser de 1.000 €. En tu caso cobrarías 4.700 €."</em> the
+     * example ends at the full stop, so 4.700 € remains a claim and is still checked - which the
+     * battery pins down.
+     */
+    private static boolean isIllustrative(String answer, int start) {
+        String haystack = answer.toLowerCase(Locale.ROOT);
+        Matcher cue = ILLUSTRATIVE_CUE.matcher(haystack);
+        while (cue.find()) {
+            if (cue.start() > start) {
+                break;
+            }
+            int sentenceEnd = sentenceEndAfter(haystack, cue.end());
+            if (start < sentenceEnd) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The end of the clause a cue opens: the next sentence terminator, or the end of the text. */
+    private static int sentenceEndAfter(String text, int from) {
+        Matcher terminator = SENTENCE_END.matcher(text);
+        return terminator.find(from) ? terminator.start() : text.length();
+    }
+
+    /**
+     * A full stop, question or exclamation mark, or a line break.
+     *
+     * <p>A decimal comma cannot be mistaken for a terminator because only {@code .} is listed and
+     * Spanish writes decimals with {@code ,}. The lookahead excludes a dot between digits so
+     * {@code 1.000} - thousands-separated - does not end the sentence either.
+     */
+    private static final Pattern SENTENCE_END = Pattern.compile("(?<!\\d)\\.(?!\\d)|[!?\\n\\r]");
+
+    private static final Pattern ILLUSTRATIVE_CUE = Pattern.compile(
+            "por ejemplo|p\\. ?ej\\.|pongamos|supongamos|imaginemos|imagina|a modo de ejemplo|"
+                    + "por poner un (?:caso|ejemplo)|a modo ilustrativo|supuesto en el que|"
+                    + "si (?:la|el|tu|su) [\\wáéíóúñ ]{0,24}(?:fuera|fuese|es) de");
+
+    private final OperandGroundingPolicy policy;
+
+    public NumericClaimVerifier() {
+        this(new OperandGroundingPolicy());
+    }
+
+    public NumericClaimVerifier(OperandGroundingPolicy policy) {
+        this.policy = policy == null ? new OperandGroundingPolicy() : policy;
     }
 
     /**

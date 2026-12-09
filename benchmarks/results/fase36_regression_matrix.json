@@ -1,0 +1,55 @@
+{
+  "baseline": {
+    "stamp": "2026-12-07T131627Z",
+    "accuracy": 0.9725
+  },
+  "candidate": {
+    "stamp": "2026-12-09T093239Z",
+    "accuracy": 0.9647
+  },
+  "comparabilityIssues": [
+    "environment.captured_at: '2026-12-07T13:16:25.426464+00:00' -> '2026-12-09T09:32:35.108949+00:00'",
+    "environment.git_commit: 'bb304f0' -> 'f7dd8c4'"
+  ],
+  "regressed": [
+    {
+      "id": "FT-211",
+      "category": "razonamiento",
+      "expected": "GROUNDED",
+      "modeBefore": "DOCUMENT_GROUNDED",
+      "modeAfter": "NO_ANSWER",
+      "citationsBefore": "8",
+      "citationsAfter": "0",
+      "rankBefore": "1",
+      "rankAfter": ""
+    },
+    {
+      "id": "FT-227",
+      "category": "razonamiento",
+      "expected": "GROUNDED",
+      "modeBefore": "DOCUMENT_GROUNDED",
+      "modeAfter": "NO_ANSWER",
+      "citationsBefore": "8",
+      "citationsAfter": "0",
+      "rankBefore": "2",
+      "rankAfter": ""
+    }
+  ],
+  "fixed": [],
+  "net": -2,
+  "modeTransitions": {
+    "DOCUMENT_GROUNDED -> NO_ANSWER": 2
+  },
+  "rankChanged": [
+    {
+      "id": "FT-211",
+      "before": "1",
+      "after": ""
+    },
+    {
+      "id": "FT-227",
+      "before": "2",
+      "after": ""
+    }
+  ]
+}

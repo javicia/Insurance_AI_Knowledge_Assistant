@@ -352,17 +352,33 @@ public final class AskInsuranceKnowledgeUseCase {
 
         if (!numeric.allVerified()) {
             meterRegistry.counter("rag.numeric_verification.rejected.count").increment();
+            if (numeric.hasOperandConflict()) {
+                meterRegistry.counter("rag.numeric_verification.operand_conflict.count").increment();
+            }
             // Se registran los LITERALES de las cifras, nunca la respuesta ni la pregunta: basta
             // para explicar la abstencion en la auditoria sin guardar texto del usuario.
             log.warn("Abstaining from a grounded answer: {} of {} material figures could not be "
-                            + "traced to the evidence, the question or a documented calculation [{}]",
-                    numeric.unverified().size(), numeric.materialCount(), numeric.unverifiedLiterals());
+                            + "traced to the evidence, the question or a documented calculation "
+                            + "[{}]{}",
+                    numeric.unverified().size(), numeric.materialCount(),
+                    numeric.unverifiedLiterals(),
+                    numeric.hasOperandConflict()
+                            ? " - operand conflict: " + numeric.conflictSummary() : "");
             recordAudit(traceId, provider, activePrompt.promptKey(), activePrompt.version(),
                     outcome.diagnostics().outcome(), outcome.diagnostics().semanticCandidateCount(),
                     outcome.diagnostics().lexicalCandidateCount(),
                     outcome.diagnostics().finalCandidateCount(), GroundingStatus.NOT_GROUNDED.name(),
                     false, inputAssessment.pii().detected(), piiInAnswer, startNanos,
-                    AuditOutcome.NO_ANSWER, "UNVERIFIED_FIGURES: " + numeric.unverifiedLiterals());
+                    AuditOutcome.NO_ANSWER, numeric.hasOperandConflict()
+                            // Named apart because the two abstentions mean different things to
+                            // whoever reads the trail: an unsupported figure has no evidence at
+                            // all, whereas a conflict is a figure that IS supported - by evidence
+                            // describing a different case than the one asked about. Recording the
+                            // second as merely "unverified" is what let 5.000 - 300 = 4.700 look
+                            // acceptable for a question that supplied a 600 € deductible.
+                            ? "OPERAND_CONFLICT: " + numeric.conflictSummary()
+                                    + " | UNVERIFIED_FIGURES: " + numeric.unverifiedLiterals()
+                            : "UNVERIFIED_FIGURES: " + numeric.unverifiedLiterals());
             // Abstencion segura. NO_ANSWER y no un modo nuevo: el contrato publico no cambia, y
             // Angular ya sabe representar la ausencia de evidencia. Presentar la respuesta sin la
             // cifra dejaria un texto incoherente; presentarla con la cifra equivocada es
