@@ -12,7 +12,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Use cases for the AI System Registry (brief FASE 9 section 10): register, activate/retire,
+ * Use cases for the AI System Registry (brief section 10): register, activate/retire,
  * look up. One cohesive service rather than one class per operation - these are CRUD-adjacent
  * registry operations on a single aggregate, not independent multi-step business workflows (the
  * distinction the rest of this codebase's one-class-per-use-case convention exists for - see

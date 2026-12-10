@@ -8,7 +8,7 @@ interface MetricTile {
   readonly value: string;
 }
 
-/** Small metric tiles (brief FASE 15 section 23) - no charting library, no invented metrics. */
+/** Small metric tiles (brief section 23) - no charting library, no invented metrics. */
 @Component({
   selector: 'app-evaluation-metrics',
   templateUrl: './evaluation-metrics.html',

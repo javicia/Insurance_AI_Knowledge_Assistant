@@ -8,7 +8,7 @@ describe('CitationList', () => {
   let fixture: ComponentFixture<CitationList>;
 
   beforeEach(async () => {
-    // FASE 34 (F33-018): a citation card is a RouterLink to the cited document now, so rendering
+    // a citation card is a RouterLink to the cited document now, so rendering
     // one needs a router.
     await TestBed.configureTestingModule({
       imports: [CitationList],

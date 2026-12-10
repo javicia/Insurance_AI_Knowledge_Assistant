@@ -37,7 +37,7 @@ MODEL = "bge-m3:latest"
 TABLE = "vector_store_bge_m3"
 THRESHOLD = 0.65
 
-# Los 9 falsos NO_ANSWER, estables desde la FASE 32 y reconfirmados en la ejecucion del 2026-11-23.
+# Los 9 falsos NO_ANSWER, estables desde la version anterior y reconfirmados en la ejecucion del 2026-11-23.
 FALSE_NO_ANSWER = ["FT-050", "FT-073", "FT-077", "FT-090", "FT-199", "FT-200", "FT-207",
                    "FT-219", "FT-226"]
 # Grupo de control: casos que fundamentan correctamente. Sin esto, cualquier conclusion sobre el

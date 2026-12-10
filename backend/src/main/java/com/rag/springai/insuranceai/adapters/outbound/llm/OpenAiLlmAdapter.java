@@ -23,7 +23,7 @@ import java.util.List;
  * {@code insurance-ai.ai.provider: openai} (brief section 7/8) - the application layer never
  * sees this class or the OpenAI SDK.
  *
- * <p><b>Failure classification (FASE 11, brief section 55; refined FASE 14 audit remediation -
+ * <p><b>Failure classification (, brief section 55; refined audit remediation -
  * see {@code docs/adr/ADR-012-AUDIT-REMEDIATION.md}):</b> Spring AI's own auto-configured retry
  * ({@code spring.ai.retry.*}, {@code docs/resilience/RESILIENCE.md}) already retries transient
  * failures (5xx, timeout, connection drop) with exponential backoff before this method ever sees
@@ -34,7 +34,7 @@ import java.util.List;
  * {@link TransientProcessingException} instead, allowing a caller-level retry to plausibly still
  * succeed.
  *
- * <p><b>Token usage (FASE 27, benchmarking):</b> calls the {@code ChatResponse}-returning
+ * <p><b>Token usage:</b> calls the {@code ChatResponse}-returning
  * overload rather than the {@code String} convenience one, because the latter discards the
  * response metadata that carries the real prompt/completion token counts - see
  * {@link ChatResponseMapper}. The extracted text is identical either way.

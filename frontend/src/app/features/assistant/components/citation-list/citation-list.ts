@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { CitationCard } from '../citation-card/citation-card';
 import type { SourceReference } from '../../../../core/models/chat.model';
 
-/** Renders every real citation returned for a grounded answer (brief FASE 15 section 12). */
+/** Renders every real citation returned for a grounded answer (brief section 12). */
 @Component({
   selector: 'app-citation-list',
   imports: [CitationCard],

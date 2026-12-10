@@ -4,7 +4,7 @@ import java.time.Instant;
 import java.util.Objects;
 
 /**
- * FASE 23: a structured security event (brief: "eventos mínimos: authentication failure,
+ * a structured security event (brief: "eventos mínimos: authentication failure,
  * authorization failure, rate limit exceeded, prompt injection blocked, PII detection, suspicious
  * request, admin operation, audit lookup, configuration/security changes"). ECS
  * (Elastic Common Schema)-*inspired* field naming (`event.kind`/`event.category`/`event.type`/

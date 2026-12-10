@@ -16,10 +16,10 @@ import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
 /**
- * Translates "the backend could not be reached" into the status that actually says so (FASE 34,
+ * Translates "the backend could not be reached" into the status that actually says so (,
  * F33-010).
  *
- * <p><b>The incident.</b> During the FASE 33 audit every authenticated route the gateway proxies
+ * <p><b>The incident.</b> During the previous audit every authenticated route the gateway proxies
  * answered {@code 500} for roughly fourteen seconds, while an unauthenticated request still
  * answered {@code 401} and an unmapped path still answered {@code 404} - so the gateway itself was
  * healthy and only the proxied hop was failing. Jaeger later confirmed the cause: the backend

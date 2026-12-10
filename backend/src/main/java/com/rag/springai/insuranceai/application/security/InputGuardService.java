@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 import java.util.Objects;
 
 /**
- * Runs the input-side guardrails (brief FASE 8 section 9, RAG pipeline step "Prompt Injection
+ * Runs the input-side guardrails (brief section 9, RAG pipeline step "Prompt Injection
  * Guard" / "PII handling" from section 15) on an incoming question, before any retrieval
  * happens.
  *
@@ -48,7 +48,7 @@ public class InputGuardService {
     }
 
     /**
-     * Reused for both the question and, separately, each retrieved chunk's content (brief FASE 8
+     * Reused for both the question and, separately, each retrieved chunk's content (brief 
      * section 23: retrieved documents are untrusted data - detecting an indirect injection
      * attempt inside one is observability/audit-readiness, not blocking, since the structural
      * system/user boundary already neutralizes it - see {@code RuleBasedPromptInjectionGuard}).

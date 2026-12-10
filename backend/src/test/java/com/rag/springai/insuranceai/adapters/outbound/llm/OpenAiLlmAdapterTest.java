@@ -25,7 +25,7 @@ import static org.mockito.Mockito.when;
  * Unit tested with a mocked {@code OpenAiChatModel} - never calls the real OpenAI API (brief
  * section 16/18).
  *
- * <p>FASE 27: these stubs moved from {@code call(Message, Message)} to {@code call(Prompt)}
+ * <p>these stubs moved from {@code call(Message, Message)} to {@code call(Prompt)}
  * because the adapter itself did, to reach the token usage the {@code String}-returning overload
  * discards - every assertion below is unchanged. Token capture itself is covered by
  * {@code LlmTokenUsageCaptureTest}.

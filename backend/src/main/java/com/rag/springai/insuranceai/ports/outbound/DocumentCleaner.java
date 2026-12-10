@@ -4,7 +4,7 @@ import com.rag.springai.insuranceai.domain.document.ExtractedDocument;
 
 /**
  * Outbound port for normalizing raw extracted text (whitespace, boilerplate/header-footer
- * artifacts, hyphenation) before it is chunked. Implemented by a rule-based adapter in FASE 4
+ * artifacts, hyphenation) before it is chunked. Implemented by a rule-based adapter in 
  * (documented as such - not a machine-learning capability, see brief section 14's guidance on
  * not overstating PoC-grade implementations).
  */

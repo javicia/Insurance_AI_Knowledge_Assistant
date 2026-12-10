@@ -6,7 +6,7 @@ Fase de benchmarking y performance engineering del Insurance Knowledge Assistant
 
 | Documento | Contenido |
 |---|---|
-| [`../../FINAL_BENCHMARK_REPORT.md`](../../FINAL_BENCHMARK_REPORT.md) | **Informe final con todas las cifras medidas** |
+| el respaldo externo de documentación histórica | **Informe final con todas las cifras medidas** |
 | [`HOW_TO_RUN.md`](HOW_TO_RUN.md) | Cómo ejecutar los benchmarks, paso a paso, con troubleshooting |
 | [`BENCHMARK_METHODOLOGY.md`](BENCHMARK_METHODOLOGY.md) | Cómo se mide y por qué; qué invalida una ejecución |
 | [`BASELINE.md`](BASELINE.md) | Línea base vigente y cómo versionarla |

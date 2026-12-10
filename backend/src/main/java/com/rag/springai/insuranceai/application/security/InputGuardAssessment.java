@@ -6,7 +6,7 @@ import com.rag.springai.insuranceai.domain.security.PromptInjectionAssessment;
 import java.util.Objects;
 
 /**
- * Combined result of scanning an incoming question (brief FASE 8 section 22/26). A detected
+ * Combined result of scanning an incoming question (brief section 22/26). A detected
  * prompt injection attempt blocks the question outright ({@link #blocked()}); detected PII does
  * not - see {@code InputGuardService}'s Javadoc for why the two are treated differently.
  */

@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * The consistency rule between this application's embedding provider and Spring AI's own
- * model-selection property (FASE 31).
+ * model-selection property.
  *
  * <p>Tested as a pure function rather than by booting an application context: the rule is the
  * valuable part, and a context-per-combination test would be slow enough that it would end up

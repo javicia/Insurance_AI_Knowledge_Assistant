@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs as one of nginx's own /docker-entrypoint.d/ startup hooks (FASE 16 separation, FASE 18
+# Runs as one of nginx's own /docker-entrypoint.d/ startup hooks (separation, 
 # OIDC): generates env.js from environment variables so the same built image is deployable against
 # any environment's gateway/Keycloak URLs without a rebuild - see core/config/api.config.ts,
 # core/config/oidc.config.ts, and docs/adr/ADR-014-FRONTEND-BACKEND-SEPARATION.md. Defaults match

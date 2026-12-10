@@ -4,7 +4,7 @@ import java.util.Objects;
 
 /**
  * A number together with what it <em>means</em>: its role in an insurance calculation and where
- * it came from (FASE 36, bloque O2).
+ * it came from.
  *
  * <p><b>The defect this type exists to close, measured on the deployed system.</b> Asked
  * <em>"con una franquicia de 600 € y un daño peritado de 5.000 €, ¿cuál es la indemnización?"</em>

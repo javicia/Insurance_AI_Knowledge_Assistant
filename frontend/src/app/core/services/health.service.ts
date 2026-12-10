@@ -12,7 +12,7 @@ const KNOWN_STATES: readonly HealthState[] = ['UP', 'DOWN'];
  * the backend's own `/actuator/health`). The header status indicator reflects this real check,
  * never an assumed/hardcoded "operational" claim (brief section 63).
  *
- * <p>FASE 34 (F33-003): this used to call `/actuator/health` directly, which no edge route
+ * <p>(F33-003): this used to call `/actuator/health` directly, which no edge route
  * matched - the WAF handed the path to `location /`, the Angular app, so the browser received
  * `index.html` with HTTP 200 and the badge read "AI System Unavailable" permanently even against
  * a perfectly healthy backend. Hence the two changes below: the path, and not trusting a 200.

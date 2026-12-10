@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 /**
- * AI Governance REST API (brief FASE 9 section 30): AI System Registry, Model Registry, Prompt
+ * AI Governance REST API (brief section 30): AI System Registry, Model Registry, Prompt
  * Registry and Risk Assessment. Thin controller - all decisions live in the application services
  * it delegates to (brief section 42).
  */

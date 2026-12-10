@@ -48,7 +48,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 /**
- * FASE 27 (benchmarking): the metrics a benchmark run actually reads. Kept in its own class so
+ * the metrics a benchmark run actually reads. Kept in its own class so
  * {@code AskInsuranceKnowledgeUseCaseTest} stays about the no-answer policy, citations and
  * guardrails rather than growing a second, unrelated subject.
  *

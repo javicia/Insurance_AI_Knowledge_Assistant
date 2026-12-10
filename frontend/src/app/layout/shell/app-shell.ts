@@ -28,7 +28,7 @@ export class AppShell {
    * where the drawer is a permanent `side` drawer), so this is specifically "is the mobile
    * overlay drawer open".
    *
-   * FASE 26: this was `signal(true)`, which meant a phone-sized browser loaded the application
+   * this was `signal(true)`, which meant a phone-sized browser loaded the application
    * with the navigation drawer already covering the entire screen - the user had to dismiss it
    * before seeing any content. Found by driving a real 390x844 browser; the unit suite never
    * renders at a handset breakpoint, and the drawer is correct on desktop either way.

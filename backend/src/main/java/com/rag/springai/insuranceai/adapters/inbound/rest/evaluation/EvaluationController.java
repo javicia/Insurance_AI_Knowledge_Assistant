@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 /**
- * AI Evaluation REST API (brief FASE 10 section 10). {@code POST /runs} runs {@code
+ * AI Evaluation REST API (brief section 10). {@code POST /runs} runs {@code
  * InsuranceEvaluationDataset}'s built-in dataset through the real RAG pipeline synchronously and
  * returns the completed run - deliberately not async/queued (brief section 61: no overengineering)
  * for a dataset of ~100 cases against a local Postgres and a fake-or-real LLM, which completes well
@@ -60,7 +60,7 @@ class EvaluationController {
     }
 
     /**
-     * FASE 35 (bloque 7). The authoritative measurement over the full 255-case Spanish dataset,
+     * FASE 35. The authoritative measurement over the full 255-case Spanish dataset,
      * read from what {@code benchmarks/run_quality.py} produced against this deployment.
      *
      * <p>This exists because F33-009 was only partly fixed: the screen stopped claiming the

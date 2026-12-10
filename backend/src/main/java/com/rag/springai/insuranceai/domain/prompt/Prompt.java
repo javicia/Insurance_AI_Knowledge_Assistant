@@ -10,7 +10,7 @@ import java.util.Objects;
 
 /**
  * Aggregate root of the Prompt Registry: versioned, auditable
- * prompt content, replacing the FASE 5 hardcoded {@code InsuranceRagSystemPrompt} constant (see
+ * prompt content, replacing the previous hardcoded {@code InsuranceRagSystemPrompt} constant (see
  * {@code AskInsuranceKnowledgeUseCase}, which now resolves the active prompt for {@code
  * promptKey} through {@code PromptRepository} instead of referencing that constant directly).
  *

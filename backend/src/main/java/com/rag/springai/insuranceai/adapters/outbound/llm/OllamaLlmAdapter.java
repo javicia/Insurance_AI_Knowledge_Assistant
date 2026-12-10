@@ -22,12 +22,12 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Chat completion from a model served locally by Ollama (FASE 34) - no API cost, no network
+ * Chat completion from a model served locally by Ollama - no API cost, no network
  * egress beyond {@code localhost}, no commercial credentials.
  *
  * <p><b>Why this exists.</b> Until now the only non-paid chat provider was {@code FakeLlmAdapter},
  * whose output is a fixed stub beginning {@code [FAKE PROVIDER - not a real LLM call]} followed by
- * raw chunk text. The FASE 33 functional audit found that this is what users were actually seeing
+ * raw chunk text. The functional audit found that this is what users were actually seeing
  * at {@code localhost:8000/assistant} (F33-001): the product returned retrieved fragments, not
  * answers. A local generative model is the only way to close that without a paid API.
  *
@@ -90,7 +90,7 @@ public class OllamaLlmAdapter implements LlmProvider {
     }
 
     /**
-     * Makes a prompt that will not fit <b>loud</b> instead of silent (FASE 36, bloque O3).
+     * Makes a prompt that will not fit <b>loud</b> instead of silent.
      *
      * <p>Over-budget is not an error here and the request is still sent, which is a deliberate
      * choice. llama.cpp truncates rather than failing, so refusing locally would convert a

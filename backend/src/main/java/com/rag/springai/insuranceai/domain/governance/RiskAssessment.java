@@ -7,7 +7,7 @@ import java.time.Instant;
 import java.util.Objects;
 
 /**
- * Aggregate root of Risk Assessment (brief FASE 9 section 10): the documented rationale behind
+ * Aggregate root of Risk Assessment (brief section 10): the documented rationale behind
  * an {@link com.rag.springai.insuranceai.domain.aisystem.AiSystem}'s {@link RiskClassification},
  * not just the classification value itself. See {@code docs/governance/AI_ACT.md} for why this
  * is a self-assessment record, not a legal determination.

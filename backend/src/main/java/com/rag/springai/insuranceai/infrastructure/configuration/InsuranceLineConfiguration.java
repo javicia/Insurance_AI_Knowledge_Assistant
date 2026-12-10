@@ -8,13 +8,13 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Wires {@link InsuranceLineClassifier} (FASE 36, bloque 2) with the insurance line this corpus
+ * Wires {@link InsuranceLineClassifier} with the insurance line this corpus
  * documents.
  *
  * <p><b>Why the classifier is not a {@code @Component} reading {@code @Value} itself.</b> It
  * lives in the application layer, and {@code ArchitectureTest}'s
  * {@code applicationMustNotDependOnFrameworkBehaviour} rule forbids framework types there. That
- * rule is not pedantry: it was added in FASE 35 precisely because
+ * rule is not pedantry: it was added in precisely because
  * {@code AskInsuranceKnowledgeUseCase} had been reading Spring Security's
  * {@code SecurityContextHolder} for several phases without anything failing. It caught this class
  * on the first run after it was written, which is the rule doing its job.
@@ -36,7 +36,7 @@ public class InsuranceLineConfiguration {
     }
 
     /**
-     * FASE 36 (bloque 8). Declared here rather than annotated as a {@code @Component} for the same
+     * FASE 36. Declared here rather than annotated as a {@code @Component} for the same
      * reason as the classifier above: it is application-layer logic, and the ArchUnit rule keeps
      * framework annotations out of that layer. It takes no configuration - the verification is
      * purely arithmetic - so this is wiring and nothing more.
@@ -46,7 +46,7 @@ public class InsuranceLineConfiguration {
         return new NumericClaimVerifier();
     }
 
-    /** FASE 36 (bloque 9). Same reasoning: application logic, wired from infrastructure. */
+    /** FASE 36. Same reasoning: application logic, wired from infrastructure. */
     @Bean
     ExclusionPolarityVerifier exclusionPolarityVerifier() {
         return new ExclusionPolarityVerifier();

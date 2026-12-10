@@ -19,7 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 
 /**
- * Verifies the structured-JSON shape the FASE 23 brief requires, and - just as important - what
+ * Verifies the structured-JSON shape the previous brief requires, and - just as important - what
  * it must never contain (Authorization headers, tokens, passwords, raw PII, full prompts). Reads
  * the real {@code "security-events"} logger's output via a Logback {@link ListAppender} rather
  * than mocking SLF4J, so this is exercising the actual formatting code, not a stand-in for it.
@@ -147,7 +147,7 @@ class SecurityEventLoggerTest {
     }
 
     /**
-     * FASE 23 incident follow-up: proves the sink is genuinely best-effort at its own level, not
+     * incident follow-up: proves the sink is genuinely best-effort at its own level, not
      * just at each caller's level (see {@code SecurityErrorHandlerTest}/{@code
      * AuditControllerTest}/{@code AskInsuranceKnowledgeUseCaseTest} for the caller-side
      * equivalents). A throwing {@code Appender} attached to the real {@code "security-events"}

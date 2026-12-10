@@ -19,13 +19,13 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 import org.springframework.security.web.SecurityFilterChain;
 
 /**
- * FASE 17 (IAM): Spring Security OAuth2 Resource Server, never hand-rolled JWT parsing or
+ * Spring Security OAuth2 Resource Server, never hand-rolled JWT parsing or
  * authentication. Stateless (no session, no cookie) - every request must carry a valid
  * {@code Authorization: Bearer <jwt>} header issued by Keycloak. Lives entirely in
  * {@code infrastructure} (never {@code domain}/{@code application}, both of which remain unaware
  * Spring Security, JWTs, or Keycloak exist - {@code ArchitectureTest} enforces this mechanically).
  *
- * <p><b>Per-endpoint authorization (brief FASE 17 section 4)</b> is declared entirely in
+ * <p><b>Per-endpoint authorization (brief section 4)</b> is declared entirely in
  * {@link #securityFilterChain}, one place, rather than scattered {@code @PreAuthorize}
  * annotations across five different controllers - see the endpoint/authority table in
  * {@code docs/security/IAM_ARCHITECTURE.md}. {@link JwtAuthoritiesConverter} is the one place the

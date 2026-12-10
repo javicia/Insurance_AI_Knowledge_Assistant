@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Use cases for Risk Assessment (brief FASE 9 section 10). {@link #approve} also updates the
+ * Use cases for Risk Assessment (brief section 10). {@link #approve} also updates the
  * owning {@link com.rag.springai.insuranceai.domain.aisystem.AiSystem}'s risk classification -
  * an approved assessment's classification becomes the system's current classification, so the
  * two never silently drift apart.

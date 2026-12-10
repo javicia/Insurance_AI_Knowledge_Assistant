@@ -37,6 +37,8 @@
              backend already establishes for its own dependency choices (Spring Boot 4.1.0). -->
         <spring-cloud.version>2025.1.2</spring-cloud.version>
         <opentelemetry-instrumentation.version>2.30.0</opentelemetry-instrumentation.version>
+        <jacoco.version>0.8.13</jacoco.version>
+        <sonar-maven-plugin.version>5.1.0.4751</sonar-maven-plugin.version>
     </properties>
     <dependencies>
         <dependency>
@@ -150,6 +152,30 @@
     </dependencyManagement>
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+                <executions>
+                    <!-- The agent must be attached BEFORE the tests run, so it binds to the
+                         default-prepare-agent phase rather than being invoked by hand. A report
+                         generated without the agent is an empty report, not a zero-coverage one,
+                         and the two are easy to confuse in a quality gate. -->
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>

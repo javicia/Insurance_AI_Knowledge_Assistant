@@ -24,7 +24,7 @@ import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Orchestrates the Advanced RAG retrieval pipeline (brief FASE 6 section 49): query expansion,
+ * Orchestrates the Advanced RAG retrieval pipeline (brief section 49): query expansion,
  * parallel semantic + lexical retrieval, RRF fusion, candidate pooling, reranking and context
  * selection. Kept separate from {@code AskInsuranceKnowledgeUseCase} so that class stays focused
  * on the top-level "no evidence -&gt; no LLM call, otherwise build prompt and answer" flow
@@ -76,9 +76,9 @@ public class HybridRetrievalService {
 
     /**
      * Times the whole retrieval pipeline (query expansion through context selection) as {@code
-     * rag.retrieval.latency}, tagged by {@code outcome} (brief FASE 11 section 55's "latency
+     * rag.retrieval.latency}, tagged by {@code outcome} (brief section 55's "latency
      * (LLM/retrieval/embedding/Kafka)" requirement - see {@code docs/observability/OBSERVABILITY.md}).
-     * <p><b>FASE 34 (bloque I): per-stage timers added.</b> This Javadoc used to argue that
+     * <p><b>per-stage timers added.</b> This Javadoc used to argue that
      * "which stage was slow" needed instrumentation the PoC did not need yet. With a real local
      * model that argument stopped holding: a question costs 15-50 s, and a single opaque
      * {@code rag.retrieval.latency} cannot distinguish a slow embedding from a slow HNSW scan from
@@ -105,7 +105,7 @@ public class HybridRetrievalService {
 
         List<String> expandedTerms = queryExpander.expand(question, config.queryExpansion().enabled(),
                 config.queryExpansion().maxExpandedTerms());
-        // Joined by spaces, not the literal " OR " this used to emit. Since FASE 28 the lexical
+        // Joined by spaces, not the literal " OR " this used to emit. Since the lexical
         // adapter tokenizes the whole string and OR-s every resulting lexeme itself, so an
         // explicit "OR" is both redundant and actively harmful: "or" is not a Spanish stopword,
         // so it would survive tokenization as a searchable lexeme, match nothing, and dilute the
@@ -116,7 +116,7 @@ public class HybridRetrievalService {
         CompletableFuture<BranchResult<RetrievedChunk>> semanticFuture = CompletableFuture
                 .supplyAsync(() -> {
                     EmbeddingVector questionEmbedding = embeddingModelPort.embed(question);
-                    // FASE 34 (bloque I): la busqueda vectorial por separado del embedding, que ya
+                    // la busqueda vectorial por separado del embedding, que ya
                     // tiene su propio timer en el adaptador. Sin esto, una consulta lenta no se
                     // puede atribuir al modelo o al indice HNSW.
                     Timer.Sample vectorSample = Timer.start(meterRegistry);
@@ -163,7 +163,7 @@ public class HybridRetrievalService {
         // back as HTTP 200 "I do not have sufficient information in the available documentation",
         // audited as NO_ANSWER. That tells the user the documentation lacks the answer when in
         // fact nothing was ever consulted, inflates rag.no_answer.count during an outage, and
-        // writes a compliance record (AI Act, FASE 9) asserting a retrieval result that never
+        // writes a compliance record (AI Act, ) asserting a retrieval result that never
         // happened - while outcome=ERROR never fires, so monitoring cannot tell a corpus gap from
         // a provider being down.
         //
@@ -210,7 +210,7 @@ public class HybridRetrievalService {
     }
 
     /**
-     * Times the reranking stage on its own as {@code rag.reranking.latency} (FASE 27,
+     * Times the reranking stage on its own as {@code rag.reranking.latency} (,
      * benchmarking). This is the one pipeline stage worth isolating from the whole-pipeline
      * {@code rag.retrieval.latency} timer: it is the stage most likely to be swapped for a
      * genuinely expensive implementation (a cross-encoder model call - see {@code
@@ -220,7 +220,7 @@ public class HybridRetrievalService {
      * zero-duration sample would understate the real distribution rather than record its absence.
      */
     /**
-     * Guarantees that a narrowing step never throws away the only evidence (FASE 34, FT-090).
+     * Guarantees that a narrowing step never throws away the only evidence.
      *
      * <p>Both narrowing steps in this method - the {@code final-top-k} cut and the context-budget
      * selector - order by <b>relevance</b>: RRF score, reranker score, character budget. None of

@@ -1,9 +1,9 @@
 package com.rag.springai.insuranceai.domain.rag;
 
 /**
- * Checks a prompt against the model's context window before it is sent (FASE 36, bloque O3).
+ * Checks a prompt against the model's context window before it is sent.
  *
- * <p><b>Why this is needed even though the window was sized from measurements.</b> FASE 36 set
+ * <p><b>Why this is needed even though the window was sized from measurements.</b> set
  * {@code num_ctx} to 4096 after measuring 206 real requests - p50 915, p95 1103, max 1205 tokens,
  * and zero truncations in 451 requests. The window is right. What was missing is what happens on
  * the day it is not: llama.cpp does not refuse an over-long prompt, it <b>drops tokens</b>, and it
@@ -28,7 +28,7 @@ public final class PromptContextBudget {
     /**
      * Characters per token, deliberately under-stated.
      *
-     * <p>Measured on this corpus: the FASE 36 battery assembled a 4859-character prompt that
+     * <p>Measured on this corpus: the previous battery assembled a 4859-character prompt that
      * Ollama counted as 1378 tokens, i.e. <b>3,53 characters per token</b>. Using 3,0 here
      * over-estimates the token count by about 18 %, so the warning fires before truncation
      * rather than after it.

@@ -24,12 +24,12 @@ test.describe('AI Assistant', () => {
   });
 
   /**
-   * FASE 36: this test used to ask "Is water damage from a burst pipe covered?" and it started
+   * this test used to ask "Is water damage from a burst pipe covered?" and it started
    * failing in real Chrome - no citations rendered.
    *
    * It was not a regression. A corpus query showed the only two chunks in the whole database
    * mentioning "burst pipe" or "water damage" belong to `home-policy.pdf` and
-   * `home-premium-fase6.pdf`, both isolated as `TEST_FIXTURE` by FASE 36 block 3, with zero
+   * `home-premium-fase6.pdf`, both isolated as `TEST_FIXTURE` by block 3, with zero
    * non-fixture chunks on the subject. So this test was asserting that the product grounds an
    * answer on documents it is now required NOT to retrieve: the refusal was correct, and the
    * test was encoding a dependency on a test fixture.
@@ -72,7 +72,7 @@ test.describe('AI Assistant', () => {
   });
 
   /**
-   * FASE 36: the burst-pipe question, restored as a NEGATIVE test.
+   * the burst-pipe question, restored as a NEGATIVE test.
    *
    * It used to be the positive grounding test, and it stopped working for a legitimate reason:
    * the only two chunks in the corpus mentioning "burst pipe" or "water damage" live in
@@ -113,7 +113,7 @@ test.describe('AI Assistant', () => {
   });
 
   /**
-   * FASE 31: closes the one scenario the suite was missing. `GENERAL_AI_UNVERIFIED` only occurs
+   * closes the one scenario the suite was missing. `GENERAL_AI_UNVERIFIED` only occurs
    * with the general-AI fallback enabled, and enabling it on the real stack for a browser test
    * would mean recreating the backend with a different configuration - and, with a paid
    * provider, spending money. So the RESPONSE is stubbed at the network boundary with
@@ -168,7 +168,7 @@ test.describe('AI Assistant', () => {
   });
 
   /**
-   * FASE 32: the three false groundings that a real backend produced in FASE 31, now asserted
+   * the three false groundings that a real backend produced in , now asserted
    * through the UI. These run against the REAL pipeline (no `page.route()` stub): the point is
    * that the deployed system refuses them, not that a fixture can be made to look right.
    *

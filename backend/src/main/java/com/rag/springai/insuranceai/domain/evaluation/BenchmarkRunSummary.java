@@ -5,7 +5,7 @@ import java.util.Objects;
 
 /**
  * The summary of an authoritative benchmark run over the full Spanish evaluation dataset
- * (FASE 35, bloque 7).
+ *.
  *
  * <p><b>Why this is a different type from {@link EvaluationRun}.</b> An {@code EvaluationRun} is
  * something this application <em>executed</em>: it owns the per-case results and the metrics it

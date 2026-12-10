@@ -1,0 +1,88 @@
+{
+  "javaTypesAnalysed": 355,
+  "dead": [
+    {
+      "type": "TestInsuranceKnowledgeAssistantApplication",
+      "file": "backend/src/test/java/com/rag/springai/insuranceai/TestInsuranceKnowledgeAssistantApplication.java",
+      "lines": 11,
+      "isTest": true
+    }
+  ],
+  "testOnly": [],
+  "aliveViaFramework": [
+    {
+      "type": "ClockConfiguration",
+      "file": "backend/src/main/java/com/rag/springai/insuranceai/infrastructure/configuration/ClockConfiguration.java",
+      "reason": [
+        "@Configuration",
+        "@Bean"
+      ]
+    },
+    {
+      "type": "GatewayApplication",
+      "file": "gateway/src/main/java/com/rag/springai/insuranceai/gateway/GatewayApplication.java",
+      "reason": [
+        "@SpringBootApplication"
+      ]
+    },
+    {
+      "type": "JdbcAiSystemRepository",
+      "file": "backend/src/main/java/com/rag/springai/insuranceai/adapters/outbound/persistence/JdbcAiSystemRepository.java",
+      "reason": [
+        "@Component"
+      ]
+    },
+    {
+      "type": "JdbcAuditRepository",
+      "file": "backend/src/main/java/com/rag/springai/insuranceai/adapters/outbound/persistence/JdbcAuditRepository.java",
+      "reason": [
+        "@Component"
+      ]
+    },
+    {
+      "type": "JdbcModelRepository",
+      "file": "backend/src/main/java/com/rag/springai/insuranceai/adapters/outbound/persistence/JdbcModelRepository.java",
+      "reason": [
+        "@Component"
+      ]
+    },
+    {
+      "type": "JdbcPromptRepository",
+      "file": "backend/src/main/java/com/rag/springai/insuranceai/adapters/outbound/persistence/JdbcPromptRepository.java",
+      "reason": [
+        "@Component"
+      ]
+    },
+    {
+      "type": "JdbcRiskAssessmentRepository",
+      "file": "backend/src/main/java/com/rag/springai/insuranceai/adapters/outbound/persistence/JdbcRiskAssessmentRepository.java",
+      "reason": [
+        "@Component"
+      ]
+    },
+    {
+      "type": "KafkaDocumentEventPublisher",
+      "file": "backend/src/main/java/com/rag/springai/insuranceai/adapters/outbound/messaging/KafkaDocumentEventPublisher.java",
+      "reason": [
+        "@Component"
+      ]
+    },
+    {
+      "type": "OllamaEmbeddingModelAdapter",
+      "file": "backend/src/main/java/com/rag/springai/insuranceai/adapters/outbound/embeddings/OllamaEmbeddingModelAdapter.java",
+      "reason": [
+        "@Component"
+      ]
+    },
+    {
+      "type": "OpenApiConfiguration",
+      "file": "backend/src/main/java/com/rag/springai/insuranceai/infrastructure/configuration/OpenApiConfiguration.java",
+      "reason": [
+        "@Configuration",
+        "@RestController",
+        "@Bean"
+      ]
+    }
+  ],
+  "typescriptUnreferenced": []
+}

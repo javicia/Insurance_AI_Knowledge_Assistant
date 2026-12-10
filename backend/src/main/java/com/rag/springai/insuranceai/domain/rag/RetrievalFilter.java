@@ -6,7 +6,7 @@ import com.rag.springai.insuranceai.domain.document.DocumentType;
 import com.rag.springai.insuranceai.domain.document.DocumentVersionId;
 
 /**
- * Optional metadata restrictions applied to hybrid retrieval (brief FASE 6 section 6/7). Every
+ * Optional metadata restrictions applied to hybrid retrieval (brief section 6/7). Every
  * field is nullable - {@code null} means "no restriction on this field", never "match nothing".
  * Reuses the existing Document Management ubiquitous language ({@link DocumentType}, {@link
  * DocumentClassification}) rather than inventing new filter vocabulary.

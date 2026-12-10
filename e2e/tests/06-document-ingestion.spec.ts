@@ -18,7 +18,7 @@ const FIXTURE = join(__dirname, '..', 'fixtures', 'e2e_test_policy.pdf');
  */
 test.describe('Document ingestion', () => {
   test('a required parameter omitted is a 400, not a 500', async ({ request }) => {
-    // Regression for a real FASE 25 finding: this answered `500 INTERNAL_ERROR` against the
+    // Regression for a real finding: this answered `500 INTERNAL_ERROR` against the
     // running stack. A caller's malformed request must never be reported as a server fault.
     const token = await fetchAccessToken(ALICE_AI_USER);
 

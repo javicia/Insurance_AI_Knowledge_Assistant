@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * The complete identity of the thing that produced a vector space (FASE 34, bloque E).
+ * The complete identity of the thing that produced a vector space.
  *
  * <p><b>Why this is not just {@link EmbeddingModelDescriptor}.</b> The descriptor answers "which
  * model, how wide, compared how" - enough to stop a 1024-dimension vector being queried against a

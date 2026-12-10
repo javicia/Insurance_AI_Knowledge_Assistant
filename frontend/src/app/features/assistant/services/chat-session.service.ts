@@ -12,7 +12,7 @@ function generateMessageId(): string {
 }
 
 /**
- * FASE 34 (F33-018): answers arrived carrying the source PDF's own hard line wraps, so sentences
+ * answers arrived carrying the source PDF's own hard line wraps, so sentences
  * broke mid-phrase at whatever column the original document happened to use, and the double spaces
  * of justified text showed through.
  *
@@ -32,7 +32,7 @@ function normalizeAnswerWhitespace(text: string): string {
 }
 
 /**
- * Owns the in-memory conversation state for the Assistant page (brief FASE 15 section 29:
+ * Owns the in-memory conversation state for the Assistant page (brief section 29:
  * signals + a local feature service, no NgRx). Conversations are never persisted to
  * localStorage/sessionStorage (brief section 15/30) - refreshing the page starts a new session,
  * which is the correct default for a tool that may surface PII copied from source documents.
@@ -47,7 +47,7 @@ export class ChatSessionService {
   private readonly sendingSignal = signal(false);
   readonly sending = this.sendingSignal.asReadonly();
 
-  /** Guards against accidental concurrent requests (brief FASE 15 section 43). */
+  /** Guards against accidental concurrent requests (brief section 43). */
   send(question: string): void {
     const trimmed = question.trim();
     if (!trimmed || this.sendingSignal()) {

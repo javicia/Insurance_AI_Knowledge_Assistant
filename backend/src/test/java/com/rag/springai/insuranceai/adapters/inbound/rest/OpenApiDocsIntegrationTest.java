@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * FASE 12 (API documentation) acceptance check: {@code /v3/api-docs} genuinely reflects the real
+ * (API documentation) acceptance check: {@code /v3/api-docs} genuinely reflects the real
  * controllers - not just that springdoc-openapi compiles into the jar. See
  * {@code docs/adr/ADR-011-API-DOCUMENTATION.md}.
  */

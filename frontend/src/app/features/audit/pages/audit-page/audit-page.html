@@ -6,7 +6,7 @@
         <p>Immutable execution log - every AI system request, whether grounded, blocked or failed.</p>
       </header>
 
-      <!-- FASE 34 (F33-004): a failed load is never presented as an empty log. A 403 is an access
+      <!-- (F33-004): a failed load is never presented as an empty log. A 403 is an access
            decision the user can do nothing about; anything else is worth retrying. -->
       @if (loadError(); as error) {
         @if (error.status === 403) {
@@ -41,7 +41,7 @@
           <tbody>
             @for (record of records(); track trackById($index, record)) {
               <tr (click)="select(record)" tabindex="0" (keydown.enter)="select(record)">
-                <!-- FASE 34 (F33-017): the raw ISO instant with microseconds was unreadable. -->
+                <!-- (F33-017): the raw ISO instant with microseconds was unreadable. -->
                 <td>{{ record.timestamp | date: 'medium' }}</td>
                 <td><code>{{ record.traceId.slice(0, 8) }}…</code></td>
                 <td>{{ record.provider }}</td>

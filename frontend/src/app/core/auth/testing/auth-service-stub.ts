@@ -1,7 +1,7 @@
 import { AuthService } from '../auth.service';
 
 /**
- * FASE 18: a minimal stand-in for `AuthService` used by specs that exercise `authInterceptor`/
+ * a minimal stand-in for `AuthService` used by specs that exercise `authInterceptor`/
  * `errorInterceptor` but are not themselves testing authentication - avoids pulling in the real
  * `angular-oauth2-oidc` `OAuthService` (and therefore a real OIDC discovery-document HTTP call)
  * into unrelated HTTP-contract tests. `AuthService`'s own behavior has its own dedicated spec.

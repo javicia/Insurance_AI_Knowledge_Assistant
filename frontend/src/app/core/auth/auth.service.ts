@@ -4,7 +4,7 @@ import { OAuthService } from 'angular-oauth2-oidc';
 import { OIDC_CONFIG } from '../config/oidc.config';
 
 /**
- * FASE 18: wraps `OAuthService` (Authorization Code Flow + PKCE, brief: "no implicit flow", "no
+ * wraps `OAuthService` (Authorization Code Flow + PKCE, brief: "no implicit flow", "no
  * password grant", "no implementes OAuth2 manual") - this class never parses or validates a JWT
  * signature itself; `angular-oauth2-oidc` does that against Keycloak's real JWKS. Role/authority
  * information read here (`roles`) is exposed purely for UX (hiding nav items a user has no access
@@ -20,7 +20,7 @@ export class AuthService {
   private requestedUrl: string | null = null;
 
   readonly isAuthenticated = computed(() => this.authenticated());
-  /** FASE 34 (F33-007): true when OIDC discovery could not be reached - see `initialize`. */
+  /** (F33-007): true when OIDC discovery could not be reached - see `initialize`. */
   readonly identityProviderUnavailable = this.initializationFailed.asReadonly();
   readonly username = computed(() => (this.claims()?.['preferred_username'] as string | undefined) ?? null);
   readonly roles = computed<ReadonlySet<string>>(() => new Set(this.realmRoles()));
@@ -41,7 +41,7 @@ export class AuthService {
       await this.oauthService.loadDiscoveryDocumentAndTryLogin();
     }
     catch (error) {
-      // FASE 34 (F33-007): this used to propagate. It runs inside `provideAppInitializer`, so the
+      // this used to propagate. It runs inside `provideAppInitializer`, so the
       // rejection aborted the bootstrap and the browser showed a completely blank page whose only
       // trace was "error loading discovery document" in the console. A browser that cannot reach
       // Keycloak is an ordinary condition - the identity service is down, or on a network the
@@ -60,7 +60,7 @@ export class AuthService {
   }
 
   /**
-   * FASE 34 (F33-011): `targetUrl` is round-tripped through the authorization request's `state`
+   * `targetUrl` is round-tripped through the authorization request's `state`
    * parameter, so a user who deep-linked to `/audit` and had to sign in arrives back at `/audit`.
    * Previously every login landed on `/assistant` regardless of what had been asked for, because
    * `redirectUri` is the application root and nothing remembered the original destination.
@@ -105,7 +105,7 @@ export class AuthService {
   }
 
   /**
-   * FASE 34 (F33-011): Keycloak appends `iss` (and `session_state`) alongside the `code`/`state`
+   * Keycloak appends `iss` (and `session_state`) alongside the `code`/`state`
    * it hands back. The library consumes its own two but leaves the rest, so the address bar kept
    * reading `/?iss=http%3A%2F%2Flocalhost%3A8180%2Frealms%2Finsurance-ai` for the whole session -
    * an unshareable URL exposing internal topology for no reason. Replaced rather than pushed: the

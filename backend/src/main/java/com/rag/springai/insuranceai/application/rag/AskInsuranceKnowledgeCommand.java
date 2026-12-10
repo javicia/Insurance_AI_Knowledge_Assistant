@@ -6,9 +6,9 @@ import com.rag.springai.insuranceai.domain.shared.TraceId;
 import java.util.Objects;
 
 /**
- * {@code filter} (FASE 6, brief section 6/26/27) is optional metadata restrictions from the
+ * {@code filter} is optional metadata restrictions from the
  * REST layer - {@link RetrievalFilter#none()} (the two-argument constructor's default) applies
- * no restriction, which is exactly FASE 5's original behaviour, preserved for backward
+ * no restriction, which is exactly 's original behaviour, preserved for backward
  * compatibility with a plain {@code {"question": "..."}} request.
  */
 public record AskInsuranceKnowledgeCommand(String question, RetrievalFilter filter, TraceId traceId) {

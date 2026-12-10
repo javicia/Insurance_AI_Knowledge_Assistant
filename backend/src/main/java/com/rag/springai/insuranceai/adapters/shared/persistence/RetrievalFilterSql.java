@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * Translates a {@link RetrievalFilter} into parameterized {@code vector_store.metadata} {@code
- * WHERE} conditions (brief FASE 6 section 7: "Application: RetrievalFilter. Adapter: SQL WHERE
+ * WHERE} conditions (brief section 7: "Application: RetrievalFilter. Adapter: SQL WHERE
  * conditions. Never: Application -&gt; SQL"). Shared by {@code PgVectorStoreAdapter} and {@code
  * PostgresLexicalSearchAdapter} - both retrieval branches must honor the same filter fields the
  * same way, or hybrid fusion would silently combine differently-filtered candidate sets.
@@ -21,12 +21,12 @@ public final class RetrievalFilterSql {
     }
 
     /**
-     * FASE 34 (F33-008). Excludes chunks belonging to a document version listed in
+     * (F33-008). Excludes chunks belonging to a document version listed in
      * {@code excluded_document_versions}, unconditionally and on every query.
      *
      * <p>That table holds the seven synthetic documents the ingestion benchmark left in the
      * production corpus - 376 of 2.037 chunks, 18,46 %. They were not harmless: measured on the
-     * FASE 34 run of 255 cases, they occupied <b>22,8 % of all citation slots</b>, appeared in
+     * run of 255 cases, they occupied <b>22,8 % of all citation slots</b>, appeared in
      * <b>76,7 % of grounded answers</b>, and in <b>30 cases pushed the expected document out of
      * the top-8 entirely</b>. Someone verifying an answer was being shown duplicated synthetic
      * text as evidence.
@@ -47,11 +47,11 @@ public final class RetrievalFilterSql {
                 WHERE x.document_version_id = (metadata ->> 'documentVersionId')::uuid)""";
 
     /**
-     * FASE 36 (bloque 3). Excludes chunks whose document version is registered as
+     * FASE 36. Excludes chunks whose document version is registered as
      * {@code TEST_FIXTURE} in {@code document_corpus_scope}.
      *
      * <p>Eleven of the 37 documents in the main corpus arrived from E2E and earlier-phase test
-     * runs. They were not inert: in the FASE 35 anti-overfitting battery, <em>"¿Me cubre el seguro
+     * runs. They were not inert: in the previous anti-overfitting battery, <em>"¿Me cubre el seguro
      * la rotura de una tubería en el baño de casa?"</em> came back {@code DOCUMENT_GROUNDED} with
      * {@code Home Premium Policy} - a HOME insurance test fixture - among its eight citations. The
      * functional corpus is motor insurance; a home-insurance fixture must never be able to support

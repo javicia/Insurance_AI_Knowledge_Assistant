@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
- * A single, honest loading message with a tasteful animated indicator (brief FASE 15 section 16).
+ * A single, honest loading message with a tasteful animated indicator (brief section 16).
  *
  * The backend's `POST /api/chat` is a single synchronous call with no streaming/staged progress
  * events - a multi-step "Searching… → Reviewing… → Generating…" sequence would imply the UI

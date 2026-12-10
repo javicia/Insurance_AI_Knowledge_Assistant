@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * The consistency rule between this application's chat provider and Spring AI's own chat
- * model-selection property (FASE 34, F33-001).
+ * model-selection property.
  *
  * <p>Tested as a pure function, for the same reason as
  * {@link EmbeddingProviderConfigurationTest}: the rule is the valuable part, and a
@@ -64,7 +64,7 @@ class ChatProviderConfigurationTest {
 
     /**
      * Deliberately permitted. Which ChatModel Spring AI autoconfigures with the property absent is
-     * the framework's decision, and this rule must not be stricter than reality - in FASE 31 the
+     * the framework's decision, and this rule must not be stricter than reality - in the
      * equivalent embedding rule was, and it broke 31 test contexts by forbidding a configuration
      * that worked. If the wrong bean is injected, bean creation fails on its own.
      */

@@ -6,7 +6,7 @@ import java.util.Optional;
 
 /**
  * Outbound port for reading the authoritative benchmark results produced outside the application
- * (FASE 35, bloque 7).
+ *.
  *
  * <p><b>Read-only by design, and that is a security decision rather than a simplification.</b> The
  * obvious alternative - an endpoint that accepts a posted summary - would let any caller with a

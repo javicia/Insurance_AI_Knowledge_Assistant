@@ -35,7 +35,7 @@ CONTAINER = "insurance-ai-postgres"
 DB_USER = "insurance_ai"
 DB_NAME = "insurance_ai"
 
-# Literal copy of PostgresLexicalSearchAdapter#search (FASE 28), with topK bound to the
+# Literal copy of PostgresLexicalSearchAdapter#search, with topK bound to the
 # configured lexical.top-k of 8. $1 is the question.
 LEXICAL_SQL = """
 WITH query_lexemes AS (

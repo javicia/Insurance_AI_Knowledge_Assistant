@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * FASE 26 (E2E). `baseURL` is the WAF (`http://localhost:8000`), never the gateway (`:8082`) or
+ * (E2E). `baseURL` is the WAF (`http://localhost:8000`), never the gateway (`:8082`) or
  * the backend (`:8080`) directly: the WAF is the one real browser-facing edge in the docker-compose
  * topology (see docs/adr/ADR-016-WAF-EDGE.md), so an E2E suite that bypassed it would silently
  * stop covering ModSecurity/OWASP CRS, the security headers it adds, and the gateway's own

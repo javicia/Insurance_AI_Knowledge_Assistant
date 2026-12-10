@@ -214,7 +214,7 @@ docker compose -f docker-compose.yml -f docker-compose.corpus-es.yml up -d backe
 ```
 
 Ese overlay fija el umbral semántico a `0.45`, valor **calibrado empíricamente** (ver la tabla de
-la sección 8.1 de `INSURANCE_AUTO_TEST_CORPUS_REPORT_ES.md`): con la muestra de 22 casos obtiene
+la sección 8.1 de el respaldo externo de documentación histórica): con la muestra de 22 casos obtiene
 18 aciertos, frente a 9 con el umbral de producción.
 
 > **Uso legítimo del overlay**: validar la mecánica (ingestión, recuperación, citas, guardarraíles,
@@ -559,6 +559,6 @@ PY
 - `docs/testing/FUNCTIONAL_TEST_MATRIX_ES.md` — matriz completa de pruebas
 - `docs/testing/REGRESSION_TEST_CASES_ES.md` — batería de regresión
 - `docs/testing/FRONTEND_FUNCTIONAL_TESTING_ES.md` — pruebas de interfaz
-- `docs/testing/INSURANCE_AUTO_TEST_CORPUS_REPORT_ES.md` — informe del corpus
+- el respaldo externo de documentación histórica — informe del corpus
 - `docs/testing/E2E_PLAYWRIGHT.md` — suite automatizada
 - `docs/testing/TESTCONTAINERS.md` — pruebas de integración del backend

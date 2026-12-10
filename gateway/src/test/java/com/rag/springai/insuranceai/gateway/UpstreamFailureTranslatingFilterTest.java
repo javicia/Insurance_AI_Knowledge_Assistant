@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 /**
- * FASE 34 (F33-010). The audit observed every proxied route answering {@code 500} for fourteen
+ * (F33-010). The audit observed every proxied route answering {@code 500} for fourteen
  * seconds while the backend restarted. These cases fix the mapping that makes the difference
  * between "your request is broken" and "try again shortly".
  */

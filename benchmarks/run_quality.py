@@ -27,6 +27,7 @@ import argparse
 import csv
 import json
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -61,19 +62,61 @@ def document_slug(name: str) -> str:
 
 
 def ask(base_url: str, token: str, question: str, timeout: int) -> tuple[dict | None, float, int, str | None]:
+    """Asks one question under a REAL total deadline.
+
+    `urlopen(timeout=...)` is a per-socket-operation timeout, not a deadline for the response.
+    A server that keeps the connection alive and trickles bytes never exhausts it, and that is
+    not hypothetical here: one case took **27.881 s** - 7,7 hours - against a configured 240 s,
+    stalling a three-hour run and making the remaining-time estimate useless.
+
+    So the request now runs on a worker thread and the caller waits with a hard deadline. The
+    three limits are kept distinct because they fail differently:
+
+      connect timeout : the edge is not listening            -> fast failure
+      read timeout    : a single socket read stalls          -> handled by urlopen
+      total deadline  : the whole exchange takes too long    -> handled here
+
+    On deadline the case is recorded as an explicit `DEADLINE_EXCEEDED` failure. It is never
+    silently dropped: discarding a timed-out case would improve the metrics by hiding the worst
+    behaviour the system exhibited.
+
+    The abandoned thread is a daemon, so a wedged socket cannot keep the process alive. It is
+    left to die rather than cancelled, because Python cannot safely interrupt a blocking socket
+    read from outside - what matters is that the harness stops waiting.
+    """
     payload = json.dumps({"question": question}).encode("utf-8")
     request = urllib.request.Request(
         f"{base_url}/api/chat", data=payload,
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+    # The socket limit stays below the total so a stalled read surfaces as a read timeout
+    # rather than as a deadline, which is the more precise diagnosis of the two.
+    socket_timeout = max(5, int(timeout * 0.8))
+    deadline = timeout
+    outcome: dict = {}
+
+    def attempt() -> None:
+        try:
+            with urllib.request.urlopen(request, timeout=socket_timeout) as response:
+                outcome["body"] = json.load(response)
+                outcome["status"] = response.status
+        except urllib.error.HTTPError as error:
+            outcome["status"] = error.code
+            outcome["error"] = f"HTTP {error.code}"
+        except Exception as error:  # noqa: BLE001
+            outcome["status"] = 0
+            outcome["error"] = type(error).__name__
+
     started = time.perf_counter()
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            body = json.load(response)
-            return body, (time.perf_counter() - started) * 1000, response.status, None
-    except urllib.error.HTTPError as error:
-        return None, (time.perf_counter() - started) * 1000, error.code, f"HTTP {error.code}"
-    except Exception as error:  # noqa: BLE001
-        return None, (time.perf_counter() - started) * 1000, 0, type(error).__name__
+    worker = threading.Thread(target=attempt, daemon=True)
+    worker.start()
+    worker.join(deadline)
+    elapsed_ms = (time.perf_counter() - started) * 1000
+
+    if worker.is_alive():
+        return None, elapsed_ms, 0, f"DEADLINE_EXCEEDED after {deadline}s"
+    if "body" in outcome:
+        return outcome["body"], elapsed_ms, outcome["status"], None
+    return None, elapsed_ms, outcome.get("status", 0), outcome.get("error", "unknown")
 
 
 def provider_caveats(provider: str | None) -> list[str]:

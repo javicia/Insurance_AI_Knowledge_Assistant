@@ -1,6 +1,6 @@
 /**
  * Inbound Kafka adapters: consumers for the document-ingestion event pipeline
- * ({@code insurance.document.uploaded/processed/embedded}). Implemented starting FASE 4
+ * ({@code insurance.document.uploaded/processed/embedded}). Implemented starting 
  * (Ingestion Pipeline) of the delivery plan in {@code PROJECT_DISCOVERY.md}. Kafka is not
  * used for the synchronous chat flow (brief section 33).
  */

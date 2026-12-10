@@ -11,7 +11,7 @@ describe('MessageBubble', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [MessageBubble],
-      // FASE 34 (F33-018): a grounded answer's citation cards are RouterLinks now.
+      // a grounded answer's citation cards are RouterLinks now.
       providers: [provideNoopAnimations(), provideRouter([])],
     }).compileComponents();
     fixture = TestBed.createComponent(MessageBubble);

@@ -23,7 +23,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 /**
  * Verifies the exception-to-HTTP mapping in isolation, without a business controller: this is
  * cross-cutting infrastructure required by brief section 52, exercised here with a throwaway
- * stub controller rather than a real endpoint (none exist yet in FASE 1).
+ * stub controller rather than a real endpoint (none exist yet in ).
  */
 class GlobalExceptionHandlerTest {
 
@@ -224,7 +224,7 @@ class GlobalExceptionHandlerTest {
     }
 
     /**
-     * FASE 26 resilience regression: with PostgreSQL genuinely stopped, a real request against the
+     * resilience regression: with PostgreSQL genuinely stopped, a real request against the
      * running Docker stack answered {@code 500 INTERNAL_ERROR}. An outage is a {@code 503}: the
      * distinction is what tells a caller (and an upstream load balancer) that retrying is
      * worthwhile.
@@ -259,7 +259,7 @@ class GlobalExceptionHandlerTest {
     }
 
     /**
-     * FASE 25 E2E regression: {@code POST /api/documents} omitting the required {@code name}
+     * E2E regression: {@code POST /api/documents} omitting the required {@code name}
      * parameter really did answer {@code 500 INTERNAL_ERROR} against the running Docker stack.
      */
     @Test
@@ -274,7 +274,7 @@ class GlobalExceptionHandlerTest {
         assertTrue(response.getContentAsString().contains("MISSING_REQUEST_PARAMETER"));
     }
 
-    /** Same FASE 25 regression, for a parameter present but unconvertible to its declared type. */
+    /** Same regression, for a parameter present but unconvertible to its declared type. */
     @Test
     void shouldMapMethodArgumentTypeMismatchExceptionTo400NotTheGeneric500() throws Exception {
         MockHttpServletResponse response = mockMvc
@@ -289,7 +289,7 @@ class GlobalExceptionHandlerTest {
     }
 
     /**
-     * Same FASE 25 regression family: the error body must never echo the caller's raw parameter
+     * Same regression family: the error body must never echo the caller's raw parameter
      * value back (it is attacker-controlled input, and this project's error contract deliberately
      * never reflects request content).
      */

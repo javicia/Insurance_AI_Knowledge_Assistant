@@ -50,7 +50,7 @@ import java.util.UUID;
 public class PgVectorStoreAdapter implements VectorSearchPort, VectorIndexPort {
 
     /**
-     * Which vector table this adapter reads and writes (FASE 31). Defaults to Spring AI's own
+     * Which vector table this adapter reads and writes. Defaults to Spring AI's own
      * {@code public.vector_store}, so the deployed behaviour is unchanged.
      *
      * <p>Configurable because pgvector fixes the vector width in the column definition, so two
@@ -77,7 +77,7 @@ public class PgVectorStoreAdapter implements VectorSearchPort, VectorIndexPort {
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     /**
-     * FASE 36 (bloque 3): si el retrieval incluye los documentos marcados como `TEST_FIXTURE` en
+     * si el retrieval incluye los documentos marcados como `TEST_FIXTURE` en
      * `document_corpus_scope`. Debe valer lo MISMO que en PostgresLexicalSearchAdapter: las dos
      * ramas se fusionan por id de chunk, y filtrar distinto fusionaria dos corpus distintos. Las
      * dos leen la misma propiedad, asi que no pueden desalinearse por configuracion.
@@ -152,7 +152,7 @@ public class PgVectorStoreAdapter implements VectorSearchPort, VectorIndexPort {
         metadata.put("embeddingModel", descriptor.model());
         metadata.put("embeddingModelVersion", descriptor.modelVersion());
         metadata.put("embeddingDimension", descriptor.dimensions());
-        // FASE 6: denormalized for adapters.shared.persistence.RetrievalFilterSql - see
+        // denormalized for adapters.shared.persistence.RetrievalFilterSql - see
         // VectorIndexPort's Javadoc for why this is a deliberate, narrow amendment to ADR-005.
         metadata.put("documentType", documentType.name());
         metadata.put("documentClassification", documentClassification.name());

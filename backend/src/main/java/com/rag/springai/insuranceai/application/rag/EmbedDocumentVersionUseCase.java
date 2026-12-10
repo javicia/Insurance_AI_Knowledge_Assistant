@@ -21,7 +21,7 @@ import java.util.Objects;
 
 /**
  * Reacts to {@code insurance.document.processed}: embeds every {@link DocumentChunk} already
- * persisted for a version (FASE 4) and indexes each vector via {@link VectorIndexPort},
+ * persisted for a version and indexes each vector via {@link VectorIndexPort},
  * completing the pipeline to {@code EMBEDDED} and publishing
  * {@code insurance.document.embedded}.
  *

@@ -12,7 +12,7 @@ import java.util.Objects;
 
 /**
  * Fails fast when the application's embedding provider and Spring AI's own model-selection
- * property disagree (FASE 31).
+ * property disagree.
  *
  * <p>Both the OpenAI and the Ollama starters are on the classpath, and each autoconfigures an
  * {@code EmbeddingModel} bean. Spring AI resolves that with {@code spring.ai.model.embedding},

@@ -6,7 +6,7 @@ import { AppShell } from './layout/shell/app-shell';
 import { EmptyState } from './shared/components/empty-state/empty-state';
 
 /**
- * FASE 34 (F33-007): the identity-service branch exists because a browser that could not reach
+ * the identity-service branch exists because a browser that could not reach
  * Keycloak used to get a blank page - `AuthService.initialize()` rejected inside
  * `provideAppInitializer`, so Angular never created the application. It now always renders; when
  * discovery failed it says so and offers a retry, since the only recovery is to run the whole

@@ -41,7 +41,7 @@ MIN_TERM_COVERAGE = 0.60
 # insurance-ai.rag.lexical.top-k. El adaptador ordena por rank y corta aqui.
 TOP_K = 8
 
-# FT-090 se excluye a proposito: la medida de FASE 34 lo dejo con un chunk a 0,6778, por encima del
+# FT-090 se excluye a proposito: la medida de lo dejo con un chunk a 0,6778, por encima del
 # umbral, y su correccion (preserveEvidence) ya esta aplicada. Los que siguen abiertos son ocho.
 FALSE_NO_ANSWER = ["FT-050", "FT-073", "FT-077", "FT-199", "FT-200", "FT-207", "FT-219", "FT-226"]
 GROUNDED_CONTROL = ["FT-001", "FT-002", "FT-010", "FT-030", "FT-213", "FT-220", "FT-224"]

@@ -13,7 +13,7 @@ const DOCUMENT_TYPES: readonly DocumentType[] = ['POLICY', 'CLAIMS_PROCEDURE', '
 const CLASSIFICATIONS: readonly DocumentClassification[] = ['PUBLIC', 'INTERNAL', 'CONFIDENTIAL', 'RESTRICTED'];
 
 /**
- * Upload form (brief FASE 15 section 17): drag & drop or file picker, client-side extension
+ * Upload form (brief section 17): drag & drop or file picker, client-side extension
  * validation. File size is deliberately not validated client-side against a guessed limit - the
  * backend applies its own real multipart size limit and, if exceeded, the errorInterceptor
  * surfaces that failure the same way as any other API error (no invented threshold).

@@ -22,7 +22,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
 /**
- * Proves the two real 401/403 call sites (brief FASE 23 requirement: "authentication failure",
+ * Proves the two real 401/403 call sites (brief requirement: "authentication failure",
  * "authorization failure" must be real, not just {@link SecurityEventLogger} tested in
  * isolation) actually emit a {@link com.rag.springai.insuranceai.domain.security.SecurityEvent}
  * through the port - not merely that {@code SecurityErrorHandler} still returns the right HTTP
@@ -76,7 +76,7 @@ class SecurityErrorHandlerTest {
     }
 
     /**
-     * FASE 23 incident follow-up (2026-08-11): a real full-suite run surfaced a legitimate
+     * incident follow-up (2026-08-11): a real full-suite run surfaced a legitimate
      * question - "what happens if {@code securityEventLogger.log(...)} itself throws?" -
      * alongside an unrelated 500 (root-caused separately to Testcontainers Postgres reuse/test
      * data pollution, not to this code). The answer must always be "the correct security response

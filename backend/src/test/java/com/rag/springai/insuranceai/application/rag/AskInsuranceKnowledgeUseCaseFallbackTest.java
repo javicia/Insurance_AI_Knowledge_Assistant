@@ -42,7 +42,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * The general-AI fallback path (FASE 28): what happens when retrieval found no sufficient
+ * The general-AI fallback path: what happens when retrieval found no sufficient
  * evidence. Kept in its own class rather than added to {@code AskInsuranceKnowledgeUseCaseTest}
  * because every test here needs the fallback <em>enabled</em>, which is not the shipped default
  * and must not become the default of the main test fixture.
@@ -238,7 +238,7 @@ class AskInsuranceKnowledgeUseCaseFallbackTest {
 
     @Test
     void refusesTheFallbackOnceTheBudgetIsExhausted() {
-        // FASE 29 (DEF-08). A zero daily budget leaves no room for any request's worst case, so
+        // (DEF-08). A zero daily budget leaves no room for any request's worst case, so
         // the provider must never be called - the refusal happens before the spend, which is the
         // whole point of reserving rather than counting afterwards.
         InsuranceAiProperties props = propertiesWithBudget("0.00");

@@ -67,7 +67,7 @@ SYSTEM_PROMPT = (
     "underwriting decision - a human is responsible for those decisions.\n"
 )
 
-# A real FASE 35 benchmark question, and one whose answer is arithmetic - so a degenerate
+# A real benchmark question, and one whose answer is arithmetic - so a degenerate
 # config shows up as a wrong number, not merely as a slow one.
 QUESTION = ("Con una franquicia de 600 € y un daño peritado de 5.000 €, "
             "¿cuál es la indemnización que me corresponde?")

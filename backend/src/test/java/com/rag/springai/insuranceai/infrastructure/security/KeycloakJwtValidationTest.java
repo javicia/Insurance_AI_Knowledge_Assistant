@@ -29,7 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * FASE 17 (IAM): proves {@code SecurityConfiguration#jwtDecoder}'s trust logic against a real
+ * proves {@code SecurityConfiguration#jwtDecoder}'s trust logic against a real
  * Keycloak - not just hand-built {@link Jwt} objects (which {@code SecurityAuthorizationIntegrationTest}
  * uses for authorization-rule coverage, deliberately bypassing signature verification entirely).
  * A real token is obtained from a real token endpoint, decoded successfully; a signature-tampered
@@ -51,7 +51,7 @@ class KeycloakJwtValidationTest {
     // increasing disk I/O, never crashed) after 7+ minutes, consistent with known slow
     // small-file I/O on Docker Desktop's Windows/WSL2 backend.
     //
-    // FASE 23 re-measurement: the previous 10-minute value, run in isolation (no other Maven/
+    // a later re-measurement: the previous 10-minute value, run in isolation (no other Maven/
     // Testcontainers/Docker build process active) on this same machine, was itself exceeded - a
     // real log line proved the Quarkus augmentation phase alone took 594151ms (~9.9 min:
     // "Quarkus augmentation completed in 594151ms"), and the container was still running
@@ -103,7 +103,7 @@ class KeycloakJwtValidationTest {
      * side effect, sidesteps Keycloak's per-user required-actions machinery entirely (a service
      * account is not a user session at all), which is all this test actually needs: a genuinely
      * signed token from a real token endpoint, to validate signature/issuer trust - not a real
-     * user login flow, which is already covered by the frontend's own OIDC integration (FASE 18).
+     * user login flow, which is already covered by the frontend's own OIDC integration.
      */
     private String obtainRealAccessToken() {
         MultiValueMap<String, String> form = new LinkedMultiValueMap<>();

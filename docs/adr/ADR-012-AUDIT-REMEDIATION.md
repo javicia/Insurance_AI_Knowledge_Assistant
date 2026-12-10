@@ -10,8 +10,8 @@ FASE 14 commissioned an independent, skeptical re-audit of the entire system (ar
 Prompt Registry, AI Audit, security guardrails, RAG/retrieval/grounding, embeddings, LLM
 providers, resilience, Kafka, database, Testcontainers, test quality, observability, API,
 governance, AI Act wording, human oversight, documentation consistency), explicitly instructed not
-to trust `FINAL_PROJECT_REPORT.md`'s own claims and to verify each one against the actual code. Full
-findings are in `FINAL_ARCHITECTURE_AUDIT.md`. This ADR records the decisions behind the findings
+Full
+This ADR records the decisions behind the findings
 that required a code change, not the findings that confirmed existing behavior was already correct.
 
 ## Decisions
@@ -93,7 +93,7 @@ files), test-configuration hygiene (CFG-01), log/secret hygiene (LOG-01-04), API
 (API-01/02), AI Act date accuracy and non-compliance-claiming wording (ACT-01), Human Oversight's
 functional connection (GOV-01), the AI Governance invariants (GOV-02), the high-risk
 decision-making boundary (HR-01 - confirmed no automated insurance decision-making capability
-exists anywhere), and ADR sequence integrity (ADR-01). See `FINAL_ARCHITECTURE_AUDIT.md` for full
+exists anywhere), and ADR sequence integrity (ADR-01). See el respaldo externo de documentación histórica for full
 evidence per finding.
 
 ## Consequences

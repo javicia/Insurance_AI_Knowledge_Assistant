@@ -8,7 +8,7 @@ import java.time.Clock;
 
 /**
  * Exposes the system clock as a bean so that time-dependent application components can be unit
- * tested at a chosen instant instead of waiting for one (FASE 29).
+ * tested at a chosen instant instead of waiting for one.
  *
  * <p>Introduced for {@code GeneralAiBudgetLedger}, whose daily and monthly spend windows roll
  * over on a date boundary. Verifying that rollover against {@code Clock.systemDefaultZone()}

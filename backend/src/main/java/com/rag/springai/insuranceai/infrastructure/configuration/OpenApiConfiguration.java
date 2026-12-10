@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * FASE 12 (API documentation): metadata shown at {@code /swagger-ui.html} and the top of
+ * metadata shown at {@code /swagger-ui.html} and the top of
  * {@code /v3/api-docs} - springdoc generates the actual paths/schemas from the
  * {@code @RestController}/DTO classes themselves (see {@code docs/adr/ADR-011-API-DOCUMENTATION.md}),
  * this bean only supplies the human-readable title/description/PoC disclaimer.

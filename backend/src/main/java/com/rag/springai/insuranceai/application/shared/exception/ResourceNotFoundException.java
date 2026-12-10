@@ -1,7 +1,7 @@
 package com.rag.springai.insuranceai.application.shared.exception;
 
 /**
- * A use case was asked about something that does not exist (FASE 34, F33-017).
+ * A use case was asked about something that does not exist.
  *
  * <p>Previously every {@code ...NotFoundException} extended {@link ApplicationException} directly,
  * so the REST layer answered {@code 422 Unprocessable Entity} - the status for a request that is

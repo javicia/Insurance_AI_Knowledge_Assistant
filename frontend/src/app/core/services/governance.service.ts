@@ -14,7 +14,7 @@ import type {
  * Consumes the real read endpoints of GovernanceController (`/api/governance/**`). Write
  * operations (register/activate/draft/approve) exist on the backend but are administrative
  * governance-workflow actions, out of scope for the employee-facing read views this frontend
- * implements (brief FASE 15 section 19/62) - not omitted by oversight.
+ * implements (brief section 19/62) - not omitted by oversight.
  */
 @Injectable({ providedIn: 'root' })
 export class GovernanceService {

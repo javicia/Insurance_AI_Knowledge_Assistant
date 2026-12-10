@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Unit test for reading the authoritative benchmark results (FASE 35, bloque 7). Real files in a
+ * Unit test for reading the authoritative benchmark results. Real files in a
  * {@link TempDir}, not a mocked filesystem: the behaviour under test is "which file is picked and
  * what happens to a malformed one", which a mock cannot answer.
  */

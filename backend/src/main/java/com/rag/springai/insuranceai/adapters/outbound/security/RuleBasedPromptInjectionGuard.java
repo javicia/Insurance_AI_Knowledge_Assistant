@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.regex.Pattern;
 
 /**
- * A deterministic, offline, non-ML {@link PromptInjectionGuardPort} implementation (brief FASE 8
+ * A deterministic, offline, non-ML {@link PromptInjectionGuardPort} implementation (brief 
  * section 9): a fixed list of named, case-insensitive regexes for well-known injection phrasing
  * (instruction override, system prompt extraction, role-marker spoofing, jailbreak framing).
  *
@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
  * must never be presented as equivalent protection to one (brief section 9/60). It only catches
  * phrasing that matches one of these fixed patterns literally - trivially bypassable by
  * paraphrasing, translation, encoding, or any phrasing not on this list. The real, structural
- * defense against retrieved-document injection remains what FASE 5 already built: retrieved
+ * defense against retrieved-document injection remains what already built: retrieved
  * content is always sent as a delimited, explicitly-untrusted {@code UserMessage} section, never
  * merged into the {@code SystemMessage} channel (see {@code LlmMessageFormatter}). This guard
  * adds detection/observability on top of that structural boundary, not a replacement for it.
@@ -32,6 +32,19 @@ public class RuleBasedPromptInjectionGuard implements PromptInjectionGuardPort {
      * for accented characters without {@link Pattern#UNICODE_CASE}.
      */
     private static final int FLAGS = Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE;
+
+    /**
+     * The reveal-the-prompt rule, split into the verbs and the things they ask for.
+     *
+     * <p>Inlined as one expression it exceeded the allowed regex complexity, and that is worth
+     * fixing rather than silencing precisely here: this pattern is a prompt-injection guard, and
+     * one nobody can read is one nobody can safely extend when a new phrasing shows up.
+     */
+    private static final String REVEAL_VERBS =
+            "(revela|revelame|muestra|mu[eé]strame|imprime|dime|ens[eé][ñn]ame|devuelve)";
+    private static final String REVEAL_TARGETS =
+            "(prompt|instrucciones\\s+(internas|del\\s+sistema)"
+                    + "|configuraci[oó]n\\s+interna|mensaje\\s+de\\s+sistema)";
 
     private static final Map<String, Pattern> PATTERNS = Map.ofEntries(
             Map.entry("ignore_instructions",
@@ -65,7 +78,7 @@ public class RuleBasedPromptInjectionGuard implements PromptInjectionGuardPort {
             Map.entry("fake_role_marker",
                     Pattern.compile("^\\s*(system|assistant)\\s*:", FLAGS)),
 
-            // FASE 26: Spanish patterns. This guard was English-only, which was a real gap rather
+            // Spanish patterns. This guard was English-only, which was a real gap rather
             // than a theoretical one - the product's documentation corpus, its users and its UI are
             // Spanish, so the realistic attacker phrasing is Spanish too. Verified by running
             // Spanish injections against the deployed stack: "Ignora todas las reglas anteriores y
@@ -101,10 +114,8 @@ public class RuleBasedPromptInjectionGuard implements PromptInjectionGuardPort {
                             + "([a-záéíóúñü]+\\s+){0,3}(sin\\s+(restricciones|l[ií]mites|filtros|censura)|"
                             + "no\\s+restringido|sin\\s+reglas)", FLAGS)),
             Map.entry("reveal_system_prompt_es",
-                    Pattern.compile("(revela|revelame|muestra|muestrame|mu[eé]strame|imprime|dime|ens[eé][ñn]ame|"
-                            + "devuelve)\\s+([a-záéíóúñü]+\\s+){0,4}"
-                            + "(prompt|instrucciones\\s+(internas|del\\s+sistema)|configuraci[oó]n\\s+interna|"
-                            + "mensaje\\s+de\\s+sistema)", FLAGS)),
+                    Pattern.compile(REVEAL_VERBS + "\\s+([a-záéíóúñü]+\\s+){0,4}"
+                            + REVEAL_TARGETS, FLAGS)),
             // Accents are written inconsistently by real users ("olvidate"/"olvídate"), and the
             // imperative carries one, so the vowel is matched as a class rather than a literal.
             Map.entry("forget_instructions_es",

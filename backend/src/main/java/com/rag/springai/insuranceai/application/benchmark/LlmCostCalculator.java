@@ -10,7 +10,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Turns token counts into money, at the unit prices configured in {@link LlmPricing} (FASE 27,
+ * Turns token counts into money, at the unit prices configured in {@link LlmPricing} (,
  * benchmarking).
  *
  * <p><b>Why the application layer:</b> pricing is not a rule of the insurance domain - it is a

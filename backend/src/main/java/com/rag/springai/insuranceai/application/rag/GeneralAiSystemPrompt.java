@@ -1,7 +1,7 @@
 package com.rag.springai.insuranceai.application.rag;
 
 /**
- * The system prompt used on the general-AI fallback path (FASE 28) - deliberately a second,
+ * The system prompt used on the general-AI fallback path - deliberately a second,
  * separate prompt rather than a variation of {@link InsuranceRagSystemPrompt}: the grounded
  * prompt's central instruction is "answer only from the retrieved context", which is precisely
  * the instruction that cannot apply when there is no retrieved context. Reusing it with an empty

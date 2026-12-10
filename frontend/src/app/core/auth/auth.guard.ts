@@ -5,7 +5,7 @@ import { APP_SECTIONS, NO_ACCESS_PATH, sectionFor } from './app-sections';
 import { AuthService } from './auth.service';
 
 /**
- * FASE 18: UX-only gate - redirects an unauthenticated browser straight to Keycloak's login page
+ * UX-only gate - redirects an unauthenticated browser straight to Keycloak's login page
  * instead of rendering a route that would immediately fail every API call with 401. The backend/
  * gateway remain the real authorization boundary (brief: "El frontend solamente adapta UX");
  * removing this guard entirely would not open any capability the backend doesn't already protect.
@@ -17,14 +17,14 @@ export const authGuard: CanActivateFn = (_route, state) => {
     return true;
   }
 
-  // FASE 34 (F33-011): hand the requested URL to the authorization request so the user comes back
+  // hand the requested URL to the authorization request so the user comes back
   // to what they asked for instead of always landing on the assistant.
   authService.login(state.url);
   return false;
 };
 
 /**
- * FASE 34 (F33-005): the same UX reasoning applied one step further. {@link authGuard} let any
+ * the same UX reasoning applied one step further. {@link authGuard} let any
  * authenticated browser into any screen, so an auditor landed on the assistant, typed a question
  * and got an error - the UI invited them into something the backend was always going to refuse.
  * Sends them to the no-access screen instead, which names the role the screen needs.
@@ -43,7 +43,7 @@ export const sectionAccessGuard: CanActivateFn = (route) => {
 };
 
 /**
- * FASE 34 (F33-005): where `/` goes. Previously a static redirect to `/assistant`, which three of
+ * where `/` goes. Previously a static redirect to `/assistant`, which three of
  * the four roles cannot use. Resolves to the first screen this user's roles actually grant, in the
  * sidebar's own order, so each role lands somewhere it can work.
  */

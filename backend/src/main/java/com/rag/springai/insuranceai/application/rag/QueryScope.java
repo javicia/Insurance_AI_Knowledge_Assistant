@@ -1,9 +1,9 @@
 package com.rag.springai.insuranceai.application.rag;
 
 /**
- * What a question is <em>asking for</em>, decided before any evidence is weighed (FASE 32).
+ * What a question is <em>asking for</em>, decided before any evidence is weighed.
  *
- * <p><b>Why this exists.</b> FASE 30 and 31 measured the same thing twice, with two different
+ * <p><b>Why this exists.</b> and 31 measured the same thing twice, with two different
  * embedding models and two different thresholds: semantic similarity cannot separate a
  * documentary question from a request for private data or an operation. "Actualizad mi teléfono
  * de contacto en la póliza" scored the <em>highest similarity of every negative</em> (0,7174,

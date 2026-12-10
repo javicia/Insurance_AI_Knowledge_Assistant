@@ -39,7 +39,7 @@ export interface SourceReference {
 }
 
 /**
- * Where the answer's content came from (backend FASE 28, see AnswerMode.java). Replaces the
+ * Where the answer's content came from (backend , see AnswerMode.java). Replaces the
  * earlier `blocked` boolean, which could express only two of these four states and had to be
  * read together with `grounding.status` to mean anything.
  *

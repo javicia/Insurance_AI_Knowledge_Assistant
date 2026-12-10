@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The embedding identity rules (FASE 34, bloque E). One case per way a vector space can stop being
+ * The embedding identity rules. One case per way a vector space can stop being
  * the space it claims to be.
  */
 class EmbeddingIdentityTest {

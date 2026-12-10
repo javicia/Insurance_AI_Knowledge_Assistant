@@ -7,7 +7,7 @@ import com.rag.springai.insuranceai.domain.document.DocumentVersionId;
 /**
  * Outbound port for the document-ingestion event pipeline (brief section 33):
  * {@code insurance.document.uploaded}, {@code insurance.document.processed} and, since
- * FASE 5, {@code insurance.document.embedded}.
+ * , {@code insurance.document.embedded}.
  */
 public interface DocumentEventPublisher {
 

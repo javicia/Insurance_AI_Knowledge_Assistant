@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * Maps Keycloak realm roles ({@code realm_access.roles} claim) to the fine-grained authorities
- * {@code SecurityConfiguration}'s per-endpoint rules actually check (brief FASE 17: "Diseña
+ * {@code SecurityConfiguration}'s per-endpoint rules actually check (brief "Diseña
  * autorización por endpoint" - four roles, seven authorities, not a 1:1 mapping). This is the one
  * place that mapping is defined; the endpoint rules never reference a realm role directly, so a
  * future role reshuffle only ever touches {@link #ROLE_AUTHORITIES}.
@@ -37,7 +37,7 @@ public class JwtAuthoritiesConverter implements Converter<Jwt, Collection<Grante
     }
 
     /**
-     * Role -&gt; authority mapping (brief FASE 17 section 4's authority list): {@code AI_USER} is
+     * Role -&gt; authority mapping (brief section 4's authority list): {@code AI_USER} is
      * the employee-facing role (ask questions, upload documents) and also gets {@code
      * GOVERNANCE_READ} - AI Act Article 50 transparency means any user of the system should be
      * able to see what it is (purpose, risk classification, human oversight requirements), not

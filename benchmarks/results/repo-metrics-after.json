@@ -1,0 +1,85 @@
+{
+  "label": "after",
+  "measuredAt": "2026-12-09T17:07:33.428338+00:00",
+  "java": {
+    "main": {
+      "files": 270,
+      "types": 284,
+      "methods": 446,
+      "lines": 15353,
+      "blankLines": 1698,
+      "commentLines": 4762,
+      "codeLines": 8893
+    },
+    "test": {
+      "files": 112,
+      "types": 126,
+      "methods": 125,
+      "lines": 13281,
+      "blankLines": 2183,
+      "commentLines": 1796,
+      "codeLines": 9302
+    }
+  },
+  "typescript": {
+    "files": 89,
+    "specFiles": 26,
+    "lines": 4951
+  },
+  "markdown": {
+    "total": 51,
+    "underDocs": 49,
+    "adr": 16,
+    "atRoot": 1
+  },
+  "scripts": {
+    "python": 56,
+    "sql": 14,
+    "shell": 4
+  },
+  "docker": {
+    "composeFiles": 3,
+    "dockerfiles": 4
+  },
+  "historicalComments": {
+    "total": 225,
+    "byExtension": {
+      ".yml": 16,
+      ".java": 112,
+      ".yaml": 13,
+      ".sql": 23,
+      ".ts": 27,
+      ".scss": 1,
+      ".html": 10,
+      ".py": 19,
+      ".sh": 4
+    }
+  },
+  "runtime": {
+    "projectContainers": 10,
+    "names": [
+      "insurance-ai-backend",
+      "insurance-ai-frontend",
+      "insurance-ai-gateway",
+      "insurance-ai-jaeger",
+      "insurance-ai-kafka",
+      "insurance-ai-kafka-ui",
+      "insurance-ai-keycloak",
+      "insurance-ai-otel-collector",
+      "insurance-ai-postgres",
+      "insurance-ai-waf"
+    ],
+    "memory": {
+      "insurance-ai-backend": "432.8MiB / 1.5GiB",
+      "insurance-ai-frontend": "14.48MiB / 128MiB",
+      "insurance-ai-waf": "60MiB / 512MiB",
+      "insurance-ai-gateway": "291.7MiB / 768MiB",
+      "insurance-ai-kafka-ui": "440.1MiB / 15.51GiB",
+      "insurance-ai-otel-collector": "134.7MiB / 256MiB",
+      "insurance-ai-keycloak": "841.6MiB / 15.51GiB",
+      "insurance-ai-kafka": "1.246GiB / 15.51GiB",
+      "insurance-ai-jaeger": "234.4MiB / 256MiB",
+      "insurance-ai-postgres": "102.1MiB / 15.51GiB"
+    }
+  }
+}

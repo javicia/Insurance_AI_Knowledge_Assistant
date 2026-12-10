@@ -11,7 +11,7 @@ exist: a SIEM.
 A SIEM (Security Information and Event Management system - e.g. Splunk, Elastic Security,
 Microsoft Sentinel) ingests, correlates, alerts on, and retains security events from many
 sources. No such *product* is deployed, configured, or connected to in this PoC. What genuinely
-exists, verified end-to-end (see `FASE_25_REPORT.md` for the exact commands and captured
+exists, verified end-to-end (see el respaldo externo de documentación histórica for the exact commands and captured
 evidence), is everything up to that product:
 
 ```
@@ -184,7 +184,7 @@ the first place.
 
 Real end-to-end (through Docker, not just unit tests) evidence for items 1-3 also exists from the
 FASE 17/19-23 authorization-matrix and rate-limit verification runs (see
-`FASE_23_REPORT.md`) - real HTTP 401/403/429 responses were observed through
+el respaldo externo de documentación histórica) - real HTTP 401/403/429 responses were observed through
 WAF -> Gateway -> Backend, matching what the unit tests above assert about the events those same
 code paths raise.
 

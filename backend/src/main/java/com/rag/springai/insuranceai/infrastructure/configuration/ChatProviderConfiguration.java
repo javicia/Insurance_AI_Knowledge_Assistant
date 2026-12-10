@@ -12,7 +12,7 @@ import java.util.Objects;
 
 /**
  * Fails fast when the application's chat provider and Spring AI's own model-selection property
- * disagree (FASE 34, F33-001).
+ * disagree.
  *
  * <p>{@link EmbeddingProviderConfiguration} has guarded the embedding side since FASE 31. The chat
  * side had no equivalent, and that gap is what let F33-001 survive a deliberate fix: the compose
@@ -21,7 +21,7 @@ import java.util.Objects;
  * default. The container therefore autoconfigured the Ollama {@code ChatModel} and then served
  * every answer through {@code FakeLlmAdapter}, prefixed
  * {@code [FAKE PROVIDER - not a real LLM call]}. Nothing failed, nothing warned, and the
- * configuration read as if a real model were in use - which is precisely why the FASE 33 audit
+ * configuration read as if a real model were in use - which is precisely why the previous audit
  * concluded the deployment was not running what the repository contained.
  *
  * <p>The asymmetry with the embedding check is deliberate. A mismatched embedding provider
@@ -79,7 +79,7 @@ public class ChatProviderConfiguration {
 
         // An unset selector is NOT treated as a mismatch. Which ChatModel Spring AI autoconfigures
         // when the property is absent is the framework's decision, and this check must not be
-        // stricter than reality: in FASE 31 the equivalent embedding rule was, and it broke 31 test
+        // stricter than reality: in the equivalent embedding rule was, and it broke 31 test
         // contexts by forbidding a configuration that actually worked. If the selector is absent
         // and the wrong bean ends up injected, bean creation fails on its own with a clear message.
         if (actual.isEmpty()) {

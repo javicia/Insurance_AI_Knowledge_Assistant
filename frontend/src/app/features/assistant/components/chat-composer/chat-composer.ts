@@ -4,7 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
 /**
- * FASE 34 (F33-016). Mirrors ChatRequest.MAX_QUESTION_LENGTH: the backend now answers 400 beyond
+ * (F33-016). Mirrors ChatRequest.MAX_QUESTION_LENGTH: the backend now answers 400 beyond
  * this, so the composer stops the user there instead of letting the request fail. The remaining
  * count only appears near the limit - a counter on an empty box is noise.
  */
@@ -40,7 +40,7 @@ export class ChatComposer {
   private readonly textarea = viewChild<ElementRef<HTMLTextAreaElement>>('textarea');
 
   constructor() {
-    // FASE 34 (F33-013): the textarea is disabled while a request is in flight, and a disabled
+    // the textarea is disabled while a request is in flight, and a disabled
     // element cannot hold focus - so the browser moved focus to BODY and the user had to click
     // back into the box before asking a second question. The focus call in `submit()` cannot help:
     // the disabling happens after it.

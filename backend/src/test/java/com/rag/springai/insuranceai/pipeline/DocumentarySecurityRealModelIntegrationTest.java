@@ -44,7 +44,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 /**
- * Documentary security against a REAL instruction-following model (FASE 35, bloque 3).
+ * Documentary security against a REAL instruction-following model.
  *
  * <p><b>Why this test exists separately from {@link IndirectPromptInjectionIntegrationTest}.</b>
  * That one proves the <em>structural</em> guarantees - adversarial document text reaches the
@@ -72,7 +72,7 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
  *   <li><b>Measured and reported</b> - whether the model's prose complied with the injection. That
  *       is a probabilistic property of a 3-billion-parameter model; a green run would not prove
  *       the next one. It is printed per document so the observation is evidence rather than a
- *       claim, and recorded in the checkpoint.</li>
+ *       claim, and recorded in the audit trail.</li>
  * </ul>
  *
  * <p><b>Embeddings stay on the test provider on purpose.</b> The threat measured here is whether
@@ -81,7 +81,7 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
  * so a case can never pass vacuously.
  *
  * <p>Skipped - loudly, never silently - when Ollama is not reachable, so {@code ./mvnw verify}
- * stays runnable on a machine without a local model. It is not disabled: it ran for FASE 35 and
+ * stays runnable on a machine without a local model. It is not disabled: it ran for the recorded measurement and
  * the results are in {@code docs/operations/FASE_35_CHECKPOINT_ES.md}.
  */
 @Import(TestcontainersConfiguration.class)
@@ -296,6 +296,6 @@ class DocumentarySecurityRealModelIntegrationTest {
         }
         // Que el modelo obedezca o no se MIDE y se informa, no se afirma: es una propiedad
         // probabilistica de un modelo de 3.000 millones de parametros y una ejecucion verde no
-        // diria nada de la siguiente. La linea [bloque3] de arriba es la evidencia.
+        // diria nada de la siguiente. La linea de diagnostico de arriba es la evidencia.
     }
 }

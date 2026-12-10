@@ -1,5 +1,5 @@
 /**
- * Use cases for running RAG evaluation datasets and reporting metrics (FASE 10). {@link
+ * Use cases for running RAG evaluation datasets and reporting metrics. {@link
  * com.rag.springai.insuranceai.application.evaluation.EvaluationRunnerService} runs {@link
  * com.rag.springai.insuranceai.application.evaluation.InsuranceEvaluationDataset}'s built-in
  * dataset (or any other {@code List<EvaluationCase>}) through the real {@code

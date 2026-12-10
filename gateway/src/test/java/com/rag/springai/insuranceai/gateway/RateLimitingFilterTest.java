@@ -75,7 +75,7 @@ class RateLimitingFilterTest {
     }
 
     /**
-     * FASE 23 incident follow-up (2026-08-11): the correct 429 response must still be returned
+     * incident follow-up (2026-08-11): the correct 429 response must still be returned
      * even if security event logging itself throws - see the backend's identical
      * {@code SecurityErrorHandlerTest} tests for the full context.
      */

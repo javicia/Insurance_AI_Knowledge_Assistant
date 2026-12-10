@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The role -&gt; authority matrix this system enforces (brief FASE 17 section 4/5), tested in
+ * The role -&gt; authority matrix this system enforces (brief section 4/5), tested in
  * isolation from HTTP/Spring Security wiring - {@link SecurityAuthorizationIntegrationTest}
  * separately proves the {@link SecurityConfiguration} filter chain actually enforces whatever
  * authorities this converter produces.

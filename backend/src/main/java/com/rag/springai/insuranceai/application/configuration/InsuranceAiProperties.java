@@ -7,7 +7,7 @@ import java.util.Objects;
 /**
  * Typed binding for the {@code insurance-ai.*} configuration namespace (brief section 48).
  *
- * <p>Lives in {@code application}, not {@code infrastructure} (moved here in FASE 6): {@code
+ * <p>Lives in {@code application}, not {@code infrastructure} (moved here in ): {@code
  * AskInsuranceKnowledgeUseCase}/{@code HybridRetrievalService} need this record's {@code rag}
  * section directly, and {@code application} may not depend on {@code infrastructure}
  * ({@code ArchitectureTest.applicationMustNotDependOnAdaptersOrInfrastructure}/{@code
@@ -30,8 +30,8 @@ public record InsuranceAiProperties(Rag rag, Security security, Governance gover
     }
 
     /**
-     * FASE 6 (Advanced RAG) configuration surface for {@code AskInsuranceKnowledgeUseCase}'s
-     * hybrid retrieval pipeline. Replaces the FASE 5 flat {@code top-k}/{@code
+     * (Advanced RAG) configuration surface for {@code AskInsuranceKnowledgeUseCase}'s
+     * hybrid retrieval pipeline. Replaces the previous flat {@code top-k}/{@code
      * similarity-threshold} pair (previously injected field-by-field via {@code @Value}) with
      * the typed {@code @ConfigurationProperties} mechanism this record already provided but
      * that {@code AskInsuranceKnowledgeUseCase} did not yet consume - see brief section 43.
@@ -52,7 +52,7 @@ public record InsuranceAiProperties(Rag rag, Security security, Governance gover
         }
 
         /**
-         * The general-AI fallback (FASE 28) - answering from the model's own knowledge when the
+         * The general-AI fallback - answering from the model's own knowledge when the
          * documentation holds no sufficient evidence. Both flags default to {@code false}:
          * enabling the fallback sends questions to a third-party provider on a path that
          * produces answers with no documentary backing, which is a deployment decision about
@@ -79,7 +79,7 @@ public record InsuranceAiProperties(Rag rag, Security security, Governance gover
             }
         }
 
-        /** Vector similarity search (FASE 5's original, unchanged, production default 0.75). */
+        /** Vector similarity search. */
         public record Semantic(int topK, double similarityThreshold) {
             public Semantic {
                 if (topK <= 0) {
@@ -95,7 +95,7 @@ public record InsuranceAiProperties(Rag rag, Security security, Governance gover
         /**
          * PostgreSQL full-text search (BM25-style lexical retrieval). {@code minRank} is the
          * minimum {@code ts_rank_cd} a candidate must reach to count as lexical grounding
-         * evidence in {@code AskInsuranceKnowledgeUseCase#hasQualifyingCandidate} (FASE 14 audit
+         * evidence in {@code AskInsuranceKnowledgeUseCase#hasQualifyingCandidate} (audit
          * remediation, see {@code docs/adr/ADR-012-AUDIT-REMEDIATION.md}) - {@code
          * PostgresLexicalSearchAdapter}'s {@code @@} match operator alone only proves "at least
          * one query term matched somewhere", not "this is a meaningfully relevant match".
@@ -105,7 +105,7 @@ public record InsuranceAiProperties(Rag rag, Security security, Governance gover
          * its own corpus have been observed, since the scale of that score depends on term
          * frequency and document length and cannot be usefully guessed in the abstract.
          *
-         * <p><b>{@code minTermCoverage} (FASE 28)</b> is the fraction of the question's distinct
+         * <p><b>{@code minTermCoverage}</b> is the fraction of the question's distinct
          * lexemes a candidate must contain to count as lexical grounding evidence. It exists
          * because {@code minRank} turned out to be structurally incapable of doing that job once
          * the lexical branch was switched to Spanish OR-semantics
@@ -186,7 +186,7 @@ public record InsuranceAiProperties(Rag rag, Security security, Governance gover
         }
 
         /**
-         * FASE 17 (IAM). {@code issuer} is validated against the JWT's {@code iss} claim
+         * (IAM). {@code issuer} is validated against the JWT's {@code iss} claim
          * separately from where signing keys are fetched from ({@code spring.security
          * .oauth2.resourceserver.jwt.jwk-set-uri}) - the two are deliberately decoupled because
          * in this Docker Compose topology they are never the same URL: Keycloak issues tokens
@@ -211,10 +211,10 @@ public record InsuranceAiProperties(Rag rag, Security security, Governance gover
 
     /**
      * Which AI providers this deployment uses. {@code provider} selects the <b>chat</b> model;
-     * {@code embeddingProvider} selects the <b>embedding</b> model, independently (FASE 31).
+     * {@code embeddingProvider} selects the <b>embedding</b> model, independently.
      *
-     * <p><b>Why they are separate.</b> Until FASE 31 a single property chose both, because every
-     * provider happened to offer both and the two always matched. FASE 30 broke that assumption:
+     * <p><b>Why they are separate.</b> Until a single property chose both, because every
+     * provider happened to offer both and the two always matched. broke that assumption:
      * it measured that a local {@code bge-m3} embedding model beats everything else available for
      * this Spanish corpus (Recall@8 0,9020 vs 0,8431 lexical), while the chat model should stay
      * {@code FAKE} for deterministic tests and zero cost. That combination - local embeddings,
@@ -231,7 +231,7 @@ public record InsuranceAiProperties(Rag rag, Security security, Governance gover
      * names the local model (e.g. {@code bge-m3:latest}). It is part of the embedding's
      * <em>identity</em>, not a cosmetic label - see {@code EmbeddingIdentity}.
      *
-     * <p>{@code localOnly} (FASE 34) declares that this deployment must not reach a commercial
+     * <p>{@code localOnly} declares that this deployment must not reach a commercial
      * provider at all, and makes {@code LocalOnlyModeConfiguration} reject anything non-local at
      * startup. Ships {@code false} so no existing configuration changes meaning;
      * {@code docker-compose.yml} turns it on. It exists because an <em>absent</em> variable was the
@@ -270,7 +270,7 @@ public record InsuranceAiProperties(Rag rag, Security security, Governance gover
     }
 
     /**
-     * FASE 10 (AI Evaluation) quality gate: the minimum each {@code EvaluationMetrics} ratio
+     * (AI Evaluation) quality gate: the minimum each {@code EvaluationMetrics} ratio
      * must reach for {@code EvaluationRunnerService} to mark a run {@code PASSED} rather than
      * {@code FAILED} - the PoC's regression-detection mechanism (brief section 10's "thresholds,
      * regression detection"): a run whose retrieval/grounding quality has regressed below these
@@ -299,7 +299,7 @@ public record InsuranceAiProperties(Rag rag, Security security, Governance gover
         OPENAI,
         ANTHROPIC,
         /**
-         * A chat model served locally by Ollama (FASE 34). Added because the deployment had no
+         * A chat model served locally by Ollama. Added because the deployment had no
          * way to generate answers without a commercial API: the only non-paid option was
          * {@link #FAKE}, whose "answers" are a fixed stub prefixed
          * {@code [FAKE PROVIDER - not a real LLM call]} - which is what users were actually

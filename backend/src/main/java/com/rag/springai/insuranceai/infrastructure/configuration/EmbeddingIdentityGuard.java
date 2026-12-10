@@ -16,7 +16,7 @@ import java.util.Optional;
 
 /**
  * Refuses to start when the embedding identity that wrote the existing vectors is incompatible
- * with the one now running (FASE 34, bloque E).
+ * with the one now running.
  *
  * <p><b>The failure this prevents.</b> {@code bge-m3:latest} is a mutable tag. An
  * {@code ollama pull} can replace the weights behind it without changing the model name, the

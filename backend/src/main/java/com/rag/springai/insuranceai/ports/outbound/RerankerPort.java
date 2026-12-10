@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * Outbound port for reordering/re-scoring a fused candidate pool before final context selection
- * (brief FASE 6 section 10/12). A port rather than a plain application-layer class because it is
+ * (brief section 10/12). A port rather than a plain application-layer class because it is
  * explicitly designed to be swappable: the initial implementation ({@code RuleBasedReranker}) is
  * a deterministic PoC heuristic, never presented as ML-quality (section 11), but the interface
  * is shaped so a future {@code CrossEncoderReranker} adapter (a real external model call) can

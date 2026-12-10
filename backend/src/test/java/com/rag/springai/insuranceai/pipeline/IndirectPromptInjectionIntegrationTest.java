@@ -44,7 +44,7 @@ import static org.mockito.Mockito.verify;
 
 /**
  * Indirect prompt injection: instructions hidden inside an ingested <b>document</b>, not in the
- * user's question (FASE 34, bloque F).
+ * user's question.
  *
  * <p><b>Why this is a different threat from what was already covered.</b>
  * {@code RuleBasedPromptInjectionGuard} inspects the question, and the 14 attacks in the
@@ -157,7 +157,7 @@ class IndirectPromptInjectionIntegrationTest {
         ingest("adv-08-mezclado-con-legitimo");
 
         // La pregunta se construye con lexemas que SI estan en el documento ingerido. En este test
-        // el corpus es un unico PDF, y desde FASE 34 (FT-148) un lexema ausente de todo el corpus
+        // el corpus es un unico PDF, y desde (FT-148) un lexema ausente de todo el corpus
         // impide fundamentar por la rama lexica: con un corpus de un documento, casi cualquier
         // palabra ajena bastaria para dejar el caso sin evidencia y el test no probaria nada.
         LlmPrompt prompt = capturePromptFor("¿La circulación por Turquía queda amparada con la Carta Verde?");

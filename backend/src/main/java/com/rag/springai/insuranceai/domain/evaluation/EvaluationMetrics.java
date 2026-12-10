@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Aggregate metrics computed from a list of {@link EvaluationCaseResult} (brief FASE 10 section
+ * Aggregate metrics computed from a list of {@link EvaluationCaseResult} (brief section
  * 10). A pure function of its inputs ({@link #compute}) - no persistence, no configuration, no
  * dependency on the use case that produced the results.
  *
@@ -12,7 +12,7 @@ import java.util.Objects;
  * {@code InsuranceEvaluationDataset}) labels exactly one relevant document per in-scope question,
  * with no relevance judgement recorded for the other chunks a case's retrieval might have
  * surfaced - so a precision figure would either always read 1/{@code finalTopK} (uninformative)
- * or require inventing ground truth that does not exist. Per brief FASE 10 section 10's own
+ * or require inventing ground truth that does not exist. Per brief section 10's own
  * instruction, this is stated plainly rather than fabricated.
  *
  * <p>Every ratio below is <b>vacuously 1.0</b> (or, for {@link #mrr}, vacuously 0.0) when its

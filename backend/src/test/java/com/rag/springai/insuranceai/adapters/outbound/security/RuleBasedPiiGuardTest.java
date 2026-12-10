@@ -59,7 +59,7 @@ class RuleBasedPiiGuardTest {
         assertFalse(guard.scan("What does my policy cover for water damage?").detected());
     }
 
-    // --- FASE 24: CREDIT_CARD (Luhn-validated), API_KEY, JWT, CREDENTIAL ---
+    // --- CREDIT_CARD (Luhn-validated), API_KEY, JWT, CREDENTIAL ---
 
     @Test
     void detectsALuhnValidCreditCardNumber() {

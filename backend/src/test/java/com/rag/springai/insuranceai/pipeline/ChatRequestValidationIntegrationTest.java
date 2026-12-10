@@ -20,7 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * FASE 34 (F33-006, F33-016). The FASE 33 audit called {@code POST /api/chat} with an empty, a
+ * (F33-006, F33-016). The audit called {@code POST /api/chat} with an empty, a
  * whitespace-only and an absent question, and got {@code 500 INTERNAL_ERROR} for all three: the
  * only check was {@code AskInsuranceKnowledgeCommand}'s constructor guard, whose
  * {@code IllegalArgumentException} fell through to the generic handler. It also sent a 6.000

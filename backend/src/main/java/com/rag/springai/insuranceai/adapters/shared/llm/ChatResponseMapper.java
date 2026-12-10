@@ -1,7 +1,6 @@
 package com.rag.springai.insuranceai.adapters.shared.llm;
 
 import com.rag.springai.insuranceai.domain.rag.LlmCompletion;
-import org.springframework.ai.chat.metadata.ChatResponseMetadata;
 import org.springframework.ai.chat.metadata.EmptyUsage;
 import org.springframework.ai.chat.metadata.Usage;
 import org.springframework.ai.chat.model.ChatResponse;
@@ -13,7 +12,7 @@ import org.springframework.ai.chat.model.Generation;
  * usage the same way (the alternative - duplicating this null-handling twice - is exactly how
  * the two adapters would drift apart).
  *
- * <p><b>Why {@code ChatResponse} at all (FASE 27, benchmarking):</b> both adapters previously
+ * <p><b>Why {@code ChatResponse} at all:</b> both adapters previously
  * called {@code chatModel.call(SystemMessage, UserMessage)}, whose {@code String} return value
  * is a convenience wrapper that throws away the very {@code ChatResponse} the provider filled
  * in - including {@code getMetadata().getUsage()}, the only place real token counts ever exist.
@@ -58,8 +57,9 @@ public final class ChatResponseMapper {
     }
 
     private static Usage usageOf(ChatResponse chatResponse) {
-        ChatResponseMetadata metadata = chatResponse.getMetadata();
-        Usage usage = metadata != null ? metadata.getUsage() : null;
+        // getMetadata() is non-null by Spring AI's contract; the old null check could
+        // never be false and only suggested otherwise.
+        Usage usage = chatResponse.getMetadata().getUsage();
         return usage instanceof EmptyUsage ? null : usage;
     }
 }

@@ -8,7 +8,7 @@ import type { ChatMessage } from '../../models/chat-message.model';
 
 /**
  * Renders one turn of the conversation. Every non-grounded state (no-answer, blocked, error) has
- * its own professional visual treatment (brief FASE 15 section 13/14/25) - never a bare "I don't
+ * its own professional visual treatment (brief section 13/14/25) - never a bare "I don't
  * know" or a raw error message.
  */
 @Component({

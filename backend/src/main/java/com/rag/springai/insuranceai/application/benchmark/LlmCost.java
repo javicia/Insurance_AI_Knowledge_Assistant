@@ -6,7 +6,7 @@ import java.util.Objects;
 /**
  * A money amount broken down by what produced it, plus - crucially - {@link Basis}: whether it
  * was computed from tokens that were actually measured, or from an assumed per-request profile
- * multiplied out (FASE 27, benchmarking).
+ * multiplied out.
  *
  * <p>The two are numerically identical operations and would be indistinguishable once printed,
  * which is exactly why the distinction is a field of the result rather than a convention in the

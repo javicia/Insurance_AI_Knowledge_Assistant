@@ -14,9 +14,9 @@ import java.util.Objects;
 
 /**
  * Publishes which build and which models are actually serving requests, under
- * {@code /actuator/info} (FASE 34).
+ * {@code /actuator/info}.
  *
- * <p><b>Why this exists.</b> The FASE 33 functional audit could not tell whether the running
+ * <p><b>Why this exists.</b> The functional audit could not tell whether the running
  * container held the code the repository contained, and it was right to be suspicious: the
  * deployment was running {@code INSURANCE_AI_PROVIDER=fake} while the source tree had a fully
  * configured local stack, and separately the embedding provider had silently defaulted to OpenAI.

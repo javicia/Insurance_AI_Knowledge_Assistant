@@ -7,7 +7,7 @@ package com.rag.springai.insuranceai.domain.shared.exception;
  * ProcessDocumentVersionUseCase}), so the Kafka consumer acknowledges the message instead of
  * retrying it (see {@code docs/adr/ADR-004-DOCUMENT-PROCESSING-FAILURE-POLICY.md}) - and an LLM
  * provider rejecting a request outright (invalid credentials, malformed request, rate limit
- * exhausted - see {@code OpenAiLlmAdapter}/{@code AnthropicLlmAdapter}, FASE 11, {@code
+ * exhausted - see {@code OpenAiLlmAdapter}/{@code AnthropicLlmAdapter}, , {@code
  * docs/resilience/RESILIENCE.md}), which {@code GlobalExceptionHandler} maps to {@code 502 Bad
  * Gateway} rather than {@link TransientProcessingException}'s {@code 503}, since retrying later
  * would not help.

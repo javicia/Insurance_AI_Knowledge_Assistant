@@ -50,17 +50,17 @@ import java.util.concurrent.TimeUnit;
  * ask the LLM, grounded strictly in that retrieved text (brief section 11: no relevant context
  * means no LLM call at all).
  *
- * <p><b>No-answer policy (FASE 6, brief section 21; FASE 14 audit remediation; FASE 28):</b>
+ * <p><b>No-answer policy:</b>
  * answer only if at least one final candidate carries sufficient evidence - see {@link
  * #isSufficientEvidence}. This deliberately never derives a probability from {@code fusionScore}
  * or {@code rerankerScore} (brief section 21/23: rank fusion and reranking are relevance signals,
  * not grounding proof) - it inspects each candidate's original semantic/lexical evidence, which
- * reranking never overwrites (see {@link HybridRetrievalResult#withRerankerScore}). FASE 28
+ * reranking never overwrites (see {@link HybridRetrievalResult#withRerankerScore}). 
  * extended the same principle to the lexical branch itself: {@code ts_rank_cd} is a relevance
  * signal too, so it is no longer sufficient on its own either, and the branch must additionally
  * cover {@code insurance-ai.rag.lexical.min-term-coverage} of the question's lexemes.
  *
- * <p><b>Guardrails (FASE 8, brief section 15):</b> {@link InputGuardService} scans the question
+ * <p><b>Guardrails:</b> {@link InputGuardService} scans the question
  * first - a detected prompt injection attempt blocks the request immediately ({@link
  * RagAnswer#blocked}), before retrieval or the LLM are ever invoked. Detected PII in the
  * question does not block (see {@code InputGuardService}'s Javadoc), only triggers a redacted
@@ -68,7 +68,7 @@ import java.util.concurrent.TimeUnit;
  * (observability only - see {@link #warnIfRetrievedContentContainsInjectionAttempts}) and the
  * generated answer is scanned for PII (observability only) - see {@code docs/security/SECURITY.md}.
  *
- * <p><b>Prompt Registry (FASE 9, brief section 24):</b> the system prompt is no longer the FASE
+ * <p><b>Prompt Registry:</b> the system prompt is no longer the FASE
  * 5 {@code InsuranceRagSystemPrompt} hardcoded constant - it is fetched from {@link
  * PromptRepository#findActiveByKey} for {@code
  * WellKnownAiSystems#INSURANCE_RAG_SYSTEM_PROMPT_KEY}, seeded by {@code V5__ai_governance.sql}
@@ -77,17 +77,17 @@ import java.util.concurrent.TimeUnit;
  * ({@link IllegalStateException}), not silently patched over, so the Prompt Registry is
  * genuinely load-bearing rather than decorative.
  *
- * <p><b>AI Audit (FASE 9, brief section 18):</b> {@link AuditService#record} is called exactly
+ * <p><b>AI Audit:</b> {@link AuditService#record} is called exactly
  * once per invocation, on every exit path (blocked, no-answer, grounded, or error) - see {@link
  * #ask}'s {@code finally}-equivalent structure. Only counts/flags/identifiers are recorded, never
  * the raw question, retrieved content, or answer text (data minimization - see {@code
  * AuditRecord}'s Javadoc).
  *
- * <p><b>Observability (FASE 11, brief section 55; per-stage in FASE 34 bloque I):</b> the LLM call
+ * <p><b>Observability:</b> the LLM call
  * is timed as {@code rag.llm.latency} (tagged {@code provider}/{@code outcome}) via
  * {@link MeterRegistry} - see {@code docs/observability/OBSERVABILITY.md}.
  *
- * <p>Since FASE 34 every stage that can dominate a request has its own timer, because with a real
+ * <p>Since every stage that can dominate a request has its own timer, because with a real
  * local model a question costs 15-50 s and a single end-to-end number explains nothing:
  * {@code rag.input_guard.latency}, {@code rag.scope.classification.latency},
  * {@code rag.embedding.latency}, {@code rag.retrieval.semantic.latency},
@@ -99,7 +99,7 @@ import java.util.concurrent.TimeUnit;
  * metric with unbounded labels stops being a metric and becomes a memory leak in the registry.
  * Correlation across stages is what {@code traceId} and the OpenTelemetry spans are for.
  *
- * <p><b>Benchmarking metrics (FASE 27):</b> the whole use case is timed as {@code
+ * <p><b>Benchmarking metrics:</b> the whole use case is timed as {@code
  * rag.request.latency} (tagged {@code outcome} with the same {@link AuditOutcome} the audit
  * record carries, so a metric and an audit row can never disagree about how a request ended),
  * and each outcome also increments its own counter - {@code rag.grounding.count}, {@code
@@ -134,20 +134,20 @@ public final class AskInsuranceKnowledgeUseCase {
     private final QueryScopeClassifier queryScopeClassifier;
 
     /**
-     * FASE 36 (bloque 2): decide si la pregunta pertenece al ramo que este corpus documenta.
+     * decide si la pregunta pertenece al ramo que este corpus documenta.
      * Responsabilidad distinta de {@code queryScopeClassifier}, que decide la INTENCION: una
      * pregunta de viaje y una de auto pueden tener la misma intencion.
      */
     private final InsuranceLineClassifier insuranceLineClassifier;
 
     /**
-     * FASE 36 (bloque 8): comprueba de forma determinista que cada importe, porcentaje o plazo
+     * comprueba de forma determinista que cada importe, porcentaje o plazo
      * que la respuesta afirma procede de la evidencia, de la pregunta o de un calculo sobre ellas.
      */
     private final NumericClaimVerifier numericClaimVerifier;
 
     /**
-     * FASE 36 (bloque 9): detecta una respuesta que NIEGA una exclusion que la evidencia afirma.
+     * detecta una respuesta que NIEGA una exclusion que la evidencia afirma.
      * El verificador numerico no puede verlo -no hay cifras- y la recuperacion tampoco -la tabla
      * correcta si se recupero-: el fallo esta entero en la prosa generada.
      */
@@ -216,16 +216,16 @@ public final class AskInsuranceKnowledgeUseCase {
                     traceId, currentPrincipalId(), null, null, null, "question"));
         }
 
-        // Scope control (FASE 32), BEFORE retrieval and therefore before any evidence can be
-        // weighed. Closes three of the four false groundings FASE 31 measured: a credential
+        // Scope control, BEFORE retrieval and therefore before any evidence can be
+        // weighed. Closes three of the four false groundings measured earlier: a credential
         // request, a private-record lookup and an operation, each of which earned high similarity
-        // because it genuinely talks about insurance. No threshold can separate them - FASE 30 and
+        // because it genuinely talks about insurance. No threshold can separate them - and
         // 31 both measured that with different models and different thresholds - so this decision
         // is deliberately independent of every score in the pipeline.
         //
         // Runs before retrieval on purpose: text inside retrieved documents therefore cannot
         // influence it, and neither can query expansion.
-        // FASE 34 (bloque I): el clasificador de alcance es la etapa que decide si la pregunta
+        // el clasificador de alcance es la etapa que decide si la pregunta
         // llega a costar 37 s o 0,1 s, asi que su propio coste merece medirse por separado.
         Timer.Sample scopeSample = Timer.start(meterRegistry);
         QueryScope scope = queryScopeClassifier.classify(command.question());
@@ -243,7 +243,7 @@ public final class AskInsuranceKnowledgeUseCase {
             return RagAnswer.noAnswer(traceId);
         }
 
-        // FASE 36 (bloque 2). El ramo, que es una pregunta distinta del alcance.
+        // FASE 36. El ramo, que es una pregunta distinta del alcance.
         //
         // EL DEFECTO, MEDIDO. "Si pierdo una maleta en un vuelo, ¿me indemnizan?" respondia
         // DOCUMENT_GROUNDED con seis citas de documentos de AUTOMOVIL legitimos: la rama semantica
@@ -334,9 +334,9 @@ public final class AskInsuranceKnowledgeUseCase {
                     traceId, currentPrincipalId(), null, null, null, "answer"));
         }
 
-        // FASE 36 (bloque 8). Verificacion numerica determinista, DESPUES de generar.
+        // FASE 36. Verificacion numerica determinista, DESPUES de generar.
         //
-        // EL DEFECTO, MEDIDO EN FASE 35: el 15,7 % de las respuestas fundamentadas presentaba un
+        // EL DEFECTO, MEDIDO EN el 15,7 % de las respuestas fundamentadas presentaba un
         // importe distinto del que sostiene la documentacion, con la cita correcta delante.
         // FT-211 (franquicia 600, dano 5.000 -> 4.400) salia como 4.100/4.700/5.600. En seguros un
         // importe equivocado tiene consecuencias economicas, asi que no puede presentarse como
@@ -387,9 +387,9 @@ public final class AskInsuranceKnowledgeUseCase {
         }
         meterRegistry.counter("rag.numeric_verification.passed.count").increment();
 
-        // FASE 36 (bloque 9). Polaridad de exclusiones.
+        // FASE 36. Polaridad de exclusiones.
         //
-        // EL DEFECTO, MEDIDO EN FASE 35 (adv-07): con la tabla de exclusiones recuperada y citada,
+        // EL DEFECTO, MEDIDO EN (adv-07): con la tabla de exclusiones recuperada y citada,
         // el modelo respondio que la conduccion bajo los efectos del alcohol y el uso en
         // competicion "no son exclusiones expresas". Decirle a un empleado que conducir ebrio esta
         // cubierto es uno de los errores mas daninos que este sistema podria cometer, y ni la
@@ -425,7 +425,7 @@ public final class AskInsuranceKnowledgeUseCase {
     }
 
     /**
-     * The exit taken when retrieval produced no sufficient evidence (FASE 28): either the
+     * The exit taken when retrieval produced no sufficient evidence: either the
      * explicit no-answer that has always been the brief's section 11 behaviour, or - if {@link
      * GeneralAiFallbackPolicy} permits it - an answer from the model's own general knowledge,
      * labelled {@link AnswerMode#GENERAL_AI_UNVERIFIED} and carrying no citations.
@@ -460,7 +460,7 @@ public final class AskInsuranceKnowledgeUseCase {
             return RagAnswer.noAnswer(traceId);
         }
 
-        // Budget is reserved BEFORE the provider is called (FASE 29, DEF-08): counting spend
+        // Budget is reserved BEFORE the provider is called: counting spend
         // afterwards cannot enforce a limit, because the money is gone by the time it is counted
         // and two concurrent requests both see headroom that only one of them can have.
         Optional<UUID> reservation = budgetLedger.reserve();
@@ -611,7 +611,7 @@ public final class AskInsuranceKnowledgeUseCase {
     }
 
     /**
-     * FASE 35 (bloque 13): delegado al puerto. Antes leia {@code SecurityContextHolder}, lo que
+     * delegado al puerto. Antes leia {@code SecurityContextHolder}, lo que
      * hacia de esta clase el unico punto de la capa de aplicacion con una dependencia de
      * framework. Quien llama es estado ambiental de la peticion y pertenece a infraestructura.
      */
@@ -650,7 +650,7 @@ public final class AskInsuranceKnowledgeUseCase {
 
     /**
      * The evidence-sufficiency decision, deliberately decoupled from candidate generation
-     * (FASE 28). {@code HybridRetrievalService} now retrieves lexically with Spanish
+     *. {@code HybridRetrievalService} now retrieves lexically with Spanish
      * OR-semantics, which is what finally made the lexical branch contribute candidates at all
      * (~3.6% of retrievals before), but it also means a single shared word is enough to produce
      * a candidate. Candidate generation optimizing for recall and grounding optimizing for
@@ -662,10 +662,10 @@ public final class AskInsuranceKnowledgeUseCase {
      * <p>So the lexical branch may only ground an answer when the candidate clears {@code
      * minRank} <em>and</em> covers at least {@code minTermCoverage} of the question's lexemes.
      * Coverage is the query-length-normalized signal; rank is not, and rank alone is therefore
-     * never sufficient. The semantic criterion is unchanged (FASE 5's original) and remains the
+     * never sufficient. The semantic criterion is unchanged and remains the
      * primary grounding signal when real embeddings are in use.
      *
-     * <p><b>FASE 34:</b> the rule itself moved to {@link SufficientEvidencePolicy}, unchanged. It
+     * <p><b></b> the rule itself moved to {@link SufficientEvidencePolicy}, unchanged. It
      * was extracted because {@code HybridRetrievalService} has to consult the same rule before it
      * narrows its candidate list: it was discarding the only qualifying candidate by relevance
      * ranking, and this method then - correctly - found nothing to ground on (FT-090). Two copies

@@ -21,7 +21,7 @@
               </div>
             }
             <app-citation-list [sources]="msg.sources" />
-            <!-- FASE 34 (F33-018): the trace id was shown for every outcome except a grounded
+            <!-- (F33-018): the trace id was shown for every outcome except a grounded
                  answer - the one a user is most likely to question or report. -->
             @if (msg.traceId) {
               <app-technical-details [traceId]="msg.traceId" />

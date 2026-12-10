@@ -4,7 +4,7 @@ import com.rag.springai.insuranceai.domain.document.DocumentClassification;
 import com.rag.springai.insuranceai.domain.document.DocumentType;
 
 /**
- * Optional retrieval metadata filters on {@code POST /api/chat} (brief FASE 6 section 6/26).
+ * Optional retrieval metadata filters on {@code POST /api/chat} (brief section 6/26).
  * Every field is optional; enum fields deserialize the same way {@code DocumentController}'s
  * upload request params already do, so an invalid value produces the same clean 400 via {@code
  * GlobalExceptionHandler}. {@code documentId}/{@code documentVersionId} stay as raw strings here

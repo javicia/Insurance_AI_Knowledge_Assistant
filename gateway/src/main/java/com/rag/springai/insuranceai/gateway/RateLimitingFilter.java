@@ -43,7 +43,7 @@ public class RateLimitingFilter implements GlobalFilter, Ordered {
 
     private static final Logger log = LoggerFactory.getLogger(RateLimitingFilter.class);
 
-    /** Requests per minute, per authenticated user, per route family (brief FASE 20 example values). */
+    /** Requests per minute, per authenticated user, per route family (brief example values). */
     private enum RouteLimit {
         CHAT("/api/chat", 60),
         DOCUMENTS("/api/documents", 10),
@@ -93,7 +93,17 @@ public class RateLimitingFilter implements GlobalFilter, Ordered {
         // and crashing outright once a 429 response had already been committed once. Found via
         // RateLimitingFilterTest actually asserting per-request token counts, not by inspection.
         Mono<String> subjectMono = ReactiveSecurityContextHolder.getContext()
-                .map(org.springframework.security.core.context.SecurityContext::getAuthentication)
+                // mapNotNull, not map: an empty SecurityContext yields a null Authentication, and
+                // Reactor's map throws NullPointerException when the mapper returns null. That
+                // NPE would propagate instead of reaching the switchIfEmpty below, so the
+                // anonymous fallback documented there could never actually run - the request
+                // would fail rather than be rate-limited by address. mapNotNull turns the null
+                // into an empty signal, which is precisely what switchIfEmpty exists to catch.
+                // flatMap with an explicit Mono.justOrEmpty rather than mapNotNull: both express
+                // "a null Authentication means empty", but this form keeps the nullability inside
+                // a Mono factory where it is unambiguous, instead of relying on an operator whose
+                // @Nullable-annotated signature static analysis reads as a nullable return.
+                .flatMap(context -> Mono.justOrEmpty(context.getAuthentication()))
                 .map(this::subjectOf)
                 // No authenticated principal (should not normally happen - every /api/** route
                 // requires authentication, see GatewaySecurityConfiguration) - fall back to the

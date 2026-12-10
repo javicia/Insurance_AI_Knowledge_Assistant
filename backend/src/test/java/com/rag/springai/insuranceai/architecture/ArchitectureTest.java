@@ -21,7 +21,7 @@ import static com.tngtech.archunit.library.Architectures.layeredArchitecture;
  * counterpart of that ADR: if a rule here needs to be relaxed, the ADR must be updated first.
  *
  * <p>Several rules pass trivially today because {@code ports} and {@code adapters.outbound}
- * are still empty (FASE 1 only establishes the layering — see {@code PROJECT_DISCOVERY.md}).
+ * are still empty.
  * That is intentional: the gate is in place before any bounded-context logic is written, so
  * the first real class added to each package is already constrained.
  */
@@ -41,8 +41,8 @@ class ArchitectureTest {
     @Test
     @DisplayName("domain must not depend on Spring, persistence, messaging or serialization frameworks")
     void domainMustBeFrameworkFree() {
-        // FASE 14 audit remediation (ADR-012, finding ARCH-01): the original blocklist predates
-        // observability (FASE 11, io.micrometer) and raw JDBC (java.sql) as concerns this project
+        // audit remediation (ADR-012, finding ARCH-01): the original blocklist predates
+        // observability and raw JDBC (java.sql) as concerns this project
         // actually has - both are now explicit, not just implied by the domain layer never
         // having imported them so far.
         noClasses().that().resideInAPackage(BASE_PACKAGE + ".domain..")
@@ -71,7 +71,7 @@ class ArchitectureTest {
     }
 
     /**
-     * FASE 35 (bloque 13). The gap that let a real leak live for several phases.
+     * FASE 35. The gap that let a real leak live for several phases.
      *
      * <p>{@code domainMustBeFrameworkFree} covers only {@code domain..}, and
      * {@code applicationMustNotDependOnAdaptersOrInfrastructure} forbids only this project's own
@@ -138,9 +138,9 @@ class ArchitectureTest {
     @Test
     @DisplayName("outbound adapters must implement an outbound port")
     void outboundAdaptersMustImplementAnOutboundPort() {
-        // No outbound port or adapter exists yet in FASE 1 (see class Javadoc), so this rule
+        // No outbound port or adapter exists yet in (see class Javadoc), so this rule
         // is intentionally allowed to pass on zero classes today; it becomes load-bearing the
-        // moment the first outbound port/adapter pair is added (FASE 3+).
+        // moment the first outbound port/adapter pair is added.
         classes().that().resideInAPackage(BASE_PACKAGE + ".adapters.outbound..")
                 .and().areNotInterfaces()
                 .and().areTopLevelClasses()

@@ -28,11 +28,11 @@ export class EvaluationPage {
   protected readonly running = signal(false);
   protected readonly runs = signal<readonly EvaluationRunResponse[]>([]);
 
-  /** FASE 34 (F33-004): see AuditPage#loadError - a 403 was rendered as "No evaluation runs yet". */
+  /** (F33-004): see AuditPage#loadError - a 403 was rendered as "No evaluation runs yet". */
   protected readonly loadError = signal<ApiError | null>(null);
 
   /**
-   * FASE 34 (F33-004): pressing "Run evaluation" only did `this.running.set(false)` on failure, so
+   * pressing "Run evaluation" only did `this.running.set(false)` on failure, so
    * a refused or failed run looked exactly like one that completed and produced nothing.
    */
   protected readonly runError = signal<ApiError | null>(null);
@@ -40,7 +40,7 @@ export class EvaluationPage {
   protected readonly evaluationRunVariant = evaluationRunVariant;
 
   /**
-   * FASE 35 (bloque 7). F33-009 was only half fixed: the screen stopped claiming the built-in
+   * FASE 35. F33-009 was only half fixed: the screen stopped claiming the built-in
    * 106-case regression set was the system's quality, but it still had no way to show what the
    * quality actually IS. This is that measurement - the full 255-case dataset, run by the
    * benchmark harness against this deployment through the WAF.

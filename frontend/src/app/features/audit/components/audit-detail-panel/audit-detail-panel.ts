@@ -7,9 +7,9 @@ import { auditOutcomeVariant } from '../../utils/audit-status.util';
 import type { AuditRecordResponse } from '../../../../core/models/audit.model';
 
 /**
- * Full detail for one audit record (brief FASE 15 section 22) - every field shown is a real
+ * Full detail for one audit record (brief section 22) - every field shown is a real
  * `AuditRecordResponse` field; the backend never returns raw question/answer/chunk text (data
- * minimization, brief FASE 9), so none is shown here either.
+ * minimization, brief ), so none is shown here either.
  */
 @Component({
   selector: 'app-audit-detail-panel',

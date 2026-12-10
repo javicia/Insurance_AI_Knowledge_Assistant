@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Objects;
 
-/** Use cases for the Model Registry (brief FASE 9 section 10) - see {@code AiSystemRegistryService}'s Javadoc for why one cohesive service. */
+/** Use cases for the Model Registry (brief section 10) - see {@code AiSystemRegistryService}'s Javadoc for why one cohesive service. */
 @Service
 public class ModelRegistryService {
 

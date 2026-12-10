@@ -34,7 +34,7 @@ class GatewayApplicationTests {
     void everyExplicitRouteIsRegistered() {
         List<Route> routes = routeLocator.getRoutes().collectList().block();
         Set<String> ids = routes.stream().map(Route::getId).collect(Collectors.toSet());
-        // `health` was added in FASE 34 (F33-003): the health badge polled a path no edge route
+        // `health` was added in (F33-003): the health badge polled a path no edge route
         // matched, so it received the Angular index.html with HTTP 200 and read "AI System
         // Unavailable" permanently. Asserted exactly, not as a subset, so a route silently
         // disappearing still fails this test.

@@ -28,7 +28,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * FASE 27 (benchmarking): proves both real adapters actually carry the provider's reported token
+ * proves both real adapters actually carry the provider's reported token
  * counts out through the port - the whole reason they moved from {@code chatModel.call(Message,
  * Message)} (which returns a bare {@code String} and drops the metadata) to the {@code
  * ChatResponse}-returning overload.

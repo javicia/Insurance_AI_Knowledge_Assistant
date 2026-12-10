@@ -12,8 +12,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * {@code answerMode} is the structured discriminator a caller needs to tell the three
  * non-grounded states apart - no relevant evidence, blocked by the prompt-injection guardrail,
  * and answered from general AI knowledge - all of which otherwise produce an identical
- * {@code grounding.status == NOT_GROUNDED} (brief FASE 15 frontend integration, extended in
- * FASE 28).
+ * {@code grounding.status == NOT_GROUNDED} (brief frontend integration, extended in
+ * ).
  */
 class RagAnswerTest {
 

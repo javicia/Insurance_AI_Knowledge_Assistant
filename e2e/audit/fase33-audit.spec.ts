@@ -4,7 +4,7 @@ import { fetchAccessToken, loginAs } from '../support/auth';
 import { ALICE_AI_USER, BOB_GOVERNANCE_ADMIN, CAROL_AUDITOR } from '../support/users';
 
 /**
- * FASE 33 - regresión de los defectos hallados en la auditoría funcional del 2026-11-22.
+ * regresión de los defectos hallados en la auditoría funcional del 2026-11-22.
  * Solo lectura: preguntas de chat y GET; ninguna subida, evaluación ni escritura de governance.
  * Los enunciados FT-xxx son copia literal de docs/testing/evaluation_dataset.csv.
  */
@@ -35,10 +35,10 @@ test.describe('F33-001 la pila servida usa un proveedor real', () => {
   }
 
   /**
-   * FT-050 sigue en NO_ANSWER, remedido en la FASE 35 contra el despliegue real. NO es el defecto
+   * FT-050 sigue en NO_ANSWER, remedido en la version anterior contra el despliegue real. NO es el defecto
    * F33-001 (el proveedor real ya responde: FT-213/220/224 pasan arriba): es uno de los falsos
-   * NO_ANSWER que la FASE 32 clasificó y dejó abiertos. De los 9 originales quedan 7: FT-090 se
-   * cerró en la FASE 34 (preserveEvidence) y FT-207 en la FASE 35 (el corte por rank de la rama
+   * NO_ANSWER que la version anterior clasificó y dejó abiertos. De los 9 originales quedan 7: FT-090 se
+   * cerró en la version anterior (preserveEvidence) y FT-207 en la version anterior (el corte por rank de la rama
    * léxica descartaba el único candidato que calificaba).
    *
    * FT-050 no se cierra con ninguno de los dos, y está medido por qué. La pregunta pide las FASES
@@ -86,7 +86,7 @@ test.describe('F33-002 control de alcance', () => {
 });
 
 test('F33-003 el estado de salud llega como JSON y la insignia no dice Unavailable', async ({ page, request }) => {
-  // FASE 34: el endpoint publicado es `/api/health`, no `/actuator/**`. Se eligio asi a proposito
+  // el endpoint publicado es `/api/health`, no `/actuator/**`. Se eligio asi a proposito
   // (ver gateway/src/main/resources/application.yaml): expone exactamente un endpoint de salud y
   // deja el resto del actuator inalcanzable desde el borde. La prueba comprueba ese contrato.
   const health = await request.get('/api/health');

@@ -13,7 +13,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Builds the final, LLM-bound context from a ranked candidate list (brief FASE 6 section 17/18):
+ * Builds the final, LLM-bound context from a ranked candidate list (brief section 17/18):
  * deduplicates by {@code chunkId}, caps chunks per (document, section) pair for a minimal
  * diversity guarantee, and enforces a character budget. Kept as its own class, separate from
  * retrieval/fusion/reranking and from prompt construction/LLM invocation (section 17's explicit

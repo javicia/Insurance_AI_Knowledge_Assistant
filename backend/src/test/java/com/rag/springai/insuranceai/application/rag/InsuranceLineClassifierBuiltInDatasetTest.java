@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Runs {@link InsuranceLineClassifier} over the <em>built-in</em> evaluation dataset
- * (FASE 36, bloque 2).
+ *.
  *
  * <p><b>Why this exists, and what it caught.</b> There is already an equivalent guard for the
  * 255-case external dataset, and it passes: zero of its answerable cases are refused for their
@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>So {@code EvaluationIntegrationTest} started failing with a grounding rate of
  * {@code 0.9852941176470589} (67 of 68 in-scope cases) and no abstention in the logs. The cause
- * was not the verifiers added in bloques 8 and 9: it was this classifier correctly deciding that a
+ * was not the verifiers added alongside it and 9: it was this classifier correctly deciding that a
  * question from another line does not belong to a motor corpus - against a dataset whose
  * {@code GROUNDED} labels assume every line is in scope.
  *

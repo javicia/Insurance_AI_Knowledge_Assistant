@@ -14,7 +14,7 @@ import java.util.Objects;
 
 /**
  * Refuses to start a deployment that declares itself local-only but is configured to reach a
- * commercial provider (FASE 34).
+ * commercial provider.
  *
  * <p><b>Why this exists.</b> {@link EmbeddingProviderConfiguration} and
  * {@link ChatProviderConfiguration} check <em>internal consistency</em> - that this application's

@@ -22,7 +22,7 @@
     flex: 1 1 auto;
   }
 
-  // The card became an <a> in FASE 34 (F33-018); keep the card's own typography rather than
+  // The card became an <a> in (F33-018); keep the card's own typography rather than
   // inheriting the global link colour and underline.
   &,
   &:visited {

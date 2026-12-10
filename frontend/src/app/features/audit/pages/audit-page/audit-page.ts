@@ -37,7 +37,7 @@ export class AuditPage {
   protected readonly selected = signal<AuditRecordResponse | null>(null);
 
   /**
-   * FASE 34 (F33-004): the load used to end in `catchError(() => of([]))`, so a 403 rendered as
+   * the load used to end in `catchError(() => of([]))`, so a 403 rendered as
    * "No audit records yet" - the screen asserted the log was empty when it had never been allowed
    * to read it. An immutable audit log claiming to be empty is the most misleading thing this
    * application could say, so the failure is now kept and shown as what it is.

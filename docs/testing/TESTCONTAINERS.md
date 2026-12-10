@@ -152,4 +152,4 @@ without weakening what is actually being verified.
   `INSERT` into one of these tables directly (not just read the seed row), give the row a random/
   unique identifier per invocation rather than a fixed literal - a fixed name is only ever safe to
   insert once per reused container's lifetime (found exactly this way in
-  `SecurityAuthorizationIntegrationTest`, FASE 23 - see `FASE_23_REPORT.md` section 6.6).
+6).

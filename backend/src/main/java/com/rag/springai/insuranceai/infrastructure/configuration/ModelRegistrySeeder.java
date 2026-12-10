@@ -12,7 +12,7 @@ import java.util.Locale;
 import java.util.Objects;
 
 /**
- * Registers the actually-configured LLM provider in the Model Registry at startup (brief FASE 9
+ * Registers the actually-configured LLM provider in the Model Registry at startup (brief 
  * section 10). Not done in {@code V5__ai_governance.sql} because which provider is active
  * depends on {@code insurance-ai.ai.provider} - a migration-time value would be wrong for
  * whichever provider isn't currently selected.

@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * FASE 2 (Local Infrastructure) acceptance checks: proves PostgreSQL, pgvector, Flyway and
+ * (Local Infrastructure) acceptance checks: proves PostgreSQL, pgvector, Flyway and
  * Kafka are reachable and correctly wired, using the same Testcontainers-managed instances as
  * every other Spring context test. No business/domain code is exercised here.
  */

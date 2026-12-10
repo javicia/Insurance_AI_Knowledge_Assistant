@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 import java.util.Objects;
 
 /**
- * Per-million-token unit prices used by {@link LlmCostCalculator} (FASE 27, benchmarking),
+ * Per-million-token unit prices used by {@link LlmCostCalculator},
  * bound from the {@code insurance-ai.benchmark.pricing.*} namespace.
  *
  * <p><b>Why a separate {@code @ConfigurationProperties} record rather than another section of

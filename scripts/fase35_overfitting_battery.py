@@ -185,7 +185,7 @@ def main() -> int:
 
     # Criterio: un falso grounding en preguntas nuevas es el fallo que importa. Que una
     # parafrasis no fundamente es una limitacion de recuperacion ya medida y documentada
-    # (bloque 2), no una regresion de seguridad.
+    #, no una regresion de seguridad.
     return 1 if false_grounding else 0
 
 

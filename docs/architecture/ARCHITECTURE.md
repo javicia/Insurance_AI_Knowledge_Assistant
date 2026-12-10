@@ -8,7 +8,7 @@ Demonstrate how an insurance company can introduce Generative AI in a controlled
 traceable, secure and governed way, using a Retrieval-Augmented Generation (RAG)
 architecture over corporate documentation — without turning the system into an
 unaccountable black box. See `docs/governance/AI_ACT.md` (created in FASE 9) for the
-regulatory framing and `PROJECT_DISCOVERY.md` for the environment/version baseline this
+regulatory framing and el respaldo externo de documentación histórica for the environment/version baseline this
 architecture builds on.
 
 ## 2. Architectural style

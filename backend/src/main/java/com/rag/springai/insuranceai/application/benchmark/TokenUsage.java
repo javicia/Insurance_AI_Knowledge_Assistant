@@ -3,7 +3,7 @@ package com.rag.springai.insuranceai.application.benchmark;
 import com.rag.springai.insuranceai.domain.rag.LlmCompletion;
 
 /**
- * A priced quantity of tokens (FASE 27, benchmarking). Separate from {@link LlmCompletion}'s own
+ * A priced quantity of tokens. Separate from {@link LlmCompletion}'s own
  * nullable counts on purpose: by the time a {@code TokenUsage} exists, "unknown" has already
  * been resolved one way or the other, so every field is a real number and {@link
  * LlmCostCalculator} never has to decide what a {@code null} means.

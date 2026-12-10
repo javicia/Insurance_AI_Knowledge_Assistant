@@ -27,7 +27,7 @@ import java.time.Instant;
 
 /**
  * Minimal document upload/lookup API (brief section 39) - just enough to trigger and observe
- * the FASE 4 ingestion pipeline end to end. Returns the {@code Document} immediately after
+ * the previous ingestion pipeline end to end. Returns the {@code Document} immediately after
  * registration; processing (extraction/cleaning/chunking) happens asynchronously via
  * {@code insurance.document.uploaded}, so {@code GET /api/documents/{id}} is how a caller
  * observes the version's status moving from {@code UPLOADED} to {@code PROCESSED}.

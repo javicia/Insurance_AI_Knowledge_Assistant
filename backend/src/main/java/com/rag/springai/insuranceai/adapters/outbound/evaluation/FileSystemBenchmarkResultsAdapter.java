@@ -22,7 +22,7 @@ import java.util.stream.Stream;
 
 /**
  * Reads the newest {@code *-quality.json} written by {@code benchmarks/run_quality.py}
- * (FASE 35, bloque 7).
+ *.
  *
  * <p>The directory is mounted <b>read-only</b> into the container
  * ({@code ./benchmarks/results:/app/benchmark-results:ro}). The application cannot write there,

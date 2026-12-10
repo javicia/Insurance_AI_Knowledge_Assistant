@@ -17,12 +17,12 @@ spring:
         webflux:
           httpclient:
             connect-timeout: 5000
-            # FASE 34 (F33-001): 30s predates the real chat model. A local CPU model needs tens of
+            # 30s predates the real chat model. A local CPU model needs tens of
             # seconds per answer (cold load measured at 73.6s), and this is the middle hop of
             # WAF -> gateway -> backend: if it expires first the backend's work is discarded and
             # its own error handling never reaches the browser.
             #
-            # FASE 35 (bloque 6): was 180s, identical to both neighbours. Three equal timeouts do
+            # was 180s, identical to both neighbours. Three equal timeouts do
             # not order themselves - they race, and the hop whose clock started first (the WAF)
             # loses. The chain now decreases inward so the innermost hop is always the one that
             # gives up first: WAF 220s > gateway 200s > backend->Ollama 180s. Full rationale in
@@ -43,7 +43,7 @@ spring:
           # authenticated, syntactically valid ones) returned 404 with no error logged anywhere.
           # Caught by manually curling every route end-to-end through the real gateway container.
           routes:
-            # FASE 34 (F33-003). The frontend polled `/actuator/health`, which the WAF routes to
+            # (F33-003). The frontend polled `/actuator/health`, which the WAF routes to
             # `location /` - the Angular app - so it got `index.html` with HTTP 200 and the health
             # badge read "AI System Unavailable" permanently even with a healthy backend. There
             # was no gateway route to the backend's actuator at all.

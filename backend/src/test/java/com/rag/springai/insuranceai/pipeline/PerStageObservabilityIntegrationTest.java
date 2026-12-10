@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Per-stage observability (FASE 34, bloque I).
+ * Per-stage observability.
  *
  * <p><b>Why this exists.</b> With a real local model a question costs 15-50 s, and until this phase
  * the only timers were {@code rag.request.latency} and {@code rag.retrieval.latency} - two numbers

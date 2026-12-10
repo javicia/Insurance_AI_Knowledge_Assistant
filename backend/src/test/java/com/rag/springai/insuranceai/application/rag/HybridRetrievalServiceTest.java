@@ -286,7 +286,7 @@ class HybridRetrievalServiceTest {
         assertTrue(expandedQuery.startsWith("burst pipe damage"), "the original question must be preserved verbatim");
         assertTrue(expandedQuery.contains("broken") || expandedQuery.contains("ruptured"),
                 "expanded query must append synonym terms: " + expandedQuery);
-        // Since FASE 28 the terms are space-joined, not " OR "-joined: the lexical adapter
+        // Since the terms are space-joined, not " OR "-joined: the lexical adapter
         // tokenizes the whole string and OR-s every lexeme itself, so a literal "OR" would
         // survive Spanish tokenization as a searchable lexeme that matches nothing and dilutes
         // the term-coverage denominator grounding is measured against.
@@ -306,7 +306,7 @@ class HybridRetrievalServiceTest {
         assertEquals("burst pipe damage", queryCaptor.getValue());
     }
 
-    // --- FASE 34 (FT-090): la evidencia no puede perderse en un paso de estrechamiento ---
+    // --- (FT-090): la evidencia no puede perderse en un paso de estrechamiento ---
 
     /**
      * Reproduce FT-090 con su forma exacta, medida en el despliegue real: la fusion produjo 9

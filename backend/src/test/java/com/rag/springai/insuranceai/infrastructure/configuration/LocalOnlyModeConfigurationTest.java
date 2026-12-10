@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The local-only posture (FASE 34): a deployment that declares it will not call a paid API must
+ * The local-only posture: a deployment that declares it will not call a paid API must
  * refuse to start if it is configured to do so.
  *
  * <p>Tested as a pure function so every combination is covered. The combination that matters most

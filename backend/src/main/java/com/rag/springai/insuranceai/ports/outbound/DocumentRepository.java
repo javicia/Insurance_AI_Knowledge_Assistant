@@ -9,7 +9,7 @@ import java.util.Optional;
 /**
  * Outbound port for persisting and retrieving {@link Document} aggregates (brief section 27).
  * A pure domain/application abstraction: no Spring Data, JPA or SQL concept appears here.
- * Implemented by a PostgreSQL adapter starting FASE 4 - see
+ * Implemented by a PostgreSQL adapter starting see
  * {@code adapters.outbound.persistence}.
  */
 public interface DocumentRepository {

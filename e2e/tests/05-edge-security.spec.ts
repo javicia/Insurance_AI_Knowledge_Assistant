@@ -37,7 +37,7 @@ test.describe('Edge security (WAF + gateway)', () => {
   test('the CSP allows the OIDC issuer as a *prefix*, so the discovery document is reachable', async ({
     request,
   }) => {
-    // Regression test for a real FASE 26 incident: the issuer was listed without a trailing
+    // Regression test for a real incident: the issuer was listed without a trailing
     // slash, which in CSP matches that one exact URL and nothing beneath it - so the browser
     // blocked .well-known/openid-configuration and login could never start. A path-prefix source
     // expression must end in "/".

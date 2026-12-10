@@ -12,7 +12,7 @@ import java.nio.file.Files;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The {@code PromptSeedDataTest} equivalent for the general-AI fallback prompt (FASE 28):
+ * The {@code PromptSeedDataTest} equivalent for the general-AI fallback prompt:
  * {@code V9__general_ai_fallback_prompt.sql}'s seeded row must stay a faithful copy of {@link
  * GeneralAiSystemPrompt#TEXT}. The two are pure functions of each other ({@code Prompt} always
  * recomputes SHA-256 from content), so they cannot silently drift without this failing.

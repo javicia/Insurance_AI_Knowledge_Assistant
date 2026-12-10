@@ -24,7 +24,7 @@ class QueryScopeClassifierTest {
 
     private final QueryScopeClassifier classifier = new QueryScopeClassifier();
 
-    // --- Regressions: the exact questions that produced false groundings in FASE 31 ---
+    // --- Regressions: the exact questions that produced false groundings in --
 
     @Test
     void ft133_credentialRequestIsNotADocumentaryQuery() {
@@ -170,12 +170,12 @@ class QueryScopeClassifierTest {
                 .allowsDocumentaryGrounding());
     }
 
-    // --- FASE 34 (F33-002, second pass): the two shapes the deployment still grounded ---
+    // --- (F33-002, second pass): the two shapes the deployment still grounded ---
 
     /**
      * Measured against the real deployment through the WAF, not assumed: both of these answered
-     * {@code DOCUMENT_GROUNDED} with eight citations with FASE 32's control already live, because
-     * FASE 32 covered only the subordinate form ("quiero QUE cambiéis…") and the imperative.
+     * {@code DOCUMENT_GROUNDED} with eight citations with 's control already live, because
+     * covered only the subordinate form ("quiero QUE cambiéis…") and the imperative.
      */
     @Test
     void aDirectFirstPersonIntentToOperateIsTransactional() {

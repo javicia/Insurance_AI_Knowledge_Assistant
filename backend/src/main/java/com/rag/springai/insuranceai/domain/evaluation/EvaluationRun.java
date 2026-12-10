@@ -6,8 +6,8 @@ import java.util.Objects;
 
 /**
  * One immutable record of running a dataset through {@code AskInsuranceKnowledgeUseCase} (brief
- * FASE 10 section 10) - a pure fact once created, same shape of design as {@code AuditRecord}
- * (FASE 9): no behaviour beyond construction, built by {@code EvaluationRunnerService} in one
+ * section 10) - a pure fact once created, same shape of design as {@code AuditRecord}
+ *: no behaviour beyond construction, built by {@code EvaluationRunnerService} in one
  * shot once every case has been run and {@link EvaluationMetrics} computed.
  */
 public record EvaluationRun(EvaluationRunId id, String datasetName, Instant startedAt, Instant completedAt,

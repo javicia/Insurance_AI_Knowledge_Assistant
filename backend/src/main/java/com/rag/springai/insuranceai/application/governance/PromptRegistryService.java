@@ -12,7 +12,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Use cases for the Prompt Registry (brief FASE 9 section 10/24) - see {@code
+ * Use cases for the Prompt Registry (brief section 10/24) - see {@code
  * AiSystemRegistryService}'s Javadoc for why one cohesive service.
  *
  * <p>{@link #activate} enforces "at most one {@code ACTIVE} prompt per key" - a cross-aggregate

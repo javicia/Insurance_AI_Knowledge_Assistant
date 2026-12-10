@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Regression test for the FASE 25 incident this filter fixes: without it, the gateway's outbound
+ * Regression test for the previous incident this filter fixes: without it, the gateway's outbound
  * proxy call carried no W3C {@code traceparent} header at all, so the backend always started a
  * brand-new, disconnected trace instead of continuing the gateway's - see the filter's own Javadoc
  * (which documents all three real bugs found) and {@code docs/observability/DISTRIBUTED_TRACING.md}

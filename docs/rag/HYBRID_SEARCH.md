@@ -4,7 +4,7 @@
 > `english` text search configuration or `websearch_to_tsquery`'s AND-semantics, and lexical
 > grounding now additionally requires term coverage, not just `ts_rank_cd >= min-rank`. The
 > pipeline diagram below is also outdated in one detail: the lexical query is no longer joined
-> with a literal `" OR "`. Read **`docs/rag/AUDITORIA_RAG_ES.md`** for the current behaviour,
+> with a literal `" OR "`. Read **el respaldo externo de documentación histórica** for the current behaviour,
 > the measurements behind it, and why rank alone cannot gate grounding.
 
 Status: living document. Builds on `docs/rag/RAG_DESIGN.md` (Basic RAG, FASE 5) - read that
@@ -157,7 +157,7 @@ why the reranker specifically must never be mistaken for proof of grounding.
 The value was previously an uncalibrated `0.0` placeholder, explicitly flagged as "must be raised
 once real `ts_rank_cd` distributions have been observed". FASE 26 observed them, with the exact
 production ranking expression, against the real ingested corpus in the running database
-(`calibrate_lexical_min_rank.sql`), over two disjoint question sets:
+(`scripts/calibrate_lexical_min_rank.sql`), over two disjoint question sets:
 
 | Question set | n | Matching chunks | `ts_rank_cd` |
 |---|---|---|---|

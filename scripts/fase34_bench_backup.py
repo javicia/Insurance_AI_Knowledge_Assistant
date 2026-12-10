@@ -30,7 +30,7 @@ REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "backups" / "fase34-bench"
 
 MAIN = dict(container="insurance-ai-postgres", user="insurance_ai", db="insurance_ai")
-# Base AISLADA para probar la restauracion. Es la de la FASE 30, en su propio volumen y su propio
+# Base AISLADA para probar la restauracion. Es la de la version anterior, en su propio volumen y su propio
 # proyecto compose: restaurar ahi no puede afectar a la base principal.
 ISOLATED = dict(container="fase30-eval-postgres", user="fase30_eval", db="fase30_eval")
 

@@ -3,7 +3,7 @@ import { defineConfig } from '@playwright/test';
 import baseConfig from './playwright.config';
 
 /**
- * FASE 36: the existing system suite, run in REAL Google Chrome instead of Playwright's bundled
+ * the existing system suite, run in REAL Google Chrome instead of Playwright's bundled
  * Chromium.
  *
  * Why a separate config rather than editing the base one: `playwright.config.ts` deliberately
@@ -20,8 +20,7 @@ import baseConfig from './playwright.config';
  * diverge between Chromium and shipped Chrome.
  *
  * The timeout is raised from 90 s to 240 s, and that is measured, not padded: one real question
- * through WAF -> gateway -> backend -> Ollama took 56,7 s on this host after the FASE 36
- * inference tuning (llama3.2:3b, 7,6 tokens/s on CPU, no GPU offload), and the assistant spec
+ * through WAF -> gateway -> backend -> Ollama took 56,7 s on this host after the previous  * inference tuning (llama3.2:3b, 7,6 tokens/s on CPU, no GPU offload), and the assistant spec
  * asks several. 240 s keeps the suite inside the 220 s WAF budget per request while leaving room
  * for a spec that asks more than one question.
  *

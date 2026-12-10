@@ -39,7 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * End-to-end GenAI security guardrail test (brief FASE 8 section 22/23/48) against real
+ * End-to-end GenAI security guardrail test (brief section 22/23/48) against real
  * Testcontainers-provided PostgreSQL and Kafka - shares the same {@code @ActiveProfiles("test")}
  * configuration as every other integration test class (see {@code docs/testing/TESTCONTAINERS.md}).
  */

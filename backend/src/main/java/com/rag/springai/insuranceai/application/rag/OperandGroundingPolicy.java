@@ -16,7 +16,7 @@ import java.util.Set;
 
 /**
  * Decides which value a role takes when the question and the contract disagree
- * (FASE 36, bloque O2).
+ *.
  *
  * <p><b>The measured defect.</b> Asked for the indemnity with a deductible of 600 € and assessed
  * damage of 5.000 €, the assistant answered 4.700 € - which is 5.000 minus the <em>contract's</em>

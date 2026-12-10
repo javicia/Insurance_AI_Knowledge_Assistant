@@ -3,7 +3,7 @@ package com.rag.springai.insuranceai.ports.outbound;
 import com.rag.springai.insuranceai.domain.security.SecurityEvent;
 
 /**
- * Emits a {@link SecurityEvent} to wherever security events are collected (FASE 23). The
+ * Emits a {@link SecurityEvent} to wherever security events are collected. The
  * application layer depends only on this port, never on the concrete sink (structured JSON
  * logger today - see {@code infrastructure.security.SecurityEventLogger}), matching every other
  * outbound port in this codebase (ADR-001).
@@ -14,7 +14,7 @@ public interface SecurityEventPort {
 
     /**
      * Who is making the current request, or {@code null} when nobody is authenticated
-     * (FASE 35, bloque 13).
+     *.
      *
      * <p><b>Why this lives on the port.</b> The application layer has to stamp security events
      * with a principal, but "who is calling" is ambient request state owned by the security

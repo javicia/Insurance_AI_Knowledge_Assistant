@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** FASE 27: token usage is optional, and "absent" is never silently turned into "zero". */
+/** token usage is optional, and "absent" is never silently turned into "zero". */
 class LlmCompletionTest {
 
     @Test

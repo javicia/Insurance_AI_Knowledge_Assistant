@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * {@link GeneralAiBudgetLedger} is the control that lets the general-AI fallback be pointed at a
- * paid provider at all (FASE 29, closing FASE 28's DEF-08), so its limits are tested as hard
+ * paid provider at all, so its limits are tested as hard
  * guarantees - including the two cases a naive implementation gets wrong: concurrent admission,
  * and a provider that reports no token usage.
  */

@@ -39,7 +39,7 @@ export interface EvaluationRunResponse {
 }
 
 /**
- * FASE 35 (bloque 7). The authoritative measurement over the full 255-case Spanish dataset,
+ * FASE 35. The authoritative measurement over the full 255-case Spanish dataset,
  * served read-only by `GET /api/evaluation/benchmark/latest`.
  *
  * Separate from `EvaluationRunResponse` on purpose: that one is a run this application executed

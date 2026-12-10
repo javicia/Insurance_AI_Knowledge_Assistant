@@ -49,7 +49,7 @@ class FakeEmbeddingModelAdapterTest {
         assertEquals("fake", descriptor.provider());
     }
 
-    // --- FASE 29: Spanish tokenization regression tests ---
+    // --- Spanish tokenization regression tests ---
 
     @Test
     void wordsEndingInIonDoNotAllCollapseIntoOneSharedToken() {

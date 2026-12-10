@@ -24,10 +24,10 @@ import java.util.List;
  * Anthropic never touches {@code AskInsuranceKnowledgeUseCase}.
  *
  * <p>Failure classification: see {@code OpenAiLlmAdapter}'s Javadoc - identical reasoning
- * (including the FASE 14 429/408-as-transient refinement via {@link LlmFailureClassifier}), same
- * Spring AI auto-configured retry (FASE 11, {@code docs/resilience/RESILIENCE.md}).
+ * (including the previous 429/408-as-transient refinement via {@link LlmFailureClassifier}), same
+ * Spring AI auto-configured retry.
  *
- * <p>Token usage (FASE 27, benchmarking): also identical - the {@code ChatResponse}-returning
+ * <p>Token usage: also identical - the {@code ChatResponse}-returning
  * overload is used so {@link ChatResponseMapper} can read the provider's own token counts,
  * which the {@code String} overload discards.
  */

@@ -3,7 +3,7 @@ package com.rag.springai.insuranceai.domain.aisystem;
 import java.util.Objects;
 
 /**
- * Explicit statement of when a human must be involved (brief FASE 9 section 10): this system
+ * Explicit statement of when a human must be involved (brief section 10): this system
  * never decides anything about a person on its own (brief section 12) - it informs, a human
  * always decides on any claim/coverage/eligibility outcome.
  */

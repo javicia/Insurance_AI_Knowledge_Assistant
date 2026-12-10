@@ -1,5 +1,5 @@
 /**
- * Cost accounting for benchmark runs (FASE 27). {@link
+ * Cost accounting for benchmark runs. {@link
  * com.rag.springai.insuranceai.application.benchmark.LlmCostCalculator} prices {@link
  * com.rag.springai.insuranceai.application.benchmark.TokenUsage} at the configurable unit rates
  * in {@link com.rag.springai.insuranceai.application.benchmark.LlmPricing}, always labelling the

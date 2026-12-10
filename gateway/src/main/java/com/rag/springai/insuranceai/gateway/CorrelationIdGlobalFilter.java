@@ -18,12 +18,12 @@ import reactor.core.publisher.Mono;
  *
  * <p><b>This is request correlation, not distributed tracing</b>: a single opaque ID threaded
  * through a custom header ({@value #TRACE_ID_HEADER}) and SLF4J's MDC key {@code correlationId},
- * not W3C {@code traceparent}/spans/OpenTelemetry. FASE 25 added a real, separate OpenTelemetry
+ * not W3C {@code traceparent}/spans/OpenTelemetry. added a real, separate OpenTelemetry
  * pipeline (SDK, OTel Collector, Jaeger - see {@code docs/observability/DISTRIBUTED_TRACING.md})
  * with its own {@code trace_id}/{@code span_id} MDC keys - the two identifier systems exist
  * deliberately side by side (see that document section 4 for exactly why they are not merged into
  * one), not one superseding the other. This filter and its {@code X-Trace-Id} header are
- * unaffected by FASE 25 and remain the business-facing correlation id returned to API clients
+ * unaffected by and remain the business-facing correlation id returned to API clients
  * (see the chat response's own {@code traceId} field).
  */
 @Component

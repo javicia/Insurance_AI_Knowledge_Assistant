@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * REST shape of {@link BenchmarkRunSummary} (FASE 35, bloque 7). A dedicated response record
+ * REST shape of {@link BenchmarkRunSummary}. A dedicated response record
  * rather than serializing the domain type, for the same reason as every other controller in this
  * project: the wire contract must not move whenever a domain record gains a field.
  *

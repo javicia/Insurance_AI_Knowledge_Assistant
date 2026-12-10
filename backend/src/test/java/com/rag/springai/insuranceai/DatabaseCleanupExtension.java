@@ -19,14 +19,14 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
  * statements: one statement, correct regardless of foreign-key direction, safe to run even for
  * test classes that do not write to every table.
  *
- * <p><b>Deliberately excludes</b> the FASE 9 governance tables ({@code ai_systems}, {@code
+ * <p><b>Deliberately excludes</b> the previous governance tables ({@code ai_systems}, {@code
  * ai_models}, {@code prompts}, {@code risk_assessments}, {@code ai_audit_records}): {@code
  * ai_systems}/{@code prompts} hold {@code V5__ai_governance.sql}'s seed data (the one AI system
  * and its ACTIVE prompt) that {@code AskInsuranceKnowledgeUseCase} genuinely depends on for
  * every grounded-answer request across the whole suite - truncating them would break every
  * other real-Postgres RAG integration test, not just isolate this one. {@code ai_audit_records}
  * is append-only log data looked up by a fresh random {@code traceId} per test, so it has no
- * collision risk and is left to accumulate, matching how a real audit trail behaves. FASE 10's
+ * collision risk and is left to accumulate, matching how a real audit trail behaves. 's
  * {@code evaluation_runs}/{@code evaluation_case_results} are excluded for the same reason as
  * {@code ai_audit_records}: append-only, looked up by a freshly generated {@code EvaluationRunId}
  * per run, no cross-test collision risk.

@@ -1,0 +1,57 @@
+# SonarQube for local code analysis. DELIBERATELY NOT PART OF THE APPLICATION DEPLOYMENT.
+#
+# Separate file and separate Compose project (`insurance-ai-quality`) so it can never be started
+# by `docker compose up` on the main stack and never appears in the permanent runtime. Analysis
+# is a development activity; shipping a code-quality server alongside an insurance assistant
+# would be both pointless and an extra attack surface.
+#
+#   start   : docker compose -p insurance-ai-quality -f docker-compose.sonarqube.yml up -d
+#   stop    : docker compose -p insurance-ai-quality -f docker-compose.sonarqube.yml down
+#
+# Note `down` WITHOUT `-v`: the named volumes below keep the analysis history between runs, so a
+# second analysis can report "new code" against the first. Deleting them loses that baseline.
+#
+# Memory: SonarQube embeds Elasticsearch and wants ~2,5 GB. This host has 32 GB but only ~3-5 GB
+# free, so nothing heavy must run at the same time - no RAG benchmark, no Playwright, no Vitest.
+
+services:
+  sonarqube:
+    # Community Build, pinned. `latest` would silently change the rule set between runs and make
+    # two analyses incomparable, which defeats the purpose of a baseline.
+    image: sonarqube:25.1.0.102122-community
+    container_name: insurance-ai-sonarqube
+    # No restart policy on purpose: this must not come back after a host reboot.
+    restart: "no"
+    environment:
+      # The embedded H2 database is fine for a single-developer local analysis and avoids
+      # standing up a second PostgreSQL. It is explicitly unsupported for shared instances.
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+      # Keeps Elasticsearch inside a predictable footprint on a host shared with Ollama.
+      SONAR_WEB_JAVAOPTS: "-Xmx768m -Xms128m"
+      SONAR_CE_JAVAOPTS: "-Xmx1g -Xms128m"
+      SONAR_SEARCH_JAVAOPTS: "-Xmx1g -Xms512m"
+    ports:
+      # Bound to loopback only. The analysis contains the full source code, so it must not be
+      # reachable from the network.
+      - "127.0.0.1:9000:9000"
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_extensions:/opt/sonarqube/extensions
+      - sonarqube_logs:/opt/sonarqube/logs
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    healthcheck:
+      # Asks SonarQube whether it is actually ready to accept an analysis, not merely whether the
+      # port is open: it serves HTTP for several minutes while Elasticsearch still starts.
+      test: ["CMD-SHELL", "wget -qO- http://localhost:9000/api/system/status | grep -q '\"status\":\"UP\"'"]
+      interval: 15s
+      timeout: 10s
+      retries: 40
+      start_period: 120s
+
+volumes:
+  sonarqube_data:
+  sonarqube_extensions:
+  sonarqube_logs:

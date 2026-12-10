@@ -38,7 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * End-to-end Advanced RAG test (brief FASE 6 section 21, evolving the FASE 5 Basic RAG test)
+ * End-to-end Advanced RAG test (brief section 21, evolving the previous Basic RAG test)
  * against real Testcontainers-provided PostgreSQL and Kafka, using {@code
  * insurance-ai.ai.provider: fake} (deterministic, offline embedding and LLM adapters, brief
  * section 16/17/18: proves the pipeline mechanics, not a real OpenAI or Anthropic call) and a
@@ -52,10 +52,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>The fake embedding model is a crude word-overlap heuristic (brief section 17/18), not a
  * real semantic embedding: even a clearly on-topic passage/question pair only reaches ~0.60
  * cosine similarity under it - production's {@code similarity-threshold: 0.75} (untouched, see
- * {@code application.yaml}) would reject that pair on the semantic branch alone. FASE 6 adds a
+ * {@code application.yaml}) would reject that pair on the semantic branch alone. adds a
  * second, independent grounding path (a genuine PostgreSQL full-text match - see {@code
  * AskInsuranceKnowledgeUseCase}'s no-answer policy), so the lowered test threshold is now a
- * belt-and-braces measure rather than the sole reason these tests pass. See the FASE 5 report
+ * belt-and-braces measure rather than the sole reason these tests pass. See the previous report
  * for a separate, honest statement of what manual validation against real providers did or did
  * not cover.
  */

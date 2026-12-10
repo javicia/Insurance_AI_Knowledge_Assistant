@@ -3,7 +3,7 @@ package com.rag.springai.insuranceai.domain.rag;
 import java.util.Objects;
 
 /**
- * Internal record of how many candidates survived each Advanced RAG pipeline stage (brief FASE 6
+ * Internal record of how many candidates survived each Advanced RAG pipeline stage (brief 
  * section 25) - semantic/lexical retrieval, RRF fusion, reranking, final context selection.
  * Logged at each request (brief section 42), not exposed over {@code POST /api/chat} by default;
  * kept as an explicit type precisely so a future AI Audit/Evaluation persistence step (FASE 9/10)

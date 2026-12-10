@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Unit test for the embedding-model health contributor (FASE 35, bloque 6).
+ * Unit test for the embedding-model health contributor.
  *
  * <p>Against a real local HTTP server rather than a mocked {@code HttpClient}: the behaviour under
  * test is "what does this report when the model server is absent, broken, or missing the model",

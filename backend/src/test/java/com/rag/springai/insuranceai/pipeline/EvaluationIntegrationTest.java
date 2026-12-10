@@ -41,7 +41,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * End-to-end AI Evaluation test (brief FASE 10 section 10) against real Testcontainers-provided
+ * End-to-end AI Evaluation test (brief section 10) against real Testcontainers-provided
  * PostgreSQL: ingests the 34-document corpus {@code InsuranceEvaluationDataset}'s in-scope cases
  * expect, then runs the built-in 106-case dataset through the real {@code
  * AskInsuranceKnowledgeUseCase} - proving the evaluation runner measures the actual pipeline, not

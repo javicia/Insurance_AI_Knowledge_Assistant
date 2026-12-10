@@ -7,7 +7,7 @@ import java.time.Instant;
 import java.util.Objects;
 
 /**
- * One immutable record of a single {@code POST /api/chat} execution (brief FASE 9 section 10/18)
+ * One immutable record of a single {@code POST /api/chat} execution (brief section 10/18)
  * - an aggregate root, but a pure fact once created (no behaviour beyond construction), created
  * by {@code RecordAuditUseCase} at the end of {@code AskInsuranceKnowledgeUseCase.ask}.
  *
@@ -20,7 +20,7 @@ import java.util.Objects;
  * <p>Per-chunk semantic/lexical/fusion/reranker scores (brief section 18's full list) are
  * intentionally summarized as counts here, not stored individually - a documented PoC
  * simplification (see {@code docs/audit/AI_AUDIT.md} limitations) rather than a full evaluation-
- * grade trace, which is FASE 10's job.
+ * grade trace, which is 's job.
  */
 public record AuditRecord(AuditRecordId id, String traceId, Instant timestamp, AiSystemId aiSystemId,
         String provider, String promptKey, Integer promptVersion, RetrievalOutcome retrievalOutcome,

@@ -6,7 +6,7 @@ import com.rag.springai.insuranceai.domain.rag.RetrievalFilter;
 import java.util.List;
 
 /**
- * Outbound port for lexical (keyword/BM25-style) retrieval (brief FASE 6 section 1/3) -
+ * Outbound port for lexical (keyword/BM25-style) retrieval (brief section 1/3) -
  * {@code VectorSearchPort}'s counterpart for full-text rather than semantic matching.
  * Implemented by {@code PostgresLexicalSearchAdapter} against {@code vector_store}'s generated
  * {@code tsvector} column ({@code V4__hybrid_search.sql}), never referenced from {@code domain}

@@ -32,11 +32,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Logical isolation of test-fixture documents from functional retrieval (FASE 36, bloque 3).
+ * Logical isolation of test-fixture documents from functional retrieval.
  *
  * <p><b>The defect this closes.</b> Eleven of the 37 documents in the main corpus arrived from E2E
  * and earlier-phase test runs, and they competed in the ranking against the 26 curated ones. In
- * the FASE 35 anti-overfitting battery the question <em>"¿Me cubre el seguro la rotura de una
+ * the previous anti-overfitting battery the question <em>"¿Me cubre el seguro la rotura de una
  * tubería en el baño de casa?"</em> answered {@code DOCUMENT_GROUNDED} citing
  * {@code Home Premium Policy}, a HOME insurance fixture. The functional corpus is motor
  * insurance.

@@ -14,7 +14,7 @@ import java.util.Objects;
 
 /**
  * Registers a document for the first time, starting at version {@code 1.0}: computes its
- * {@link ContentHash}, stores the raw bytes (FASE 4 - extraction happens asynchronously, not
+ * {@link ContentHash}, stores the raw bytes (extraction happens asynchronously, not
  * here), and publishes {@code insurance.document.uploaded} for the ingestion pipeline to pick
  * up. Does not extract, clean or chunk the content itself.
  *

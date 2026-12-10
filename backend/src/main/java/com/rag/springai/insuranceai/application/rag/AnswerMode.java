@@ -1,7 +1,7 @@
 package com.rag.springai.insuranceai.application.rag;
 
 /**
- * Where an answer's content actually came from (FASE 28) - the single structured discriminator
+ * Where an answer's content actually came from - the single structured discriminator
  * the API exposes for "what kind of answer is this", replacing the earlier {@code
  * RagAnswer.blocked} boolean, which could only express two of these four states and had to be
  * read together with {@code grounding.status} to mean anything.

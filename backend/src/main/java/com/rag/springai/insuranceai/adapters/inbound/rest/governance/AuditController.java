@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-/** AI Audit lookup REST API (brief FASE 9 section 30). Read-only - records are written internally by {@code AskInsuranceKnowledgeUseCase}. */
+/** AI Audit lookup REST API (brief section 30). Read-only - records are written internally by {@code AskInsuranceKnowledgeUseCase}. */
 @RestController
 @RequestMapping("/api/audit")
 @Tag(name = "AI Audit", description = "Read-only lookup of the immutable per-request execution log. Never "
@@ -57,7 +57,7 @@ class AuditController {
         return auditService.findRecent(limit).stream().map(AuditRecordResponse::from).toList();
     }
 
-    /** Who looked up what audit record, and when, is itself security-relevant (brief FASE 23) -
+    /** Who looked up what audit record, and when, is itself security-relevant (brief ) -
      *  logged for every access attempt, success or not, since an {@link AuditRecordNotFoundException}
      *  still reveals that a given traceId was probed. */
     private void logAuditAccess(HttpServletRequest request) {

@@ -43,7 +43,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Kafka resilience against a real broker (FASE 34, bloque G). Pending since FASE 29; this is the
+ * Kafka resilience against a real broker. Pending since ; this is the
  * first time it is actually executed.
  *
  * <p><b>Isolated broker, never the main one.</b> The Testcontainers Kafka from

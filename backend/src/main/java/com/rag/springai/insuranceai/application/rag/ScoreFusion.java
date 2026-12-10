@@ -17,7 +17,7 @@ import java.util.Map;
 
 /**
  * Combines a semantic result list and a lexical result list into one ranked candidate list using
- * Reciprocal Rank Fusion (brief FASE 6 section 8): {@code RRF(d) = 1/(k+rankSemantic(d)) +
+ * Reciprocal Rank Fusion (brief section 8): {@code RRF(d) = 1/(k+rankSemantic(d)) +
  * 1/(k+rankLexical(d))}, where a missing rank (a chunk found by only one branch) simply
  * contributes 0 rather than a fabricated rank/score. RRF was chosen specifically because cosine
  * similarity ([-1, 1]) and {@code ts_rank_cd} (PostgreSQL's own unbounded scale) are not on

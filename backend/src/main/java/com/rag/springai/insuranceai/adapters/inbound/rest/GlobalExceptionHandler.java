@@ -35,7 +35,7 @@ class GlobalExceptionHandler {
 
     /**
      * An unmapped path (including under {@code /api/**} - the backend is an API-only deployable
-     * since the FASE 16 frontend/backend separation, see
+     * since the previous frontend/backend separation, see
      * {@code docs/adr/ADR-014-FRONTEND-BACKEND-SEPARATION.md}) falls through every
      * {@code @RestController} mapping and Spring Boot's default static-resource handler (which
      * has nothing to serve - this image ships no static content), so Spring's resource resolution
@@ -50,7 +50,7 @@ class GlobalExceptionHandler {
     }
 
     /**
-     * FASE 15 (Angular SPA integration, found alongside the {@link NoResourceFoundException} fix
+     * (Angular SPA integration, found alongside the {@link NoResourceFoundException} fix
      * above via manual E2E verification of every real API route): a real, mapped {@code /api/**}
      * path called with the wrong HTTP method (e.g. {@code GET /api/evaluation/runs}, which only
      * supports {@code POST}) throws this exception - without this handler it falls through to the
@@ -68,12 +68,12 @@ class GlobalExceptionHandler {
     /**
      * A malformed or incomplete JSON body (e.g. missing a required primitive field, invalid
      * syntax) throws this exception during request deserialization, before any
-     * {@code @RestController} method body runs - found via the FASE 23 authorization-matrix E2E
+     * {@code @RestController} method body runs - found via the previous authorization-matrix E2E
      * verification (an intentionally minimal {@code {}} body against
      * {@code POST /api/governance/ai-systems} returned {@code 500} instead of {@code 400}).
      * Without this handler it falls through to {@link #handleUnexpectedException}, which is wrong
      * both semantically (this is a client error, not a server fault) and for API robustness
-     * (brief FASE 31's concern, fixed here on discovery rather than deferred).
+     * (brief 's concern, fixed here on discovery rather than deferred).
      */
     @ExceptionHandler(HttpMessageNotReadableException.class)
     ResponseEntity<ErrorResponse> handleHttpMessageNotReadableException(HttpMessageNotReadableException exception) {
@@ -90,7 +90,7 @@ class GlobalExceptionHandler {
     }
 
     /**
-     * FASE 25 E2E finding (same client-error-answered-as-500 family as the three handlers above,
+     * E2E finding (same client-error-answered-as-500 family as the three handlers above,
      * found the same way - by actually calling the endpoint rather than by inspection): a
      * multipart/form-data request missing a required {@code @RequestParam} (e.g.
      * {@code POST /api/documents} without {@code name}) threw
@@ -109,7 +109,7 @@ class GlobalExceptionHandler {
 
     /**
      * Same client-error reasoning as {@link #handleMissingServletRequestParameterException}, found
-     * during the same FASE 25 E2E pass: a parameter present but unconvertible to its declared type
+     * during the same E2E pass: a parameter present but unconvertible to its declared type
      * (most realistically an invalid enum constant, e.g. {@code type=NOT_A_DOCUMENT_TYPE} against
      * {@code POST /api/documents}) throws this instead of the missing-parameter exception, and was
      * likewise answered as {@code 500}. Deliberately does not echo the offending value back in the
@@ -120,8 +120,12 @@ class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     ResponseEntity<ErrorResponse> handleMethodArgumentTypeMismatchException(
             MethodArgumentTypeMismatchException exception) {
+        // Read once into a local. The null guard was already here, but calling
+        // getRequiredType() twice makes the checked value and the dereferenced value two
+        // separate invocations, so nothing guarantees they agree.
+        Class<?> requiredType = exception.getRequiredType();
         log.warn("Request parameter '{}' could not be converted to {}", exception.getName(),
-                exception.getRequiredType() != null ? exception.getRequiredType().getSimpleName() : "its declared type");
+                requiredType != null ? requiredType.getSimpleName() : "its declared type");
         return respond(HttpStatus.BAD_REQUEST, "INVALID_REQUEST_PARAMETER",
                 "A request parameter has an invalid value.");
     }
@@ -145,7 +149,7 @@ class GlobalExceptionHandler {
     }
 
     /**
-     * FASE 34 (F33-017): must be declared before {@link #handleApplicationException} can claim it -
+     * must be declared before {@link #handleApplicationException} can claim it -
      * Spring picks the most specific handler, and {@link ResourceNotFoundException} is a subtype.
      * Asking for an id that does not exist is a {@code 404}; the generic application failure
      * ("understood, but cannot be carried out") stays {@code 422}. The audit found
@@ -177,7 +181,7 @@ class GlobalExceptionHandler {
     }
 
     /**
-     * FASE 26 resilience finding, measured by actually stopping PostgreSQL and calling the API: a
+     * resilience finding, measured by actually stopping PostgreSQL and calling the API: a
      * database outage surfaced as a generic {@code 500 INTERNAL_ERROR}. Spring translates a failed
      * connection acquisition into {@link DataAccessResourceFailureException} (or
      * {@link CannotCreateTransactionException} when it happens while starting a transaction),

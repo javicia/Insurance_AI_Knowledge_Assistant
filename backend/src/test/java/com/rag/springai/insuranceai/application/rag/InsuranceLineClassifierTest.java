@@ -9,10 +9,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Insurance-line classification (FASE 36, bloque 2).
+ * Insurance-line classification.
  *
  * <p>The case that drove this class into existence is
- * {@link #theTravelQuestionThatGroundedOnMotorDocumentationIsNowOutOfLine()}: in FASE 35 that
+ * {@link #theTravelQuestionThatGroundedOnMotorDocumentationIsNowOutOfLine()}: in that
  * exact question answered {@code DOCUMENT_GROUNDED} citing six genuine motor documents, because
  * the semantic branch found real chunks about indemnities. The failure was not retrieval quality
  * and not the model - it was that nothing in the pipeline asked which insurance line was being
@@ -29,7 +29,7 @@ class InsuranceLineClassifierTest {
 
     // ---------------------------------------------------------------- fuera del ramo soportado
 
-    /** The measured FASE 35 false grounding, now a regression test. */
+    /** The measured false grounding, now a regression test. */
     @Test
     void theTravelQuestionThatGroundedOnMotorDocumentationIsNowOutOfLine() {
         var assessment = classifier.classify("Si pierdo una maleta en un vuelo, ¿me indemnizan?");

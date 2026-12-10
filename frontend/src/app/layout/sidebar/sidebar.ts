@@ -20,7 +20,7 @@ export class Sidebar {
   protected readonly systemStatus = inject(SystemStatusService);
 
   /**
-   * FASE 34 (F33-005): only the screens this account's roles grant. All four roles previously saw
+   * only the screens this account's roles grant. All four roles previously saw
    * all five entries, so an auditor was invited into the assistant and a governance admin into
    * audit, where every request is refused. Shares its source of truth with the route guard
    * (`APP_SECTIONS`) so the menu and the routing can never disagree.

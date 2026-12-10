@@ -1,6 +1,6 @@
 package com.rag.springai.insuranceai.domain.security;
 
-/** FASE 23: the minimum event set the brief requires, plus AUDIT_ACCESS (audit lookups are
+/** the minimum event set the brief requires, plus AUDIT_ACCESS (audit lookups are
  *  themselves security-relevant - who looked up what execution record, and when). */
 public enum SecurityEventType {
     AUTHENTICATION_FAILURE,

@@ -8,7 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 /**
- * FASE 23: emits one structured JSON line per {@link SecurityEvent} to a dedicated logger
+ * emits one structured JSON line per {@link SecurityEvent} to a dedicated logger
  * (`security-events`), separable in log routing configuration from ordinary application logs.
  *
  * <p><b>The honest boundary, stated once here rather than implied</b>:
@@ -38,7 +38,7 @@ public class SecurityEventLogger implements SecurityEventPort {
 
     @Override
     public String currentPrincipalId() {
-        // FASE 35 (bloque 13): esta es la cara de infraestructura de la resolucion del principal.
+        // esta es la cara de infraestructura de la resolucion del principal.
         // Antes la leia AskInsuranceKnowledgeUseCase, que es capa de aplicacion y era el unico
         // sitio de toda esa capa que importaba un tipo del framework.
         var authentication = SecurityContextHolder.getContext().getAuthentication();

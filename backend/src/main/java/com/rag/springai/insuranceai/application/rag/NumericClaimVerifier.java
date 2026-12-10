@@ -17,9 +17,9 @@ import java.util.stream.Collectors;
 
 /**
  * Checks that every amount, percentage and period an answer states can be traced to the evidence,
- * to the question, or to a deterministic calculation over those (FASE 36, bloque 8).
+ * to the question, or to a deterministic calculation over those.
  *
- * <p><b>The defect this closes, measured.</b> FASE 35 found that <b>15,7 %</b> of grounded answers
+ * <p><b>The defect this closes, measured.</b> An earlier measurement found that <b>15,7 %</b> of grounded answers
  * presented a different amount from the one the documentation supports, <em>with the correct
  * citation in front of them</em>:
  *
@@ -33,8 +33,7 @@ import java.util.stream.Collectors;
  * <p>In insurance a wrong amount has economic consequences, so this is the defect that most
  * clearly disqualified the previous release for production use.
  *
- * <p><b>Why a deterministic verifier and not a better model.</b> That was the FASE 35
- * recommendation. A larger model is not usable on this host, though the first measurement of why
+ * <p><b>Why a deterministic verifier and not a better model.</b> That was the previous  * recommendation. A larger model is not usable on this host, though the first measurement of why
  * was wrong and is worth stating correctly: {@code gemma4:latest} does <em>not</em> "fail to
  * load" - it loads and answers, but takes <b>300,4 s</b> to cold-load, which exceeds the
  * backend's 180 s read timeout toward Ollama, so the first request after any idle period could
@@ -208,7 +207,7 @@ public class NumericClaimVerifier {
      * The figures in an answer that are actually factual claims about this case.
      *
      * <p>Two exclusions, both of them corrections of <b>measured false rejections</b> from the
-     * 255-case run of 2026-12-08, where four cases regressed against FASE 35 and two did so for
+     * 255-case run of 2026-12-08, where four cases regressed against and two did so for
      * no good reason. Each is a rule about what a claim <em>is</em>, not an exception carved out
      * for a benchmark id.
      *

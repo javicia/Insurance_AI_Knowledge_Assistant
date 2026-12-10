@@ -18,7 +18,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * Spend control for the general-AI fallback path (FASE 29, closing FASE 28's DEF-08). The
+ * Spend control for the general-AI fallback path. The
  * fallback was implemented without one, which is why it had to stay disabled: enabling it against
  * a paid provider meant an unbounded per-question spend with no way to stop it in flight.
  *

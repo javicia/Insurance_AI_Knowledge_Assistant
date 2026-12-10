@@ -1,7 +1,7 @@
 import { AuthConfig } from 'angular-oauth2-oidc';
 
 /**
- * FASE 18: like `PUBLIC_API_BASE_URL` (see api.config.ts), the OIDC issuer/client id are runtime
+ * like `PUBLIC_API_BASE_URL` (see api.config.ts), the OIDC issuer/client id are runtime
  * facts injected at container startup, never baked into the build - the same image is deployable
  * against any environment's Keycloak realm without a rebuild. `public/env.js` (local dev default)
  * points at the same Keycloak the backend validates tokens against
@@ -12,7 +12,7 @@ const configuredIssuer = typeof window !== 'undefined' ? window.__env?.PUBLIC_OI
 const configuredClientId = typeof window !== 'undefined' ? window.__env?.PUBLIC_OIDC_CLIENT_ID ?? '' : '';
 
 /**
- * Authorization Code Flow with PKCE (brief FASE 18: "no implicit flow", "no password grant") -
+ * Authorization Code Flow with PKCE (brief "no implicit flow", "no password grant") -
  * `angular-oauth2-oidc` enables PKCE by default for the code flow, matching the
  * `insurance-ai-frontend` Keycloak client's own `pkce.code.challenge.method: S256` requirement
  * (see `infra/keycloak/realm-export.json`). `responseType: 'code'` is the only flow configured -

@@ -23,7 +23,7 @@ Accepted — FASE 3.
 
 The brief explicitly warns against assuming `Document -> DocumentVersion -> DocumentChunk` is
 a single aggregate, and requires reasoning about which objects are Aggregates, Entities and
-Value Objects before writing code (see `PROJECT_DISCOVERY.md` FASE 3 scope). A `DocumentVersion`
+A `DocumentVersion`
 can have thousands of `DocumentChunk`s, and starting FASE 5 each chunk gets its own embedding
 and pgvector row, retrieved through similarity search — never by walking a parent object graph.
 

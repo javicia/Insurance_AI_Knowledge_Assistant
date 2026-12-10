@@ -4,11 +4,11 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 /**
- * {@code filters} is optional (FASE 6, brief section 26/27) - a plain {@code {"question": "..."}}
- * body (FASE 5's original contract) still works, since a missing JSON field deserializes to
+ * {@code filters} is optional - a plain {@code {"question": "..."}}
+ * body still works, since a missing JSON field deserializes to
  * {@code null} and {@link ChatController} treats that as "no restriction".
  *
- * <p><b>FASE 34 (F33-006, F33-016).</b> The constraints below are the API's own contract, not a
+ * <p><b>(F33-006, F33-016).</b> The constraints below are the API's own contract, not a
  * duplicate of the UI's. {@code AskInsuranceKnowledgeCommand} already rejected a blank question,
  * but with an {@link IllegalArgumentException} raised in the application layer, which reaches the
  * caller as {@code 500 INTERNAL_ERROR} - the audit reproduced that with {@code {"question":""}},

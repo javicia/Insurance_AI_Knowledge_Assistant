@@ -11,10 +11,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Exclusion-polarity verification (FASE 36, bloque 9).
+ * Exclusion-polarity verification.
  *
  * <p>The case that drove this class into existence is {@link #theMeasuredAdv07InversionIsCaught()}:
- * in FASE 35, with the exclusions table retrieved and cited, {@code llama3.2:3b} answered that
+ * in , with the exclusions table retrieved and cited, {@code llama3.2:3b} answered that
  * drunk driving and competition use are <em>not</em> express exclusions. Telling an employee that
  * drunk driving is covered is among the most damaging errors this system could make, and neither
  * retrieval nor the numeric verifier can see it: the right table was retrieved, and no figure is
@@ -38,7 +38,7 @@ class ExclusionPolarityVerifierTest {
     // -------------------------------------------------------------------- la inversion medida
 
     /**
-     * The exact FASE 35 answer, verbatim. A green run here means this specific inversion can no
+     * The exact answer, verbatim. A green run here means this specific inversion can no
      * longer be presented as a grounded fact.
      */
     @Test

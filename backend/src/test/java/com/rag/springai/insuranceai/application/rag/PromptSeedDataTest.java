@@ -13,8 +13,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Verifies {@code V5__ai_governance.sql}'s seeded {@code insurance-rag-system-prompt} v1 row
- * stays consistent with {@link InsuranceRagSystemPrompt#TEXT} (brief FASE 9 section 24: the
- * Prompt Registry migration must genuinely reflect the FASE 5 constant it replaced, not an
+ * stays consistent with {@link InsuranceRagSystemPrompt#TEXT} (brief section 24: the
+ * Prompt Registry migration must genuinely reflect the previous constant it replaced, not an
  * approximation of it). If {@code InsuranceRagSystemPrompt.TEXT} is ever edited without updating
  * the migration's checksum, this test fails - the two are pure functions of each other
  * ({@code Prompt}'s constructor always recomputes SHA-256 from content, see its Javadoc), so

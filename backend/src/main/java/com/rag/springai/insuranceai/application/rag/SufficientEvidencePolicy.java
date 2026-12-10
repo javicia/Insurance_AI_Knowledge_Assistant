@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Whether a retrieved candidate constitutes evidence good enough to answer from (FASE 34).
+ * Whether a retrieved candidate constitutes evidence good enough to answer from.
  *
  * <p><b>Why this exists as its own component.</b> The rule used to live as a private method in
  * {@code AskInsuranceKnowledgeUseCase}, which decided grounding on whatever
@@ -24,7 +24,7 @@ import java.util.Optional;
  * candidate prove anything". So retrieval now has to consult the same rule the use case applies,
  * and the only safe way to share a rule is to have one copy of it.
  *
- * <p><b>The rule itself is unchanged</b> from FASE 28, deliberately. This phase is fixing
+ * <p><b>The rule itself is unchanged</b> from , deliberately. This phase is fixing
  * <em>when</em> it is evaluated, not <em>what</em> it demands. Loosening it is how false groundings
  * come back, and they took three phases to reach zero.
  */
@@ -42,7 +42,7 @@ public class SufficientEvidencePolicy {
      * {@code min-rank} and covers at least {@code min-term-coverage} of the question's lexemes.
      *
      * <p>Coverage is the query-length-normalized signal; {@code ts_rank_cd} is not, and rank alone
-     * is therefore never sufficient - that asymmetry is the FASE 28 finding and it is load-bearing.
+     * is therefore never sufficient - that asymmetry is the previous finding and it is load-bearing.
      * Nothing here ever looks at {@code fusionScore} or {@code rerankerScore}: those are relevance
      * signals, not grounding proof.
      */
@@ -53,7 +53,7 @@ public class SufficientEvidencePolicy {
                 && candidate.lexicalScore() >= properties.rag().lexical().minRank()
                 && candidate.lexicalTermCoverage() != null
                 && candidate.lexicalTermCoverage() >= properties.rag().lexical().minTermCoverage()
-                // FASE 34 (FT-148). Coverage weighs every lexeme equally, so a question whose one
+                // (FT-148). Coverage weighs every lexeme equally, so a question whose one
                 // distinctive term the corpus never mentions can still reach the coverage bar on
                 // its filler words. Measured: «¿Puedo pagar la prima con criptomonedas?» has the
                 // lexemes {criptomoned, pag, prim, pued}; `criptomoned` is in 0 of 1.661 chunks and

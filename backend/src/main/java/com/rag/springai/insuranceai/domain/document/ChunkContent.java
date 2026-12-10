@@ -4,7 +4,7 @@ import java.util.Objects;
 
 /**
  * The extracted text of a single {@link DocumentChunk}. Chunking strategy itself (how text is
- * split) is an adapter concern implemented starting FASE 4; this type only guards the
+ * split) is an adapter concern implemented starting ; this type only guards the
  * invariant that a chunk's content is never null or blank.
  */
 public record ChunkContent(String value) {

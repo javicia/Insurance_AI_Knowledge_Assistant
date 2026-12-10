@@ -13,7 +13,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * A deterministic, offline, non-ML {@link RerankerPort} implementation (brief FASE 6 section
+ * A deterministic, offline, non-ML {@link RerankerPort} implementation (brief section
  * 11): re-scores each fused candidate by adding a small keyword-coverage boost - the fraction of
  * the question's distinct keywords literally present in the candidate's content - on top of its
  * existing RRF {@code fusionScore}.

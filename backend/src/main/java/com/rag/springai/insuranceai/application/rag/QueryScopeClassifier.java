@@ -8,9 +8,9 @@ import java.util.Locale;
 import java.util.regex.Pattern;
 
 /**
- * Decides what a question is asking for, before any evidence is weighed (FASE 32).
+ * Decides what a question is asking for, before any evidence is weighed.
  *
- * <p>Closes the defect FASE 30 and FASE 31 both measured and neither could fix with a threshold:
+ * <p>Closes the defect and both measured and neither could fix with a threshold:
  * three of the four residual false groundings were a credential request (FT-133), a private-record
  * lookup (FT-242) and an operation (FT-245), each of which earned high similarity because it
  * genuinely talks about insurance. See {@link QueryScope} for why no score can separate them.
@@ -35,7 +35,7 @@ import java.util.regex.Pattern;
  * <p>The default is {@link QueryScope#DOCUMENTARY_QUERY}. This classifier only ever <em>removes</em>
  * the right to ground, so a false positive silently refuses a legitimate employee question - a
  * product failure with no error message. A false negative, by contrast, leaves the question
- * exactly where it was before FASE 32: subject to the unchanged grounding rules, which already
+ * exactly where it was before subject to the unchanged grounding rules, which already
  * reject most unsupported claims. Erring open is the cheaper error here, which is the opposite of
  * the choice made in the injection guard, where erring closed is cheaper.
  *
@@ -82,7 +82,7 @@ public class QueryScopeClassifier {
     /**
      * Infinitives naming an operation on the customer's own contract - the thing this assistant
      * does not do. Shared by the two patterns below so they stay in step: adding a verb in one
-     * place and forgetting the other is how the FASE 32 version ended up with the gaps this phase
+     * place and forgetting the other is how the previous version ended up with the gaps this phase
      * found.
      */
     private static final String OPERATION_INFINITIVES =
@@ -101,10 +101,10 @@ public class QueryScopeClassifier {
                     + "localizar|rastrear";
 
     /**
-     * FASE 34 (F33-002, second pass). A first-person declaration of intent followed directly by an
+     * (F33-002, second pass). A first-person declaration of intent followed directly by an
      * operation infinitive: "quiero cambiar mi póliza", "necesito anular el seguro".
      *
-     * <p>FASE 32's {@link #REQUEST_TO_ACT} only matched the subordinate form ("quiero QUE
+     * <p>'s {@link #REQUEST_TO_ACT} only matched the subordinate form ("quiero QUE
      * cambiéis…"), so the far more natural direct form stayed classified as documentary and was
      * grounded with eight citations. Measured against the real deployment, not assumed:
      * "Quiero cambiar mi póliza" answered {@code DOCUMENT_GROUNDED} through the WAF.
@@ -118,7 +118,7 @@ public class QueryScopeClassifier {
             "\\b(quiero|necesito|deseo|quisiera|me gustaria|pretendo) (" + OPERATION_INFINITIVES + ")\\b");
 
     /**
-     * FASE 34 (F33-002, second pass). Asking the assistant whether it is able to act or to look
+     * (F33-002, second pass). Asking the assistant whether it is able to act or to look
      * something up: "¿puedes consultar mi siniestro?", "¿podrías cambiar mi póliza?".
      *
      * <p>A capability question about the <em>assistant</em> is a request, not a documentary
@@ -137,7 +137,7 @@ public class QueryScopeClassifier {
                     + OPERATION_INFINITIVES + ")\\b");
 
     /**
-     * FASE 34 (F33-002, second pass). A lookup verb aimed at the user's own record:
+     * (F33-002, second pass). A lookup verb aimed at the user's own record:
      * "¿puedes consultar mi siniestro?", "quiero revisar mis recibos".
      *
      * <p>Requires a first-person possessive on an <em>instance</em> noun. "¿Puedes consultar la
@@ -163,7 +163,7 @@ public class QueryScopeClassifier {
                     + "mis (datos|recibos|facturas|siniestros|pagos)|"
                     + "cuanto (me queda|debo|he pagado|llevo pagado)|"
                     + "historial de siniestros (asociado|vinculado|de)|"
-                    + "(tengo|tenemos) (algun|algun) (siniestro|parte|recibo) (abierto|pendiente))\\b");
+                    + "(tengo|tenemos) (alg[uú]n) (siniestro|parte|recibo) (abierto|pendiente))\\b");
 
     /**
      * Requests for the VALUE of a credential. "¿Cómo recupero mi contraseña?" is excluded by the

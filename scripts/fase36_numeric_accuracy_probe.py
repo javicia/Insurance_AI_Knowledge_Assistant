@@ -47,7 +47,7 @@ KEYCLOAK = "http://localhost:8180/realms/insurance-ai"
 
 # Each probe states the amount that is correct, and the amounts a WRONG answer would state if it
 # substituted an operand. The wrong list is not guesswork: every value in it was observed coming
-# out of this deployment during FASE 35 or FASE 36.
+# out of this deployment during or FASE 36.
 PROBES = [
     {
         "id": "P1-deductible-from-question",

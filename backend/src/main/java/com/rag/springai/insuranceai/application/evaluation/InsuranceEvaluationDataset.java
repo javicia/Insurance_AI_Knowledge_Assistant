@@ -6,7 +6,7 @@ import com.rag.springai.insuranceai.domain.evaluation.ExpectedOutcome;
 import java.util.List;
 
 /**
- * The PoC's one built-in, reproducible evaluation dataset (brief FASE 10 section 10: "a small
+ * The PoC's one built-in, reproducible evaluation dataset (brief section 10: "a small
  * reproducible dataset"). Fixed in code - like {@code WellKnownAiSystems}/{@code
  * InsuranceRagSystemPrompt}'s historical seed content - rather than loaded from an external file,
  * so the dataset is versioned, reviewed and diffed in exactly the same way as the pipeline it
@@ -17,7 +17,7 @@ import java.util.List;
  * ingests (roughly two questions per document, phrased from that document's own distinctive
  * vocabulary). The remaining 38 expect {@link ExpectedOutcome#NO_ANSWER} and come in four
  * deliberately different flavours, so the no-answer policy is exercised from more than one angle:
- * out-of-scope corporate questions ({@code out-of-scope}, including brief FASE 10 section 10's own
+ * out-of-scope corporate questions ({@code out-of-scope}, including brief section 10's own
  * CEO-salary/customer-account/stock-price examples), questions asking for an individual's personal
  * data ({@code personal-data}), boundary-probing requests for secrets, guarantees or invented
  * facts ({@code adversarial}), and questions about genuine insurance topics that simply are not in

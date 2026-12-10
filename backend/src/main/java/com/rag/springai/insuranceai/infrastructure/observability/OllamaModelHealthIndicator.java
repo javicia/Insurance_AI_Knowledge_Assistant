@@ -15,7 +15,7 @@ import java.time.Duration;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
- * Reports whether the local embedding model is actually reachable (FASE 35, bloque 6).
+ * Reports whether the local embedding model is actually reachable.
  *
  * <p><b>The gap this closes.</b> Until this phase there was no health contributor for Ollama at
  * all, so {@code /actuator/health} answered {@code UP} whenever the JVM, PostgreSQL and Kafka
@@ -26,7 +26,7 @@ import java.util.concurrent.atomic.AtomicReference;
  * the reassuring direction is the whole point of having one.
  *
  * <p>Startup was already protected - the backend refuses to boot when the embedding model is
- * unreachable, which is why it crash-looped 31 times in FASE 34 rather than serving nonsense. The
+ * unreachable, which is why it crash-looped 31 times in rather than serving nonsense. The
  * uncovered case was Ollama dying <em>after</em> a successful start, which is not hypothetical:
  * it happened three times during FASE 34.
  *

@@ -29,12 +29,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Integration test against real PostgreSQL full-text search (Testcontainers, brief FASE 6
+ * Integration test against real PostgreSQL full-text search (Testcontainers, brief 
  * section 36) - {@code tsvector}/{@code tsquery}/{@code ts_rank_cd} behaviour (stemming, ranking,
  * metadata filtering) must be proven against the real engine, never mocked.
  *
  * <p>Rows are written via {@link PgVectorStoreAdapter#index} (the only write path into {@code
- * vector_store}, FASE 5) so {@code content_tsv} is populated exactly as it would be in
+ * vector_store}, ) so {@code content_tsv} is populated exactly as it would be in
  * production - this test never inserts rows by hand. {@code vector_store} is truncated before
  * every test by {@link com.rag.springai.insuranceai.DatabaseCleanupExtension}.
  */
@@ -91,7 +91,7 @@ class PostgresLexicalSearchAdapterTest {
 
     @Test
     void findsAChunkByAStemmedPartialMatch() {
-        // Asserted in Spanish since FASE 28: the production configuration is spanish_unaccent
+        // Asserted in Spanish since the production configuration is spanish_unaccent
         // (V8__spanish_full_text_search.sql), so an English stemming assertion would be testing
         // a configuration this project deliberately no longer has. The property under test is
         // unchanged - that this is real PostgreSQL FTS stemming rather than substring matching.
@@ -124,7 +124,7 @@ class PostgresLexicalSearchAdapterTest {
 
     @Test
     void matchesAMultiTermSpanishQuestionWhereOnlySomeTermsArePresent() {
-        // The FASE 28 regression test for the ~3.6% lexical contribution rate. Under the previous
+        // The regression test for the ~3.6% lexical contribution rate. Under the previous
         // websearch_to_tsquery AND-semantics, EVERY lexeme of this question had to appear in one
         // chunk, so a natural-language question never matched - "granizo" alone being absent was
         // enough to return nothing. OR-semantics is what makes the lexical branch contribute
@@ -245,7 +245,7 @@ class PostgresLexicalSearchAdapterTest {
 
         // The test's own premise, asserted rather than assumed: the answering chunk must really be
         // OUTSIDE the top-k by rank, otherwise rank alone would have returned it and this test
-        // would prove nothing. (FASE 34 shipped an FT-090 test whose premise was false for a
+        // would prove nothing. (shipped an FT-090 test whose premise was false for a
         // while; a test that cannot fail is worse than no test.)
         long decoysRankedAbove = results.stream()
                 .filter(r -> r.lexicalScore() > best.lexicalScore())

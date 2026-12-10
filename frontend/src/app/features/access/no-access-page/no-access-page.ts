@@ -6,7 +6,7 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { EmptyState } from '../../../shared/components/empty-state/empty-state';
 
 /**
- * FASE 34 (F33-005). Where `sectionAccessGuard` sends a user who reached a screen their role does
+ * (F33-005). Where `sectionAccessGuard` sends a user who reached a screen their role does
  * not grant, and where `landingGuard` sends a user whose token carries none of the four realm
  * roles at all.
  *

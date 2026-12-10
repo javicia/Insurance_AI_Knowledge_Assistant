@@ -30,7 +30,7 @@ public enum GeneralAiFallbackRefusal {
 
     /**
      * The configured daily or monthly spend limit has no room for another request's worst-case
-     * cost (FASE 29). Refused before the provider is called, not after - see
+     * cost. Refused before the provider is called, not after - see
      * {@code GeneralAiBudgetLedger}.
      */
     BUDGET_EXHAUSTED

@@ -8,7 +8,7 @@ import com.rag.springai.insuranceai.domain.document.DocumentVersionId;
 import java.util.Objects;
 
 /**
- * A single retrieval candidate as it flows through the Advanced RAG pipeline (brief FASE 6
+ * A single retrieval candidate as it flows through the Advanced RAG pipeline (brief 
  * section 9): produced by {@code ScoreFusion} (semantic + lexical scores/ranks always set at
  * that point, {@code fusionScore} always present), optionally re-scored by {@code RerankerPort}
  * ({@code rerankerScore} stays {@code null} until then). Nothing is overwritten in place - each
@@ -22,7 +22,7 @@ import java.util.Objects;
  * AskInsuranceKnowledgeUseCase}'s no-answer policy inspects directly - see
  * {@code docs/rag/HYBRID_SEARCH.md}.
  *
- * <p><b>{@code lexicalTermCoverage} (FASE 28):</b> carried alongside {@code lexicalScore}
+ * <p><b>{@code lexicalTermCoverage}:</b> carried alongside {@code lexicalScore}
  * because it, not the score, is what the grounding decision may legitimately rest on - see
  * {@link LexicalSearchResult#termCoverage()} for the measurement that motivated it. It travels
  * with the candidate rather than being recomputed downstream so that grounding inspects the

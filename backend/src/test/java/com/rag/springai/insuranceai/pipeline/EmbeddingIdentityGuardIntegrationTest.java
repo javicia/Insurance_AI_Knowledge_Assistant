@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * {@code EmbeddingIdentityGuard} against a real database and the real migration (FASE 34, bloque
+ * {@code EmbeddingIdentityGuard} against a real database and the real migration (, bloque
  * E). The unit test next to {@code EmbeddingIdentity} covers the comparison rules; this covers the
  * parts only a database can show: that V12 seeded the rows, that an incompatible identity actually
  * stops startup, that a legitimate incremental ingest does not, and that a missing digest gets

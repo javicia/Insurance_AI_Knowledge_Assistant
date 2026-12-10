@@ -1,5 +1,5 @@
 /**
- * FASE 34 (F33-005). The one place that says which realm role may reach which screen. The sidebar,
+ * (F33-005). The one place that says which realm role may reach which screen. The sidebar,
  * the route guard and the post-login landing route all read this list, so they cannot disagree -
  * the audit found all four roles seeing all five menu entries, every route reachable by anyone
  * authenticated, and every role landing on `/assistant` even when it could not use it.

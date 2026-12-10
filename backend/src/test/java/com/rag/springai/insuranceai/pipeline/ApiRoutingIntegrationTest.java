@@ -17,7 +17,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * FASE 16 (frontend/backend separation): the backend is now an API-only deployable - it no longer
+ * the backend is now an API-only deployable - it no longer
  * serves the Angular SPA or falls back to {@code index.html} ({@code SpaWebConfiguration} was
  * removed; static frontend serving now lives entirely in {@code frontend/}'s own nginx image, see
  * {@code docs/adr/ADR-014-FRONTEND-BACKEND-SEPARATION.md}). What remains true, and is verified
@@ -25,7 +25,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * unmapped {@code /api/**} path is a real {@code 404}, a real {@code /api/**} path called with the
  * wrong HTTP method is a real {@code 405}, and a real endpoint still resolves correctly.
  *
- * <p>FASE 17 (IAM): every case here now runs authenticated (via spring-security-test's
+ * <p>(IAM): every case here now runs authenticated (via spring-security-test's
  * {@code jwt()} request post-processor, which injects a pre-built {@code Authentication} directly
  * without needing a running Keycloak) with a broad enough authority set that these three cases
  * keep testing routing/MVC behavior specifically, not authorization - authorization itself has its

@@ -19,7 +19,7 @@ export class EvaluationService {
   }
 
   /**
-   * FASE 35 (bloque 7): the full-dataset measurement. Answers 204 with an empty body when no
+   * the full-dataset measurement. Answers 204 with an empty body when no
    * benchmark has ever been recorded, which RxJS surfaces as `null` - that is "not measured",
    * and the screen must say so rather than render zeros.
    */

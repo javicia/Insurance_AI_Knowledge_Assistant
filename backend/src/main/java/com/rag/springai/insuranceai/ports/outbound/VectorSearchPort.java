@@ -9,14 +9,14 @@ import java.util.List;
 /**
  * Outbound port for the query side of vector search (brief section 3): given a question's
  * embedding, return the chunks most similar to it. Implemented by a Spring AI
- * {@code PgVectorStore}-backed adapter (FASE 5, {@code adapters.outbound.vectorstore}) - never
+ * {@code PgVectorStore}-backed adapter - never
  * referenced from {@code domain} or {@code application}. Separated from {@link VectorIndexPort}
  * (the write side) so {@code AskInsuranceKnowledgeUseCase} only depends on what it actually
  * needs.
  *
- * <p>{@code filter} (FASE 6, brief section 6) restricts by document metadata the same way
+ * <p>{@code filter} restricts by document metadata the same way
  * {@link LexicalSearchPort#search} does - {@link RetrievalFilter#none()} applies no restriction,
- * which is exactly FASE 5's original unfiltered behaviour, preserved for backward compatibility.
+ * which is exactly 's original unfiltered behaviour, preserved for backward compatibility.
  */
 public interface VectorSearchPort {
 

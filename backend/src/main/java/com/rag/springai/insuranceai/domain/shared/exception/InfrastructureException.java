@@ -9,7 +9,7 @@ package com.rag.springai.insuranceai.domain.shared.exception;
  * {@code docs/adr/ADR-004-DOCUMENT-PROCESSING-FAILURE-POLICY.md}) and inbound adapters (e.g.
  * {@code GlobalExceptionHandler}) need to catch it. Domain is the only layer every other layer
  * is allowed to depend on (ADR-001), so a shared exception contract crossing adapters and
- * application must live there, not in {@code adapters.shared} as FASE 1 originally placed it.
+ * application must live there, not in {@code adapters.shared} as originally placed it.
  * Being a plain {@code RuntimeException} subclass with no framework dependency, it is valid
  * pure-domain code.
  */

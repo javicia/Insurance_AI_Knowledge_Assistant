@@ -3,7 +3,7 @@ import { Routes } from '@angular/router';
 import { authGuard, landingGuard, sectionAccessGuard } from './core/auth/auth.guard';
 
 /**
- * FASE 34 (F33-005): every screen also passes `sectionAccessGuard`, and `/` resolves per role
+ * every screen also passes `sectionAccessGuard`, and `/` resolves per role
  * instead of sending everyone to the assistant. The role-to-screen map lives in
  * `core/auth/app-sections.ts`, shared with the sidebar - see that file for why this is UX only.
  */

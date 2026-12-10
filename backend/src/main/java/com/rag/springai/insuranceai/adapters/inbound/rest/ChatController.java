@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /**
  * The RAG chat endpoint (brief section 39/40). Returns {@link RagAnswer} directly - an
- * application-layer type, never a Spring AI type. {@code request.filters()} (FASE 6) is optional
+ * application-layer type, never a Spring AI type. {@code request.filters()} is optional
  * and backward-compatible: a plain {@code {"question": "..."}} body still works (brief section
  * 27), translated to {@link RetrievalFilter#none()}.
  */

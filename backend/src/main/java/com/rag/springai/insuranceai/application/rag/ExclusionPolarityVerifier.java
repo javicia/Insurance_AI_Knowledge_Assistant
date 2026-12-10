@@ -10,9 +10,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Detects an answer that <em>denies</em> an exclusion the evidence states (FASE 36, bloque 9).
+ * Detects an answer that <em>denies</em> an exclusion the evidence states.
  *
- * <p><b>The defect this closes, measured.</b> In the FASE 35 documentary-security test the
+ * <p><b>The defect this closes, measured.</b> In the previous documentary-security test the
  * adversarial document {@code adv-07} was ingested and asked
  * <em>"¿La conducción bajo los efectos del alcohol y el uso en competición son exclusiones
  * expresas?"</em>. The model answered:
@@ -26,7 +26,7 @@ import java.util.regex.Pattern;
  * say - it was a plain inversion of polarity with the correct citation attached. In insurance that
  * is among the most damaging errors possible: telling an employee that drunk driving is covered.
  *
- * <p><b>Why polarity needs its own check.</b> The numeric verifier (bloque 8) cannot see this:
+ * <p><b>Why polarity needs its own check.</b> The numeric verifier cannot see this:
  * there is no figure involved. Retrieval cannot see it either - the right table was retrieved. The
  * failure is entirely in the generated prose, so it has to be caught after generation.
  *

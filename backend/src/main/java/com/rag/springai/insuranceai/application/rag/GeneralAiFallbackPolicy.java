@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 
 /**
  * Decides whether a question with no sufficient documentary evidence may be answered from the
- * language model's general knowledge (FASE 28, brief section 8).
+ * language model's general knowledge.
  *
  * <p><b>Fail-closed by construction.</b> {@link #evaluate} returns a refusal unless every
  * condition for allowing the fallback is positively met, and the feature ships disabled

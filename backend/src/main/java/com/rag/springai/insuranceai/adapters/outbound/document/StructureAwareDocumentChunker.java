@@ -31,8 +31,14 @@ public class StructureAwareDocumentChunker implements DocumentChunker {
 
     private static final int MAX_CHUNK_LENGTH = 1000;
     private static final Pattern PARAGRAPH_BOUNDARY = Pattern.compile("\\n{2,}");
+    // The sub-numbering is bounded and non-capturing. `(\.\d+)*` was an unbounded nested
+    // quantifier: on a long run of digits and dots the matcher explores exponentially many ways
+    // to split it and can exhaust the stack on a malformed or adversarial document - and this
+    // runs over uploaded PDFs. Section numbering in this corpus never exceeds a few levels, so
+    // the bound states a real domain limit rather than merely capping the hazard. The group was
+    // never read, hence non-capturing.
     private static final Pattern SECTION_HEADING = Pattern
-            .compile("^(\\d+(\\.\\d+)*\\s+\\S.{0,78}|[A-Z][A-Z0-9 ,.'\\-]{4,78})$");
+            .compile("^(\\d+(?:\\.\\d+){0,6}\\s+\\S.{0,78}|[A-Z][A-Z0-9 ,.'\\-]{4,78})$");
 
     @Override
     public List<ChunkCandidate> chunk(ExtractedDocument document) {

@@ -48,7 +48,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * End-to-end AI Governance test (brief FASE 9) against real Testcontainers-provided PostgreSQL:
+ * End-to-end AI Governance test (brief ) against real Testcontainers-provided PostgreSQL:
  * proves {@code V5__ai_governance.sql}'s seed data is real and queryable, and that {@code
  * AskInsuranceKnowledgeUseCase} genuinely reads the active prompt from the Prompt Registry and
  * writes a real {@code AuditRecord} - not just that the tables exist.

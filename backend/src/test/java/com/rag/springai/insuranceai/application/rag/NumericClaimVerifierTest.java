@@ -11,9 +11,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Deterministic verification of the amounts an answer states (FASE 36, bloque 8).
+ * Deterministic verification of the amounts an answer states.
  *
- * <p>The tests are built from the <b>measured</b> FASE 35 failures rather than from invented
+ * <p>The tests are built from the <b>measured</b> failures rather than from invented
  * examples, so that a green run here means those specific wrong answers can no longer be presented
  * as fact. The two headline cases are {@link #theFT211SubstitutionIsRejected()} and
  * {@link #theFT213SubstitutionIsRejected()}.
@@ -30,7 +30,7 @@ class NumericClaimVerifierTest {
     // ------------------------------------------------------------------ los fallos medidos
 
     /**
-     * FT-211: deductible 600 €, assessed damage 5.000 €. Correct answer 4.400 €. FASE 35 measured
+     * FT-211: deductible 600 €, assessed damage 5.000 €. Correct answer 4.400 €. An earlier measurement recorded
      * the model answering 4.100 €, 4.700 € and 5.600 €.
      */
     @Test
@@ -62,7 +62,7 @@ class NumericClaimVerifierTest {
 
     /**
      * FT-213: market value 10.000 €, repair 7.000 €. Correct answer is 70 %, below the documented
-     * 75 % threshold. FASE 35 measured 7.500 €, 10.000 € and 11.000 €.
+     * 75 % threshold. An earlier measurement recorded 7.500 €, 10.000 € and 11.000 €.
      */
     @Test
     void theFT213SubstitutionIsRejected() {
@@ -158,7 +158,7 @@ class NumericClaimVerifierTest {
     }
 
     /**
-     * List markers, section numbers and document versions are not factual claims. The FASE 35
+     * List markers, section numbers and document versions are not factual claims. The 
      * analysis found they dominate the raw figure count, and reporting them would bury real
      * findings under formatting noise - so a bare number with no unit is never verified against
      * anything.
@@ -186,7 +186,7 @@ class NumericClaimVerifierTest {
     /**
      * Periods are NOT verified, and this test records why rather than hiding the limitation.
      *
-     * <p>The first FASE 36 benchmark of 255 cases included them and produced false positives from
+     * <p>The first benchmark of 255 cases included them and produced false positives from
      * two mistakes of mine: normalizing "1 mes" to 30 days and "1 año" to 365 made {@code 12
      * meses} and {@code 1 año} different quantities, and {@code horas} was not recognised at all,
      * so FT-221 - a documented 48-hour deadline answered in days - could not verify. The corpus

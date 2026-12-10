@@ -14,7 +14,7 @@ import org.springframework.test.context.ActiveProfiles;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * FASE 11 (Observability) acceptance check: {@code spring-boot-starter-actuator}'s health
+ * (Observability) acceptance check: {@code spring-boot-starter-actuator}'s health
  * aggregation genuinely reports {@code UP} against the real Testcontainers-managed PostgreSQL and
  * Kafka - not just that the dependency compiles. See {@code docs/observability/OBSERVABILITY.md}.
  */

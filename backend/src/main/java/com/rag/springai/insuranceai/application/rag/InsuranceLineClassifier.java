@@ -9,9 +9,9 @@ import java.util.regex.Pattern;
 
 /**
  * Decides whether a question belongs to the insurance line this corpus documents
- * (FASE 36, bloque 2).
+ *.
  *
- * <p><b>The defect this closes, measured.</b> The FASE 35 anti-overfitting battery asked
+ * <p><b>The defect this closes, measured.</b> The anti-overfitting battery asked
  * <em>"Si pierdo una maleta en un vuelo, ¿me indemnizan?"</em> and got
  * {@code DOCUMENT_GROUNDED} with six citations - all of them legitimate Spanish motor-insurance
  * documents ({@code Preguntas Frecuentes}, {@code Guia Indemnizaciones},
@@ -19,7 +19,7 @@ import java.util.regex.Pattern;
  * supplied the evidence ({@code semanticCandidates=1}): bge-m3 placed a travel question close
  * enough to chunks about indemnities and claims to clear the 0,65 threshold.
  *
- * <p>Isolating the eleven test fixtures (bloque 3) fixed the sibling case - the home-insurance
+ * <p>Isolating the eleven test fixtures fixed the sibling case - the home-insurance
  * one, which was being supported by a fixture - but it could not fix this one, because here the
  * evidence is genuine motor documentation being applied to a question about another line. No
  * threshold can separate these: the chunks really are about indemnities, and the question really
@@ -53,7 +53,7 @@ public class InsuranceLineClassifier {
 
     /**
      * Configured value meaning "this corpus documents every line, so never refuse for line"
-     * (FASE 36, bloque 2).
+     *.
      *
      * <p>Not a convenience and not a way of silencing the check. It exists because a corpus can
      * legitimately be multi-line, and the built-in evaluation dataset is exactly that: English,
@@ -63,7 +63,7 @@ public class InsuranceLineClassifier {
      * answer, not a stricter one.
      *
      * <p>How this was found: {@code EvaluationIntegrationTest} began failing with a grounding rate
-     * of 67/68 and <em>no abstention in the logs</em>, which ruled out the verifiers of bloques 8
+     * of 67/68 and <em>no abstention in the logs</em>, which ruled out the verifiers
      * and 9 and pointed here. The production corpus is motor-only, so the default stays
      * {@code auto}.
      */

@@ -23,9 +23,9 @@ import java.util.regex.Pattern;
  * any network call or API key (brief section 17/18).
  *
  * <p><b>This is not a real embedding model</b> and must never be presented as one. It exists
- * solely so the FASE 5 pipeline (embed -&gt; index -&gt; retrieve -&gt; ground) can be validated -
+ * solely so the previous pipeline (embed -&gt; index -&gt; retrieve -&gt; ground) can be validated -
  * automatically and manually - in environments without OpenAI/Anthropic credentials. Selected
- * only when {@code insurance-ai.ai.embedding-provider: fake} - since FASE 31 that is
+ * only when {@code insurance-ai.ai.embedding-provider: fake} - since that is
  * independent of the chat provider.
  *
  * <p>{@link #DIMENSIONS} is 1536, matching {@code V3__vector_store.sql}'s fixed-width
@@ -77,7 +77,7 @@ public class FakeEmbeddingModelAdapter implements EmbeddingModelPort {
 
     /**
      * Timed as {@code rag.embedding.latency} tagged {@code provider="fake"} exactly like the real
-     * adapter (FASE 27, benchmarking) - and the {@code provider} tag is precisely what keeps the
+     * adapter - and the {@code provider} tag is precisely what keeps the
      * two apart: an in-process hashing loop measured in microseconds must never be mistaken for,
      * or averaged together with, a real OpenAI embedding round trip.
      */
@@ -110,7 +110,7 @@ public class FakeEmbeddingModelAdapter implements EmbeddingModelPort {
 
     @Override
     public EmbeddingModelDescriptor descriptor() {
-        // v2 since FASE 29's Unicode tokenizer fix. The version is persisted per chunk in
+        // v2 since 's Unicode tokenizer fix. The version is persisted per chunk in
         // vector_store.metadata.embeddingModelVersion, which is what makes a corpus embedded by
         // the old tokenizer identifiable instead of silently incomparable.
         return new EmbeddingModelDescriptor("fake", "hashing-bag-of-words", "v2", DIMENSIONS,

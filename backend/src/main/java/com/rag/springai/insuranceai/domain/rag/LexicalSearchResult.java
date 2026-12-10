@@ -9,13 +9,13 @@ import java.util.Objects;
 
 /**
  * A chunk returned by {@code LexicalSearchPort}, ranked by PostgreSQL full-text search relevance
- * (brief FASE 6 section 3). Deliberately a separate type from {@link RetrievedChunk}, not a
+ * (brief section 3). Deliberately a separate type from {@link RetrievedChunk}, not a
  * relabeling of it: {@code lexicalScore} is a {@code ts_rank_cd} value (unbounded, PostgreSQL's
  * own ranking scale), never comparable to {@link RetrievedChunk#similarityScore()}'s cosine
  * similarity ([-1, 1]) without going through {@code ScoreFusion} first - see
  * {@code docs/rag/HYBRID_SEARCH.md} section on why the two scores are never mixed directly.
  *
- * <p><b>{@code queryTermCount}/{@code matchedTermCount} (FASE 28):</b> how many distinct lexemes
+ * <p><b>{@code queryTermCount}/{@code matchedTermCount}:</b> how many distinct lexemes
  * the query produced, and how many of them this chunk actually contains. They exist because
  * {@code lexicalScore} cannot answer the only question that matters for grounding: {@code
  * ts_rank_cd} is unnormalized and incomparable across queries, so a high rank proves a chunk
@@ -44,7 +44,7 @@ public record LexicalSearchResult(DocumentChunkId chunkId, DocumentId documentId
 
     /**
      * Whether the question contains at least one lexeme that appears in <b>no chunk of the whole
-     * corpus</b> (FASE 34, FT-148).
+     * corpus</b>.
      *
      * <p>A property of the question against the corpus, not of this chunk - every row of a given
      * search carries the same value. It is here because grounding is decided per candidate and
@@ -62,7 +62,7 @@ public record LexicalSearchResult(DocumentChunkId chunkId, DocumentId documentId
      * free to ground it - which is the right split, because that branch can recognise a synonym
      * the FTS dictionary cannot.
      *
-     * <p>Note this is NOT the IDF-weighted coverage that FASE 32 specified. Measured here:
+     * <p>Note this is NOT the IDF-weighted coverage that specified. Measured here:
      * {@code pedrisc} appears in 9 chunks and {@code graniz} in 46, so the pedrisco/granizo
      * equivalence never depended on a zero-occurrence term and is untouched by this rule. IDF
      * weighting would have been a larger change with a continuous threshold to calibrate; this is

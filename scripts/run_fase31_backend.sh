@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# FASE 31 - Arranca un backend AISLADO con embeddings locales bge-m3.
+# Arranca un backend AISLADO con embeddings locales bge-m3.
 #
 # Todo por linea de comandos: no se edita application.yaml, de modo que el despliegue principal
 # conserva su configuracion y este proceso no puede heredar nada por error.

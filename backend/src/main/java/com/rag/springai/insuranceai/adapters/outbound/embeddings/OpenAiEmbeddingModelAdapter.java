@@ -25,7 +25,7 @@ import java.util.List;
  * This is a real technical constraint, documented in {@code docs/rag/EMBEDDINGS.md} - not a
  * design choice, and not hidden behind an illusion of full provider symmetry.
  *
- * <p><b>Observability (FASE 27, benchmarking):</b> each call is timed as {@code
+ * <p><b>Observability:</b> each call is timed as {@code
  * rag.embedding.latency} tagged {@code provider="openai"}. Timed <em>here</em>, in the adapter,
  * rather than at {@code HybridRetrievalService}'s call site, because embeddings are also
  * generated during ingestion ({@code EmbedDocumentVersionUseCase}) - instrumenting the single

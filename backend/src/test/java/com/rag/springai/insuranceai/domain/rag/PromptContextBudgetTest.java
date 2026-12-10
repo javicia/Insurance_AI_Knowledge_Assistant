@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * The context budget, checked against the sizes this deployment actually produces
- * (FASE 36, bloque O3).
+ *.
  *
  * <p>The numbers in these tests are measurements, not illustrations: 4096 and 512 are the
  * configured {@code num_ctx} and {@code num_predict}, and 1205 / 1378 tokens are the largest

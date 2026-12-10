@@ -11,7 +11,7 @@ volumes:
 
 services:
   keycloak:
-    # FASE 17 (IAM): a real, self-contained OIDC identity provider - PoC-labeled (dev mode,
+    # a real, self-contained OIDC identity provider - PoC-labeled (dev mode,
     # HTTP, no TLS termination), not a hand-rolled auth mechanism (brief section: "No implementes
     # autenticacion casera"). Realm/clients/roles/test users are declaratively imported from
     # infra/keycloak/realm-export.json at startup, not clicked together by hand, so this
@@ -42,7 +42,7 @@ services:
       # see docs/adr/ADR-015-IAM-OAUTH2-OIDC.md and KeycloakJwtValidationTest's own Testcontainers
       # startup timeout, measured the same way).
       #
-      # FASE 23 re-measurement (KeycloakJwtValidationTest, run in isolation): a real, eventually-
+      # a later re-measurement (KeycloakJwtValidationTest, run in isolation): a real, eventually-
       # successful startup on this same machine took 685.8s (~11.4 min) total, with the Quarkus
       # augmentation phase alone measured at 594151ms via Keycloak's own log line - past the
       # previous 12-minute margin's safety buffer. 15 minutes restores real margin above this
@@ -74,7 +74,7 @@ services:
       start_period: 10s
 
   kafka:
-    # FASE 34 (container hardening): pinned, not :latest - reproducible builds, no surprise
+    # pinned, not :latest - reproducible builds, no surprise
     # upgrades on a fresh `docker compose pull`.
     image: apache/kafka:4.3.1
     container_name: insurance-ai-kafka
@@ -95,7 +95,7 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       # Document-ingestion topics (insurance.document.uploaded/processed/embedded) are not
-      # created by any code yet (FASE 4) - auto-creation only matters for this phase's
+      # created by any code yet - auto-creation only matters for this phase's
       # connectivity checks, which use their own throwaway topic.
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
     ports:
@@ -112,7 +112,7 @@ services:
       start_period: 30s
 
   kafka-ui:
-    # FASE 34: pinned, not :latest.
+    # pinned, not :latest.
     image: provectuslabs/kafka-ui:v0.7.2
     container_name: insurance-ai-kafka-ui
     restart: unless-stopped
@@ -127,7 +127,7 @@ services:
       kafka:
         condition: service_healthy
 
-  # FASE 25 (Distributed Tracing): the OpenTelemetry Collector - the single point every
+  # the OpenTelemetry Collector - the single point every
   # application's OTLP exporter dependency stops at (never a direct Jaeger/vendor SDK dependency
   # in backend/gateway code). Jaeger all-in-one is the local trace-storage/visualization backend
   # for this PoC - swappable in infra/otel/otel-collector-config.yaml alone for a real deployment
@@ -199,7 +199,7 @@ services:
           cpus: "0.5"
           memory: 256M
 
-  # FASE 16 (frontend/backend separation, ADR-014): three independently built/deployed
+  # three independently built/deployed
   # services replace the former single combined `insurance-ai` image - backend, gateway, and
   # frontend each have their own Dockerfile and share no build, no artifact, no source. The
   # browser talks to `frontend` for static assets and to `gateway` for every API call
@@ -210,7 +210,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-      # FASE 34 (Block A): stamp the image with the source it came from. Supply them from the
+      # stamp the image with the source it came from. Supply them from the
       # host's own git state at build time, e.g.
       #   INSURANCE_AI_BUILD_COMMIT=$(git rev-parse --short HEAD) \
       #   INSURANCE_AI_BUILD_TIME=$(date -u +%Y-%m-%dT%H:%M:%SZ) docker compose build backend
@@ -222,7 +222,7 @@ services:
         BUILD_TIME: ${INSURANCE_AI_BUILD_TIME:-unknown}
     container_name: insurance-ai-backend
     restart: unless-stopped
-    # FASE 34: Ollama runs natively on the host (it is not containerised here, deliberately -
+    # Ollama runs natively on the host (it is not containerised here, deliberately -
     # the models already live in D:\Javier\IA\Ollama\models and duplicating ~3 GB of weights
     # into a container image would be wasteful). Docker Desktop resolves
     # host.docker.internal automatically; this mapping is what makes the same compose file work
@@ -236,14 +236,14 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-insurance_ai}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-insurance_ai}
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
-      # FASE 34 (F33-001). CHAT provider. Was `fake`, which is why every answer at
+      # (F33-001). CHAT provider. Was `fake`, which is why every answer at
       # localhost:8000/assistant began with "[FAKE PROVIDER - not a real LLM call]" followed by
       # raw chunk text: the product returned fragments, not answers. Now a local model served by
       # Ollama - real generation, zero API cost, no commercial credentials.
       INSURANCE_AI_PROVIDER: ${INSURANCE_AI_PROVIDER:-ollama}
-      # FASE 34 (F33-001). EMBEDDING provider, independent of the chat provider since FASE 31.
+      # (F33-001). EMBEDDING provider, independent of the chat provider since FASE 31.
       #
-      # This MUST be set explicitly. Leaving it unset was a real defect introduced in FASE 31:
+      # This MUST be set explicitly. Leaving it unset was a real defect introduced in 
       # application.yaml defaults it to `openai`, so a deployment configured with
       # INSURANCE_AI_PROVIDER=fake silently used the OpenAI embedding adapter and called the PAID
       # API on every question. Measured in the running container before this fix: 21 occurrences
@@ -273,13 +273,13 @@ services:
       SPRING_AI_OLLAMA_BASE_URL: ${SPRING_AI_OLLAMA_BASE_URL:-http://host.docker.internal:11434}
       SPRING_AI_OLLAMA_CHAT_OPTIONS_MODEL: ${SPRING_AI_OLLAMA_CHAT_MODEL:-llama3.2:3b}
       SPRING_AI_OLLAMA_EMBEDDING_OPTIONS_MODEL: ${INSURANCE_AI_EMBEDDING_MODEL:-bge-m3:latest}
-      # Cold-loading a model costs far more than a normal request: 33 s measured in FASE 31 and
-      # 73,6 s in FASE 32 for bge-m3 on CPU. The project default read timeout is 30 s, so a cold
+      # Cold-loading a model costs far more than a normal request: 33 s measured in and
+      # 73,6 s in for bge-m3 on CPU. The project default read timeout is 30 s, so a cold
       # model made the backend fail to START with "Read timed out". 180 s covers both measurements
       # with margin. This is not a blanket large timeout - it is sized to the model load, and the
       # keep-alive options below are what keep normal requests off that path.
       #
-      # FASE 35 (bloque 6): este es el salto MAS INTERNO de la cadena y debe ser el que expire
+      # este es el salto MAS INTERNO de la cadena y debe ser el que expire
       # ANTES, para que el fallo lo gestione la aplicacion (contrato de error + traceId) y no un
       # 504 ciego de nginx. La cadena queda escalonada hacia dentro:
       #   WAF 220 s  >  gateway 200 s  >  backend -> Ollama 180 s
@@ -300,7 +300,7 @@ services:
       # models release their memory after an hour of inactivity instead of holding ~3 GB forever.
       SPRING_AI_OLLAMA_CHAT_OPTIONS_KEEP_ALIVE: ${INSURANCE_AI_OLLAMA_KEEP_ALIVE:-60m}
       SPRING_AI_OLLAMA_EMBEDDING_OPTIONS_KEEP_ALIVE: ${INSURANCE_AI_OLLAMA_KEEP_ALIVE:-60m}
-      # FASE 36 (optimizacion de inferencia). Mismo razonamiento que el keep-alive de arriba, y
+      # (optimizacion de inferencia). Mismo razonamiento que el keep-alive de arriba, y
       # por eso estan aqui y no como variables OLLAMA_*: son campos `options` de la peticion, de
       # modo que afectan SOLO a este backend. El servidor Ollama de este host lo comparten otros
       # proyectos, y exportar OLLAMA_CONTEXT_LENGTH les cambiaria el contexto sin avisar.
@@ -325,7 +325,7 @@ services:
       # del prompt bajo de 23,2 s a 16,1 s (scripts/fase36_ollama_thread_ab.py). Bajar a 6 si
       # alguna vez se permite mas de una generacion simultanea.
       SPRING_AI_OLLAMA_CHAT_OPTIONS_NUM_THREAD: ${INSURANCE_AI_OLLAMA_NUM_THREAD:-12}
-      # FASE 34: the vector table holding bge-m3 (1024-dim) embeddings. `vector_store` keeps its
+      # the vector table holding bge-m3 (1024-dim) embeddings. `vector_store` keeps its
       # 2.037 original fake v1 (1536-dim) vectors untouched, which is what makes the rollback in
       # docs/operations/FASE_34_DESPLIEGUE_Y_ROLLBACK_ES.md a configuration change and not a
       # data restore.
@@ -335,14 +335,14 @@ services:
       INSURANCE_AI_RAG_SEMANTIC_SIMILARITY_THRESHOLD: ${INSURANCE_AI_RAG_SEMANTIC_SIMILARITY_THRESHOLD:-0.65}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-not-configured}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-not-configured}
-      # FASE 17 (IAM): internal Docker network address for fetching signing keys - deliberately
+      # internal Docker network address for fetching signing keys - deliberately
       # NOT the same value as INSURANCE_AI_OIDC_ISSUER, see
       # InsuranceAiProperties.Security.OAuth2's Javadoc for why the two must differ here.
       INSURANCE_AI_OIDC_JWK_SET_URI: http://keycloak:8080/realms/insurance-ai/protocol/openid-connect/certs
       # The browser-facing address - identical to what Keycloak actually prints into every
       # token's iss claim, since that reflects whatever URL obtained the token in the first place.
       INSURANCE_AI_OIDC_ISSUER: ${INSURANCE_AI_OIDC_ISSUER:-http://localhost:8180/realms/insurance-ai}
-      # FASE 25: internal Docker network address of the collector - the OTLP exporter is
+      # internal Docker network address of the collector - the OTLP exporter is
       # resilient to a temporarily unavailable collector (buffers/drops, never blocks or crashes
       # the application), so this is not a `condition: service_healthy` dependency below.
       INSURANCE_AI_OTLP_ENDPOINT: http://otel-collector:4318
@@ -351,7 +351,7 @@ services:
       # SyslogAppender is fire-and-forget UDP).
       INSURANCE_AI_OTEL_SYSLOG_HOST: otel-collector
       INSURANCE_AI_OTEL_SYSLOG_PORT: "5514"
-    # FASE 27 incident: without an explicit hostname the container is named after its random ID,
+    # incident: without an explicit hostname the container is named after its random ID,
     # and Logback's SyslogAppender resolves the LOCAL hostname at configuration time
     # (SyslogStartConverter -> InetAddress.getLocalHost(), to build the RFC3164 header). When
     # Docker's embedded DNS could not resolve that ID - reproduced after recreating the network -
@@ -362,7 +362,7 @@ services:
     # A fixed, resolvable hostname removes the dependency on DNS for the container's own name.
     hostname: backend
     volumes:
-      # FASE 35 (bloque 7): los resultados autoritativos del benchmark, en SOLO LECTURA.
+      # los resultados autoritativos del benchmark, en SOLO LECTURA.
       # La pantalla Evaluation mostraba el dataset interno de regresion y no tenia forma de
       # ensenar la calidad real (F33-009, cerrado a medias). Ahora la lee de aqui.
       #
@@ -372,7 +372,7 @@ services:
       - ./benchmarks/results:/app/benchmark-results:ro
     ports:
       # Published for direct developer access (Swagger UI, curl) - real network segmentation
-      # (removing this and routing every external call through the gateway/WAF only) is FASE 40's
+      # (removing this and routing every external call through the gateway/WAF only) is 's
       # concern, see docs/architecture/NETWORK_SEGMENTATION.md.
       - "8080:8080"
     networks:
@@ -387,7 +387,7 @@ services:
       otel-collector:
         condition: service_started
     healthcheck:
-      # FASE 35 (bloque 6): era `/actuator/health`, el agregado. Al anadir el indicador del
+      # era `/actuator/health`, el agregado. Al anadir el indicador del
       # modelo de embeddings, el agregado pasa a reflejar -correctamente- que sin Ollama la
       # aplicacion no puede responder; pero un contenedor no debe declararse enfermo porque una
       # dependencia externa este caida, y reiniciarlo no levanta Ollama. La sonda del contenedor
@@ -398,7 +398,7 @@ services:
       timeout: 5s
       retries: 10
       start_period: 90s
-    # FASE 34 (container hardening): a JVM with no memory ceiling can consume the whole host -
+    # a JVM with no memory ceiling can consume the whole host -
     # respected by `docker compose up` (Compose Specification, no swarm required).
     deploy:
       resources:
@@ -415,10 +415,10 @@ services:
     environment:
       INSURANCE_AI_BACKEND_URI: http://backend:8080
       # The browser-facing origin, as the browser itself reports it in `Origin` - which since
-      # FASE 20 is the WAF (:8000), the one public edge, NOT the frontend container's own
+      # is the WAF (:8000), the one public edge, NOT the frontend container's own
       # host-mapped port.
       #
-      # FASE 26 incident: this was `http://localhost:8083` (the frontend's direct port), left over
+      # incident: this was `http://localhost:8083` (the frontend's direct port), left over
       # from the pre-WAF topology. A browser loading the SPA from the WAF sends
       # `Origin: http://localhost:8000` on its API calls, Spring's CORS filter rejected it, and
       # every write from the real UI failed with **403** - while the API itself was perfectly
@@ -427,14 +427,14 @@ services:
       # ModSecurity was ruled out as the source by its own audit log (`is_interrupted: false`,
       # empty `messages`), and the 403 carried `Vary: Origin` - the CORS filter's fingerprint.
       INSURANCE_AI_ALLOWED_ORIGIN: ${INSURANCE_AI_ALLOWED_ORIGIN:-http://localhost:8000}
-      # FASE 19: the gateway independently validates JWTs too (defense in depth) - same internal/
+      # the gateway independently validates JWTs too (defense in depth) - same internal/
       # external URL split as the backend, see docs/security/IAM_ARCHITECTURE.md section 2.
       INSURANCE_AI_OIDC_JWK_SET_URI: http://keycloak:8080/realms/insurance-ai/protocol/openid-connect/certs
       INSURANCE_AI_OIDC_ISSUER: ${INSURANCE_AI_OIDC_ISSUER:-http://localhost:8180/realms/insurance-ai}
       INSURANCE_AI_OTLP_ENDPOINT: http://otel-collector:4318
       INSURANCE_AI_OTEL_SYSLOG_HOST: otel-collector
       INSURANCE_AI_OTEL_SYSLOG_PORT: "5514"
-    # Same FASE 27 fix as the backend, for the same reason: Logback's SyslogAppender resolves the
+    # Same fix as the backend, for the same reason: Logback's SyslogAppender resolves the
     # container's own hostname at configuration time, so a DNS hiccup would stop the gateway
     # starting at all. The gateway only escaped the incident by having started earlier, under
     # different DNS conditions - it was equally exposed.
@@ -467,7 +467,7 @@ services:
     container_name: insurance-ai-frontend
     restart: unless-stopped
     environment:
-      # FASE 20: the browser now reaches the API through the WAF (the one public edge), not the
+      # the browser now reaches the API through the WAF (the one public edge), not the
       # gateway directly - see waf/ and docs/adr/ADR-016-WAF-EDGE.md. Still overridable for a
       # topology that deliberately bypasses the WAF during development.
       PUBLIC_API_BASE_URL: ${INSURANCE_AI_PUBLIC_API_BASE_URL:-http://localhost:8000}

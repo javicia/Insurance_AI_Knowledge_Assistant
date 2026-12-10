@@ -177,7 +177,7 @@ followed by:
 3. `/actuator/conditions` confirmed `OpenTelemetryAutoConfiguration.OpenTelemetrySdkConfig` and
    `OpenTelemetryAppenderAutoConfiguration.LogbackAppenderConfig` both positively matched.
 
-See `FASE_25_REPORT.md` for the full command-by-command record, including the Docker-deployed
+See el respaldo externo de documentación histórica for the full command-by-command record, including the Docker-deployed
 (not just local `spring-boot:run`) re-verification.
 
 ## 8. Sampling

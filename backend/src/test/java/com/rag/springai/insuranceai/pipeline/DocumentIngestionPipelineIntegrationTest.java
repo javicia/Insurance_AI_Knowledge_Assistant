@@ -40,7 +40,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * End-to-end test of the real FASE 4 pipeline against Testcontainers-provided PostgreSQL and
+ * End-to-end test of the real pipeline against Testcontainers-provided PostgreSQL and
  * Kafka (brief section 10 acceptance test): upload -&gt; SHA-256 -&gt; Kafka
  * ({@code insurance.document.uploaded}) -&gt; PDF extraction -&gt; cleaning -&gt; chunking -&gt;
  * persistence, exercising the real {@code @Service}/{@code @Component} beans, not test doubles.
@@ -48,11 +48,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>Deliberately asserts on chunk creation rather than on the transient {@code PROCESSED}
  * status: this class shares its Spring context (and therefore its {@code
  * DocumentProcessedEventListener}) with the rest of the suite (see {@code
- * docs/testing/TESTCONTAINERS.md}), which also runs FASE 5's {@code EmbedDocumentVersionUseCase}
+ * docs/testing/TESTCONTAINERS.md}), which also runs 's {@code EmbedDocumentVersionUseCase}
  * against the {@code fake} embedding provider - fast enough that a version can already be {@code
  * EMBEDDED} by the time an {@code Awaitility} poll observes it, racing past a {@code PROCESSED}
  * check that used to only ever "work" because a missing real OpenAI key made embedding fail
- * forever in earlier test runs. Chunk existence is FASE 4's actual, stable artifact and is not
+ * forever in earlier test runs. Chunk existence is 's actual, stable artifact and is not
  * affected by that later, unrelated transition.
  */
 @Import(TestcontainersConfiguration.class)

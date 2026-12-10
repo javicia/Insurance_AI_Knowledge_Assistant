@@ -34,7 +34,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * FASE 34 (F33-008): a document version listed in {@code excluded_document_versions} must not be
+ * a document version listed in {@code excluded_document_versions} must not be
  * retrievable by <b>either</b> branch, and everything else must still be.
  *
  * <p>Why both branches are asserted in one test rather than two: hybrid fusion combines the

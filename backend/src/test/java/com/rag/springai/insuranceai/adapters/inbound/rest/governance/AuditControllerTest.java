@@ -24,7 +24,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * Proves the real AUDIT_ACCESS call site (brief FASE 23: "who looked up what execution record,
+ * Proves the real AUDIT_ACCESS call site (brief "who looked up what execution record,
  * and when" is itself security-relevant) emits an event on every access attempt to either
  * endpoint - including a lookup for a traceId that turns out not to exist, since the probe
  * attempt itself is what matters here, not whether it succeeded.
@@ -76,7 +76,7 @@ class AuditControllerTest {
     }
 
     /**
-     * FASE 23 incident follow-up (2026-08-11) - see {@code SecurityErrorHandlerTest}'s identical
+     * incident follow-up (2026-08-11) - see {@code SecurityErrorHandlerTest}'s identical
      * test for the full context: a legitimate audit lookup must still succeed even if security
      * event logging itself throws.
      */

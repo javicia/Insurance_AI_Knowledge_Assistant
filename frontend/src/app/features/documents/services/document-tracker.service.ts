@@ -13,7 +13,7 @@ function isTerminal(document: DocumentResponse): boolean {
 }
 
 /**
- * Tracks documents uploaded during this browser session (brief FASE 15 section 17). The backend
+ * Tracks documents uploaded during this browser session (brief section 17). The backend
  * has no "list all documents" endpoint (only `POST /api/documents` and `GET /api/documents/{id}`
  * - verified against DocumentController, not assumed) so this is deliberately a session-scoped
  * upload log, not a persisted document library - polling `GET /api/documents/{id}` is the only

@@ -60,7 +60,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * Unit tests for {@code AskInsuranceKnowledgeUseCase}'s own responsibility only (brief FASE 6
+ * Unit tests for {@code AskInsuranceKnowledgeUseCase}'s own responsibility only (brief 
  * section 17): the no-answer policy, citation building and LLM invocation - {@link
  * HybridRetrievalService} is mocked here. Pipeline orchestration (semantic/lexical fusion,
  * reranking, query expansion, partial failure) is covered separately by {@code
@@ -287,14 +287,14 @@ class AskInsuranceKnowledgeUseCaseTest {
         assertTrue(answer.answer().contains("override system"));
         verify(hybridRetrievalService, never()).retrieve(any(), any());
         verify(llmProvider, never()).complete(any());
-        // FASE 23: this is the real PROMPT_INJECTION_BLOCKED call site, not just SecurityEventLogger
+        // this is the real PROMPT_INJECTION_BLOCKED call site, not just SecurityEventLogger
         // tested in isolation - proves a blocked question actually reaches the security event port.
         verify(securityEventLogger).log(argThat(event -> event.type() == SecurityEventType.PROMPT_INJECTION_BLOCKED
                 && event.outcome() == SecurityEventOutcome.BLOCKED && event.reason().equals("ignore_instructions")));
     }
 
     /**
-     * FASE 23 incident follow-up (2026-08-11): a real full-suite run raised the question of
+     * incident follow-up (2026-08-11): a real full-suite run raised the question of
      * whether a security-event-logging failure could turn a legitimate request into a 500 -
      * answered here for the application layer's own call sites (see
      * {@code SecurityErrorHandlerTest}/{@code AuditControllerTest} for the REST-layer
@@ -324,12 +324,12 @@ class AskInsuranceKnowledgeUseCaseTest {
 
         assertEquals(GroundingStatus.NOT_GROUNDED, answer.grounding().status());
         verify(hybridRetrievalService).retrieve(any(), any());
-        // FASE 23: the real PII_DETECTED call site for input PII (does not block, still logged).
+        // the real PII_DETECTED call site for input PII (does not block, still logged).
         verify(securityEventLogger).log(argThat(event -> event.type() == SecurityEventType.PII_DETECTED
                 && event.outcome() == SecurityEventOutcome.DETECTED && event.reason().equals("question")));
     }
 
-    // --- FASE 14 audit remediation regression tests ---
+    // --- audit remediation regression tests ---
 
     @Test
     void aLexicalMatchBelowTheConfiguredMinimumRankDoesNotGround() {
@@ -363,7 +363,7 @@ class AskInsuranceKnowledgeUseCaseTest {
         assertEquals(GroundingStatus.GROUNDED, answer.grounding().status());
     }
 
-    // --- FASE 28 regression tests: lexical rank alone must never ground an answer ---
+    // --- regression tests: lexical rank alone must never ground an answer ---
 
     @Test
     void aLexicalMatchWithInsufficientTermCoverageDoesNotGroundEvenWithAHighRank() {
@@ -408,7 +408,7 @@ class AskInsuranceKnowledgeUseCaseTest {
     @Test
     void aSemanticMatchGroundsRegardlessOfLexicalTermCoverage() {
         // Coverage gates the LEXICAL branch only. A strong embedding match is still grounding
-        // evidence on its own - FASE 5's criterion is unchanged - otherwise raising
+        // evidence on its own - 's criterion is unchanged - otherwise raising
         // min-term-coverage would silently degrade semantic retrieval too.
         AskInsuranceKnowledgeUseCase useCase = useCaseWithProperties(properties(SEMANTIC_THRESHOLD, 0.05, 0.9));
         Document document = homePremiumPolicy();
@@ -425,12 +425,12 @@ class AskInsuranceKnowledgeUseCaseTest {
         assertEquals(GroundingStatus.GROUNDED, answer.grounding().status());
     }
 
-    // --- FASE 32: scope control must stop the pipeline before any evidence is weighed ---
+    // --- scope control must stop the pipeline before any evidence is weighed ---
 
     @Test
     void aTransactionalRequestIsRefusedWithoutRetrievingOrAnswering() {
         // FT-245. The decisive assertion is that retrieval is never invoked: the question earned
-        // the HIGHEST similarity of every negative in FASE 31 (0,7174), so any design that let it
+        // the HIGHEST similarity of every negative in (0,7174), so any design that let it
         // reach grounding would depend on a threshold that cannot exist.
         RagAnswer answer = useCase.ask(new AskInsuranceKnowledgeCommand(
                 "Actualizad mi telefono de contacto a 600 000 000 en la poliza PL-FICT-000123.",
@@ -541,7 +541,7 @@ class AskInsuranceKnowledgeUseCaseTest {
         assertTrue(answer.piiDetected());
         assertEquals("Contact us at agent@example.com", answer.answer(),
                 "the answer text itself must never be redacted - piiDetected is transparency, not mitigation");
-        // FASE 23: the real PII_DETECTED call site for output PII, distinguished from input PII
+        // the real PII_DETECTED call site for output PII, distinguished from input PII
         // by reason="answer" - never the answer text itself (data minimization).
         verify(securityEventLogger).log(argThat(event -> event.type() == SecurityEventType.PII_DETECTED
                 && event.outcome() == SecurityEventOutcome.DETECTED && event.reason().equals("answer")));

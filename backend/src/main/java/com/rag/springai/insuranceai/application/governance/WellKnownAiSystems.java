@@ -3,7 +3,7 @@ package com.rag.springai.insuranceai.application.governance;
 import com.rag.springai.insuranceai.domain.aisystem.AiSystemId;
 
 /**
- * Fixed identity of the one AI system this PoC registers (brief FASE 9 section 49's governance
+ * Fixed identity of the one AI system this PoC registers (brief section 49's governance
  * demo) - seeded by {@code V5__ai_governance.sql}. A single constant shared by every collaborator
  * that needs to reference it ({@code AskInsuranceKnowledgeUseCase}, {@code ModelRegistrySeeder})
  * rather than duplicating the literal UUID.

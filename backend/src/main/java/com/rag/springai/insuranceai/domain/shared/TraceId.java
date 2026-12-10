@@ -12,7 +12,7 @@ import java.util.UUID;
 public record TraceId(String value) {
 
     /**
-     * FASE 25 (Distributed Tracing): deliberately {@code "correlationId"}, not {@code "traceId"}
+     * deliberately {@code "correlationId"}, not {@code "traceId"}
      * - once real distributed tracing is on the classpath (Micrometer Tracing + OTel), Spring
      * Boot auto-populates MDC keys {@code traceId}/{@code spanId} itself with the real W3C trace/
      * span IDs. Reusing that same key name for this class's own header-propagated business

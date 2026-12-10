@@ -5,7 +5,7 @@ import java.util.UUID;
 
 /**
  * Identity of a {@link DocumentChunk} aggregate. Deliberately independent of
- * {@link DocumentVersionId}: chunks are persisted, queried and (starting FASE 5) embedded and
+ * {@link DocumentVersionId}: chunks are persisted, queried and (starting ) embedded and
  * vector-indexed one at a time, never as part of loading their parent version.
  */
 public record DocumentChunkId(UUID value) {

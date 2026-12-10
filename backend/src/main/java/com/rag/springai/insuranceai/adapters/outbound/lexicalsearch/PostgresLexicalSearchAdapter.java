@@ -29,7 +29,7 @@ import java.util.UUID;
  * {@code docs/adr/ADR-006-ADVANCED-RAG-RETRIEVAL-STRATEGY.md} for why PostgreSQL FTS was chosen
  * over introducing Elasticsearch/OpenSearch for this PoC.
  *
- * <p><b>Spanish, OR-semantics and term coverage (FASE 28).</b> This previously used {@code
+ * <p><b>Spanish, OR-semantics and term coverage.</b> This previously used {@code
  * websearch_to_tsquery('english', ?)}, which combined two defects: the {@code 'english'}
  * configuration does not stem Spanish and does not recognize Spanish stopwords (so {@code la},
  * {@code de}, {@code por} became mandatory searchable lexemes), and {@code
@@ -46,7 +46,7 @@ import java.util.UUID;
  * AskInsuranceKnowledgeUseCase} from {@link LexicalSearchResult#termCoverage()}, which is why
  * loosening matching does not loosen grounding. See {@code docs/rag/AUDITORIA_RAG_ES.md}.
  *
- * <p><b>Why the result window is top-k by rank PLUS the best candidate by coverage (FASE 35).</b>
+ * <p><b>Why the result window is top-k by rank PLUS the best candidate by coverage.</b>
  * This used to be a plain {@code ORDER BY lexical_rank DESC LIMIT top-k}, which selected
  * candidates by one criterion and had them judged by another: {@code ts_rank_cd} decided who
  * survived the cut, while {@code termCoverage} decides whether anything is evidence. The
@@ -80,7 +80,7 @@ import java.util.UUID;
 public class PostgresLexicalSearchAdapter implements LexicalSearchPort {
 
     /**
-     * Must be the SAME table the vector adapter uses (FASE 31): the lexical and semantic branches
+     * Must be the SAME table the vector adapter uses: the lexical and semantic branches
      * fuse candidates by chunk id, so reading them from different tables would fuse two different
      * corpora and the RRF ranks would be meaningless. Both default to {@code vector_store} and
      * both read {@code insurance-ai.rag.vector-table}, so they cannot be pointed apart by
@@ -104,7 +104,7 @@ public class PostgresLexicalSearchAdapter implements LexicalSearchPort {
     private final String tableName;
 
     /**
-     * FASE 36 (bloque 3): si el retrieval incluye los documentos marcados como `TEST_FIXTURE` en
+     * si el retrieval incluye los documentos marcados como `TEST_FIXTURE` en
      * `document_corpus_scope`. Falso en el despliegue funcional; verdadero sólo donde las pruebas
      * necesitan ese material (entorno aislado o perfil de pruebas). Es configuración del entorno,
      * no una decisión por consulta.
@@ -145,7 +145,7 @@ public class PostgresLexicalSearchAdapter implements LexicalSearchPort {
                            (SELECT count(*)
                             FROM unnest(query_tsquery.terms) AS term
                             WHERE term = ANY (tsvector_to_array(content_tsv))) AS matched_term_count,
-                           -- FASE 34 (FT-148): cuantos lexemas de la pregunta no aparecen en NINGUN
+                           -- cuantos lexemas de la pregunta no aparecen en NINGUN
                            -- chunk del corpus. Es propiedad de la PREGUNTA frente al corpus, no de
                            -- la fila, asi que vale lo mismo en todas las filas devueltas; se
                            -- calcula aqui para no anadir un viaje extra a la base en cada consulta.

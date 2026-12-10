@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The evidence bar (FASE 28) plus the corpus-absence rule added in FASE 34 for FT-148.
+ * The evidence bar plus the corpus-absence rule added in for FT-148.
  *
  * <p>Production thresholds, deliberately: semantic 0,65, min-rank 0,05, coverage 0,60. A test of a
  * grounding rule written against permissive thresholds would pass whatever the rule said.
@@ -66,7 +66,7 @@ class SufficientEvidencePolicyTest {
 
     @Test
     void lexicalRankAloneIsNeverSufficient() {
-        // FASE 28: ts_rank_cd is unnormalized, so a high rank against an unrelated chunk means
+        // ts_rank_cd is unnormalized, so a high rank against an unrelated chunk means
         // nothing. Coverage is the query-length-normalized signal that may ground.
         assertFalse(policy.isSufficient(candidate(null, 5.0, 0.25, false)));
     }

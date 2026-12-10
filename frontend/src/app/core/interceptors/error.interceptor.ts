@@ -41,7 +41,7 @@ const FALLBACK_MESSAGES: Readonly<Record<number, string>> = {
 };
 
 /**
- * FASE 34 (F33-012). Two very different 403s were indistinguishable to a user. The backend's own
+ * (F33-012). Two very different 403s were indistinguishable to a user. The backend's own
  * body carries an accurate but developer-facing sentence ("authenticated principal does not have
  * the required authority..."), which was shown verbatim; a request stopped by ModSecurity at the
  * edge never reaches the backend and so has no JSON body at all, fell to the generic fallback, and

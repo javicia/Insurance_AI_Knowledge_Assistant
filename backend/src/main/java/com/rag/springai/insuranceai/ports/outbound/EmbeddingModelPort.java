@@ -6,7 +6,7 @@ import com.rag.springai.insuranceai.domain.rag.EmbeddingVector;
 
 /**
  * Outbound port for turning text into an {@link EmbeddingVector}. Implemented by a Spring
- * AI-backed adapter (FASE 5, {@code adapters.outbound.embeddings}) - the domain and
+ * AI-backed adapter - the domain and
  * application layers never see Spring AI's {@code EmbeddingModel} type.
  */
 public interface EmbeddingModelPort {
@@ -20,7 +20,7 @@ public interface EmbeddingModelPort {
     EmbeddingModelDescriptor descriptor();
 
     /**
-     * The full identity of the vector space this port produces (FASE 34, bloque E): the descriptor
+     * The full identity of the vector space this port produces: the descriptor
      * plus the three things it cannot express - the immutable digest of the weights, the
      * preprocessing version, and whether the output is normalized.
      *

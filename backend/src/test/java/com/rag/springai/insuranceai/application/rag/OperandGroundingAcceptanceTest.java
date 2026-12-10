@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The acceptance battery for numeric operand grounding (FASE 36, bloque O2).
+ * The acceptance battery for numeric operand grounding.
  *
  * <p><b>Why this battery exists and why it is not built around one example.</b> The defect that
  * prompted it was measured on the deployed system: asked for the indemnity with a <b>600 €</b>
@@ -318,7 +318,7 @@ class OperandGroundingAcceptanceTest {
      * de 5.000 €" gives {@code ASSESSED_DAMAGE}, but a bare "5.000 €" gives nothing - no conflict
      * can be detected for that role, so a substitution within an unroled quantity stays
      * derivable. This test records the boundary as a fact; closing it needs the structured
-     * generation of bloque 7, where the model emits operands instead of prose.
+     * structured generation, where the model emits operands instead of prose.
      */
     /**
      * A second residual limitation, and the trade-off that produced it.
@@ -332,8 +332,8 @@ class OperandGroundingAcceptanceTest {
      * worse: one real question produced fourteen spurious conflicts, and the system went from
      * answering numeric questions wrongly to <b>abstaining on all of them</b> - the outcome the
      * brief rules out in as many words. So the narrow window is chosen deliberately, with this
-     * gap as its known cost. Closing it properly needs the structured generation of bloque 7,
-     * where operands arrive labelled instead of being inferred from prose.
+     * gap as its known cost. Closing it properly needs structured generation, where operands
+     * arrive labelled instead of being inferred from prose.
      */
     @Test
     @DisplayName("limite residual: una enumeracion eliptica deja la cifra sin rol")

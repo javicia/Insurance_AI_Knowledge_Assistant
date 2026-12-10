@@ -11,9 +11,9 @@ import java.util.regex.Pattern;
 
 /**
  * A number stated in Spanish insurance text, with its unit and the literal that produced it
- * (FASE 36, bloque 8).
+ *.
  *
- * <p><b>Why this type exists.</b> The FASE 35 measurement found that 15,7 % of grounded answers
+ * <p><b>Why this type exists.</b> The measurement found that 15,7 % of grounded answers
  * presented a <em>different</em> amount from the one the documentation supports - 4.100/4.700/5.600
  * where the answer was 4.400 €, 7.500/10.000/11.000 where it was 7.000 €. Detecting that requires
  * comparing numbers, and comparing numbers requires parsing them correctly first. In Spanish
@@ -88,6 +88,27 @@ public record NumericFigure(BigDecimal value, Unit unit, String literal) {
      * the thousands-separated form must be tried before the plain one, or {@code 4.400} would be
      * read as {@code 4}.
      */
+    /**
+     * The optional unit that may follow a number, with or without a space.
+     *
+     * <p>Split out of {@link #NUMBER} and composed from four named parts. Inlined, the single
+     * expression reached a complexity of 34 against a limit of 20 - and a regular expression
+     * nobody can read is a regular expression nobody can safely change, which matters here
+     * because a missed unit makes a figure invisible to verification rather than merely
+     * unmatched.
+     *
+     * <p>Order is load-bearing: {@code eur} must precede the foreign currencies, and the symbol
+     * alternatives must precede the word-boundary ones so {@code \b} cannot cut inside a symbol.
+     */
+    private static final String PERCENT_UNITS = "%|por ?ciento";
+    private static final String EURO_UNITS = "eur(?:os)?\\b|€";
+    private static final String FOREIGN_UNITS =
+            "usd\\b|d[oó]lar(?:es)?\\b|\\$|gbp\\b|libras?\\b|£|chf\\b|francos?\\b";
+    private static final String PERIOD_UNITS =
+            "d[ií]as?\\b|mes(?:es)?\\b|a[nñ]os?\\b";
+    private static final String UNIT_ALTERNATIVES =
+            PERCENT_UNITS + "|" + EURO_UNITS + "|" + FOREIGN_UNITS + "|" + PERIOD_UNITS;
+
     private static final Pattern NUMBER = Pattern.compile(
             "(?<num>"
                     // 4.400 | 1.234.567 | 4.400,50
@@ -97,15 +118,8 @@ public record NumericFigure(BigDecimal value, Unit unit, String literal) {
                     // 4400 | 75
                     + "|\\d+"
                     + ")"
-                    // Unidad opcional inmediatamente despues, con o sin espacio. El orden importa:
-                    // `eur` antes que las divisas extranjeras, y `usd|dolar|\$` antes de que `\b`
-                    // pueda cortar en mitad de un simbolo.
-                    + "\\s*(?<unit>%|por ?ciento|eur(?:os)?\\b|€"
-                    + "|usd\\b|dolar(?:es)?\\b|dólar(?:es)?\\b|\\$"
-                    + "|gbp\\b|libras?\\b|£"
-                    + "|chf\\b|francos?\\b"
-                    + "|dias?\\b|días?\\b|meses?\\b|mes\\b|anos?\\b|años?\\b)?",
-            Pattern.CASE_INSENSITIVE);
+                    + "\\s*(?<unit>" + UNIT_ALTERNATIVES + ")?",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
 
     /**
      * Extracts every number from {@code text}, in order of appearance.
@@ -201,11 +215,11 @@ public record NumericFigure(BigDecimal value, Unit unit, String literal) {
      * Figures worth verifying: <b>amounts and percentages only</b>.
      *
      * <p>{@link Unit#COUNT} is excluded because in practice a bare number is a list marker, a
-     * section reference or a document version, and the FASE 35 analysis showed those dominate -
+     * section reference or a document version, and the previous analysis showed those dominate -
      * reporting them would bury real findings under formatting noise.
      *
      * <p>{@link Unit#DAYS} is excluded too, and that is a <b>correction</b> made after the first
-     * FASE 36 benchmark of 255 cases measured the consequences of including it. Periods produced
+     * benchmark of 255 cases measured the consequences of including it. Periods produced
      * false positives for two reasons, both of them mine:
      *
      * <ul>

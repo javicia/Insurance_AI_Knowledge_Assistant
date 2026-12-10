@@ -4,7 +4,7 @@ import java.util.Objects;
 
 /**
  * What actually happened when one {@link EvaluationCase} was run through
- * {@code AskInsuranceKnowledgeUseCase} (brief FASE 10 section 10).
+ * {@code AskInsuranceKnowledgeUseCase} (brief section 10).
  *
  * <p>{@code sourceHit} and {@code reciprocalRank} are {@code null} whenever {@code
  * expectedOutcome} is {@link ExpectedOutcome#NO_ANSWER} - there is no expected document to

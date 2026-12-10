@@ -22,7 +22,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * FASE 17 (IAM) - the endpoint/authority enforcement matrix (brief section 5):
+ * the endpoint/authority enforcement matrix (brief section 5):
  *
  * <pre>
  * Endpoint                        | Anonymous | AI_USER | GOVERNANCE_ADMIN | AI_AUDITOR | AI_EVALUATION_ADMIN
@@ -250,7 +250,7 @@ class SecurityAuthorizationIntegrationTest {
     }
 
     /**
-     * FASE 23 incident follow-up (2026-08-11): a real full-suite run failed with a Postgres
+     * incident follow-up (2026-08-11): a real full-suite run failed with a Postgres
      * {@code duplicate key value violates unique constraint "ai_systems_name_key"} - root-caused
      * to {@code governanceWriteWithGovernanceWriteAuthorityIsAllowedPastAuthorization} (the only
      * one of the three tests using this body that actually reaches the database - the other two

@@ -26,16 +26,16 @@ import java.util.Optional;
 /**
  * Runs an {@link EvaluationCase} list through the real {@link AskInsuranceKnowledgeUseCase} - the
  * same use case {@code POST /api/chat} calls, not a shortcut around retrieval/grounding/LLM - and
- * persists the resulting {@link EvaluationRun} (brief FASE 10 section 10).
+ * persists the resulting {@link EvaluationRun} (brief section 10).
  *
  * <p>Each case's {@code actualOutcome} collapses {@link RagAnswer}'s {@code GroundingStatus} to
  * {@link ExpectedOutcome}: {@code GROUNDED -> GROUNDED}, {@code NOT_GROUNDED -> NO_ANSWER}. This
  * is a deliberate simplification - {@code NOT_GROUNDED} is also what a blocked (prompt-injection)
  * request produces (see {@code RagAnswer#blocked}), but {@code InsuranceEvaluationDataset}
- * contains no injection cases (that resistance is already exercised by FASE 8's {@code
+ * contains no injection cases (that resistance is already exercised by 's {@code
  * SecurityGuardrailIntegrationTest}), so the collapse never actually conflates the two here.
  *
- * <p><b>Incompatible with the general-AI fallback (FASE 28), by design.</b> That collapse breaks
+ * <p><b>Incompatible with the general-AI fallback, by design.</b> That collapse breaks
  * down for {@link com.rag.springai.insuranceai.application.rag.AnswerMode#GENERAL_AI_UNVERIFIED}:
  * such an answer is {@code NOT_GROUNDED}, so it would be scored as a no-answer - but the system
  * did answer, from general knowledge. Every {@code NO_ANSWER} case in the dataset would then

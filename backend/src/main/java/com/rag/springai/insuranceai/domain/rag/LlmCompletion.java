@@ -8,7 +8,7 @@ import java.util.Objects;
  * (brief section 6/7) - {@code inputTokens}/{@code outputTokens} are plain integers, not
  * Spring AI's {@code Usage} nor any SDK type.
  *
- * <p><b>Why token counts belong here (FASE 27, benchmarking):</b> they are not a benchmarking
+ * <p><b>Why token counts belong here:</b> they are not a benchmarking
  * concept bolted onto the result - they are simply part of what the provider answered, exactly
  * like the text itself. Anything downstream (cost calculation, metrics) derives from them, but
  * this record does not know or care about that. Keeping them here is also the only way to

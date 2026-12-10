@@ -11,7 +11,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Deterministic, bounded, optional query expansion (brief FASE 6 section 13/14): looks up each
+ * Deterministic, bounded, optional query expansion (brief section 13/14): looks up each
  * word of the question in a small, explicit, hardcoded synonym map and returns at most {@code
  * maxExpandedTerms} additional terms. Disabled by default ({@code
  * insurance-ai.rag.query-expansion.enabled: false}).
@@ -35,11 +35,11 @@ import java.util.regex.Pattern;
 public class QueryExpander {
 
     /**
-     * Unicode-aware since FASE 29 (previously {@code [a-z0-9]+}, which split every accented
+     * Unicode-aware since (previously {@code [a-z0-9]+}, which split every accented
      * Spanish word at the accent - {@code "daños"} became {@code ["da", "os"]}, so no accented
      * word could ever match a synonym key). This is a tokenization fix only; it deliberately
      * changes no entry of {@link #SYNONYMS}, because the map's content is a business/actuarial
-     * question, not an engineering one - see this class's note below and FASE 28's DEF-07.
+     * question, not an engineering one - see this class's note below and 's DEF-07.
      */
     private static final Pattern WORD_PATTERN = Pattern.compile("[\\p{L}\\p{N}]+",
             Pattern.UNICODE_CHARACTER_CLASS);

@@ -3,10 +3,10 @@ package com.rag.springai.insuranceai.domain.aisystem;
 import java.util.Objects;
 
 /**
- * Aggregate root of the AI System Registry (brief FASE 9 section 10): the first-class record of
+ * Aggregate root of the AI System Registry (brief section 10): the first-class record of
  * what an AI system is for, who owns it, what it must never be used for, and what human
  * oversight it requires. This project registers exactly one: "Insurance Knowledge Assistant"
- * (see the FASE 9 Flyway seed data and {@code docs/governance/AI_GOVERNANCE.md}).
+ * (see the previous Flyway seed data and {@code docs/governance/AI_GOVERNANCE.md}).
  */
 public final class AiSystem {
 

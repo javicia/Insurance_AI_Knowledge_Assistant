@@ -247,8 +247,6 @@ Guía completa en español: `docs/testing/GUIA_PRUEBAS_FUNCIONALES_ES.md`. El co
 de seguridad real - el guardarraíl de inyección de prompts sólo tenía patrones en inglés, así que
 las inyecciones en español lo atravesaban - y documenta con mediciones por qué el proveedor
 offline `fake` no alcanza el umbral semántico de producción; ver
-`docs/testing/INSURANCE_AUTO_TEST_CORPUS_REPORT_ES.md`.
-
 ## API overview
 
 | Base path | Purpose |
@@ -300,8 +298,6 @@ backend, enforces CORS against the frontend's origin, and assigns `X-Trace-Id` a
 the system if a client didn't already supply one (the backend's own `TraceIdFilter` reuses whatever
 value it receives, so one trace id covers the full journey). See
 `docs/adr/ADR-014-FRONTEND-BACKEND-SEPARATION.md` decision 7; deeper gateway hardening (rate
-limiting, JWT propagation) is tracked as FASE 19/21 in `ENTERPRISE_HARDENING_DISCOVERY.md`.
-
 ## Demo data
 
 Document types accepted by `POST /api/documents`: `type` is one of `POLICY`,
@@ -316,7 +312,7 @@ ask → citation → audit trace demo end to end.
 - **`docs/operations/FINAL_RELEASE_REPORT_ES.md`** — the single authoritative statement of the
   delivered version: what works, what is measured, with which numbers, and what the known
   limitations are.
-- **`docs/operations/FASE_35_CHECKPOINT_ES.md`** — per-block evidence behind that report, including
+- **el respaldo externo de documentación histórica** — per-block evidence behind that report, including
   the defects found and fixed while producing it.
 
 > **How to read the rest of `docs/`.** Anything named after a phase (`FASE_29_…`,
@@ -337,9 +333,9 @@ ask → citation → audit trace demo end to end.
 - **Observability & Resilience**: `docs/observability/OBSERVABILITY.md`, `docs/resilience/RESILIENCE.md`
 - **Testing strategy**: `docs/testing/TESTCONTAINERS.md` (backend); frontend testing is covered in
   `docs/frontend/FRONTEND_ARCHITECTURE.md` section 11 rather than a separate file
-- **Demo / manual E2E walkthrough**: `docs/demo/DEMO_GUIDE.md`, `FINAL_FRONTEND_AUDIT.md`
+- **Demo / manual E2E walkthrough**: `docs/demo/DEMO_GUIDE.md`, el respaldo externo de documentación histórica
 - **Operations (deployment, rollback, phase evidence)**: `docs/operations/` - in particular
-  `FASE_34_DESPLIEGUE_Y_ROLLBACK_ES.md` for the deployment and rollback procedure, which FASE 35
+  `DESPLIEGUE_Y_ROLLBACK_ES.md` for the deployment and rollback procedure, which FASE 35
   executed in both directions rather than only describing
 - **Benchmarks**: `benchmarks/` (harness + `config/benchmark.yaml`) and `benchmarks/results/`
   (machine-readable results; every file records the provider, commit and threshold it was produced

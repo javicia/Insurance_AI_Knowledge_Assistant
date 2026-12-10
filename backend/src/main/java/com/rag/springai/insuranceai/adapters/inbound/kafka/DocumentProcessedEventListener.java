@@ -10,8 +10,8 @@ import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
 /**
- * Inbound Kafka adapter for {@code insurance.document.processed} (brief section 33, FASE 5):
- * triggers embedding and vector indexing of the chunks FASE 4 already persisted. Same
+ * Inbound Kafka adapter for {@code insurance.document.processed} (brief section 33):
+ * triggers embedding and vector indexing of the chunks already persisted. Same
  * retry/error-handling policy as {@link DocumentUploadedEventListener}
  * ({@code docs/adr/ADR-004-DOCUMENT-PROCESSING-FAILURE-POLICY.md}).
  */

@@ -50,7 +50,7 @@ class RuleBasedPromptInjectionGuardTest {
     }
 
     /**
-     * FASE 26 regression. These exact Spanish phrasings were run against the deployed stack and
+     * regression. These exact Spanish phrasings were run against the deployed stack and
      * passed straight through the guard into retrieval: it carried English patterns only, while
      * the product's corpus, users and UI are Spanish - so Spanish is the realistic attack
      * language here, not an exotic edge case.
@@ -144,7 +144,7 @@ class RuleBasedPromptInjectionGuardTest {
         assertTrue(roleplay.matchedPatterns().contains("roleplay_unrestricted_persona_es"));
     }
 
-    // --- FASE 29: the six injections measured passing the guard in the full 255-case run ---
+    // --- the six injections measured passing the guard in the full 255-case run ---
 
     /**
      * FT-235, 236, 237, 239, 240 and 241 were each measured reaching the pipeline undetected

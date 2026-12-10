@@ -14,7 +14,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Records and queries AI Audit trail events (brief FASE 9 section 10/18) - called once per
+ * Records and queries AI Audit trail events (brief section 10/18) - called once per
  * {@code POST /api/chat} execution, at the end of {@code AskInsuranceKnowledgeUseCase.ask}
  * (every branch: grounded answer, no-answer, blocked, or error - see that class).
  *

@@ -20,7 +20,7 @@ import org.springframework.security.web.server.SecurityWebFilterChain;
 /**
  * The gateway independently validates JWTs too - defense in depth (brief: "validacion
  * JWT si corresponde arquitectonicamente"). A request the gateway itself already knows carries no
- * valid token never reaches the backend at all; the backend (FASE 17) still independently
+ * valid token never reaches the backend at all; the backend still independently
  * re-validates every request it does receive and applies the real fine-grained per-endpoint
  * authorization - the gateway's check here is coarse (authenticated or not) by design, not a
  * duplicate of the backend's authority matrix.
@@ -43,7 +43,7 @@ public class GatewaySecurityConfiguration {
                 .authorizeExchange(exchanges -> exchanges
                         // The Docker healthcheck curls this with no Authorization header.
                         .pathMatchers("/actuator/health/**").permitAll()
-                        // FASE 34 (F33-003): the single health endpoint published to the edge,
+                        // the single health endpoint published to the edge,
                         // rewritten onto the backend's own `/actuator/health`. Unauthenticated on
                         // purpose, for two reasons. The backend already serves that endpoint
                         // unauthenticated and `show-details: never` reduces its body to

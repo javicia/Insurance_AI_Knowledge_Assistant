@@ -2,7 +2,7 @@
   <header class="evaluation-page__header">
     <div>
       <h1>Evaluation</h1>
-      <!-- FASE 34 (F33-009): the screen showed 100 % on every metric and read as "the system is
+      <!-- (F33-009): the screen showed 100 % on every metric and read as "the system is
            perfect", while it was in fact a 7-case built-in smoke dataset. The scope of what is
            being measured is now stated next to the result instead of having to be inferred from a
            case count inside each card. -->
@@ -18,7 +18,7 @@
     </button>
   </header>
 
-  <!-- FASE 35 (bloque 7): F33-009 was only half closed. The header above correctly stopped
+  <!-- F33-009 was only half closed. The header above correctly stopped
        claiming the built-in set was the system's quality, but the screen still had no way to show
        what the quality actually is. This panel is that measurement: the full 255-case dataset, run
        by the benchmark harness against this deployment through the WAF, read-only. -->
@@ -80,14 +80,14 @@
     }
   }
 
-  <!-- FASE 34 (F33-004): a refused or failed run is reported, not swallowed. -->
+  <!-- (F33-004): a refused or failed run is reported, not swallowed. -->
   @if (runError(); as error) {
     <p class="evaluation-page__run-error" role="alert">
       The evaluation could not be started: {{ error.message }}
     </p>
   }
 
-  <!-- FASE 34 (F33-004): a failed load is never presented as "no runs yet". -->
+  <!-- (F33-004): a failed load is never presented as "no runs yet". -->
   @if (loadError(); as error) {
     @if (error.status === 403) {
       <app-empty-state
@@ -117,7 +117,7 @@
           <div class="evaluation-run__header">
             <div>
               <h2>{{ run.datasetName }}</h2>
-              <!-- FASE 34 (F33-017): the raw ISO instant with microseconds was unreadable. -->
+              <!-- (F33-017): the raw ISO instant with microseconds was unreadable. -->
               <p class="evaluation-run__meta">
                 {{ run.completedAt | date: 'medium' }} · {{ run.metrics.totalCases }} cases
               </p>

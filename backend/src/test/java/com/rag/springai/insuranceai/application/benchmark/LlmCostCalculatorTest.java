@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * FASE 27 (benchmarking). The arithmetic here is trivial by design - what these tests actually
+ * (benchmarking). The arithmetic here is trivial by design - what these tests actually
  * pin down is the honesty of the result: that prices really come from configuration rather than
  * from a constant, that an estimate is never returned looking like a measurement, and above all
  * that a completion whose provider reported no tokens produces "not available" rather than a

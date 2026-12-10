@@ -10,7 +10,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Reads what each number in a Spanish insurance sentence <em>is</em> (FASE 36, bloque O2).
+ * Reads what each number in a Spanish insurance sentence <em>is</em>.
  *
  * <p>Needed because {@link NumericClaimVerifier} compared values and nothing else, so it accepted
  * <em>"5.000 − 300 = 4.700 €"</em> for a question that had supplied a 600 € deductible: 300 € was
@@ -107,7 +107,7 @@ public final class OperandRoleReader {
      *
      * <p>Only {@linkplain NumericFigure#isMaterial() material} figures are returned - amounts and
      * percentages. Bare counts are list markers and article numbers, and periods were measured in
-     * FASE 36 to produce false positives through conversions the corpus never states.
+     * to produce false positives through conversions the corpus never states.
      */
     public static List<NumericOperand> read(String text, NumericOperand.Provenance provenance) {
         if (text == null || text.isBlank()) {

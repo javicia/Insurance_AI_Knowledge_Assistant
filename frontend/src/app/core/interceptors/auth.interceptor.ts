@@ -5,7 +5,7 @@ import { AuthService } from '../auth/auth.service';
 import { API_BASE_URL } from '../config/api.config';
 
 /**
- * FASE 18: attaches `Authorization: Bearer <access_token>` to every request this app makes to its
+ * attaches `Authorization: Bearer <access_token>` to every request this app makes to its
  * own API (the gateway, via `PUBLIC_API_BASE_URL`) - never to third-party requests (e.g. the
  * Google Fonts stylesheet links in index.html are plain `<link>` tags, never routed through
  * `HttpClient`, so this interceptor never sees them anyway, but the explicit `startsWith` guard

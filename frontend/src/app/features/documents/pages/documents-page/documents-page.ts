@@ -23,7 +23,7 @@ export class DocumentsPage {
   protected readonly documentStatusVariant = documentStatusVariant;
 
   /**
-   * FASE 34 (F33-018): the id of a cited document, arriving as `?document=<id>` from a citation
+   * the id of a cited document, arriving as `?document=<id>` from a citation
    * card (bound by `withComponentInputBinding`). This screen otherwise lists only what the current
    * browser session uploaded - there is no list-all endpoint - so a cited document is fetched on
    * its own through `GET /api/documents/{id}` rather than looked for in a list that will not

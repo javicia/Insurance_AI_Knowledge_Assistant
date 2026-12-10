@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Runs {@link InsuranceLineClassifier} over the entire 255-case evaluation dataset and fails if it
- * would refuse a question the dataset expects to be answered (FASE 36, bloque 2).
+ * would refuse a question the dataset expects to be answered.
  *
  * <p><b>Why this test exists.</b> The classifier's job is to refuse questions from other insurance
  * lines, and that half is easy to get right. The dangerous half is the opposite error: refusing
