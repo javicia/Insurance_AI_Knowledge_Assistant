@@ -62,7 +62,7 @@ EXPOSE 8080
 # already container-memory-aware) and can be overridden per deployment without rebuilding.
 ENV JAVA_OPTS=""
 
-# FASE 34 (Block A): the image records which source it was built from and reports it at
+# the image records which source it was built from and reports it at
 # /actuator/info (DeploymentIdentityContributor). The FASE 33 audit could not establish whether
 # the running container held the code the repository contained - and it was right to be
 # suspicious, because it did not. Baked into the runtime stage so the coordinates travel with the

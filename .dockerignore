@@ -1,0 +1,56 @@
+# Build context for the all-in-one image. The context is the repository root, so without this
+# file Docker would ship the Maven cache, node_modules, every benchmark result and the external
+# backups into the daemon before the first instruction runs.
+
+# --- build output and caches
+**/target/
+**/node_modules/
+**/dist/
+**/.angular/
+**/__pycache__/
+**/.mvn/wrapper/*.jar
+**/.gradle/
+
+# --- tests and their fixtures: not needed to RUN the application, and the suites execute on the
+#     host where Testcontainers has a Docker socket
+backend/src/test/
+gateway/src/test/
+e2e/
+test-data/
+**/*.spec.ts
+**/playwright-report*/
+**/test-results/
+**/coverage/
+
+# --- measurement artefacts and evidence (hundreds of MB, none of it runtime)
+benchmarks/results/
+backups/
+target-audit/
+scripts/
+
+# --- documentation
+docs/
+*.md
+!README.md
+
+# --- local state and anything that could carry a secret
+.git/
+.github/
+.env
+.env.*
+!.env.example
+**/*.log
+**/*.pem
+**/*.key
+**/*.p12
+**/*.jks
+
+# --- compose files: the image must not contain the files that orchestrate it
+docker-compose*.yml
+compose*.y*ml
+
+# --- editor and OS noise
+.idea/
+.vscode/
+**/.DS_Store
+Thumbs.db

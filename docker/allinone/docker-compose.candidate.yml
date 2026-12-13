@@ -1,0 +1,131 @@
+# Isolated validation of the all-in-one image. NOT the deployment file.
+#
+# The point of this file is that it can be wrong without costing anything: its own Compose project
+# name, its own published ports and - the part that matters - its own volumes. The live deployment
+# keeps `insurance-knowledge-assistant_postgres-data` with 37 documents, 1.661 chunks and 4.470
+# audit records in it; this project writes to `insurance-ai-candidate_*` instead, so a failed
+# start, a bad migration or an accidental initdb destroys a copy and nothing else.
+#
+# The data under test is restored from the verified backup
+# (_rag_springai_backups/volumes-2026-12-11T091223Z/postgres-all.sql), so the counts can be
+# compared against the baseline captured at the same moment rather than against a guess.
+#
+# Ports are shifted by 10.000 (18000/18180) because the live deployment is still serving on
+# 8000/8180 and both must run at once to be compared. That shift is also what forced env.js and
+# the CSP to be generated at startup instead of baked in - see bin/init-frontend.sh.
+name: insurance-ai-candidate
+
+volumes:
+  candidate-postgres-data:
+  candidate-kafka-data:
+  candidate-keycloak-data:
+  candidate-otel-data:
+
+services:
+  app:
+    image: insurance-knowledge-assistant:candidate
+    container_name: insurance-ai-candidate
+    # `no`, not unless-stopped: during validation a crash must stay crashed so the logs can be
+    # read. The deployment file is the one that restarts.
+    restart: "no"
+    # Same value as the deployment file, so the stop being validated here is the stop that will be
+    # used. See that file for the measurement: 57 s for every service except Kafka, which took
+    # 280 s on its own until controlled shutdown and the missing timeout-kill were fixed.
+    stop_grace_period: 180s
+    # Ollama runs natively on the Windows host, outside every container. On Docker Desktop
+    # host.docker.internal already resolves; this mapping is what makes the same file work on a
+    # Linux host, where it does not.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "18000:8000"
+      - "18180:8180"
+    volumes:
+      - candidate-postgres-data:/var/lib/postgresql/data
+      - candidate-kafka-data:/var/lib/kafka/data
+      - candidate-keycloak-data:/opt/keycloak/data
+      - candidate-otel-data:/var/lib/otel
+      # Read-only, exactly as in the multi-container deployment: the Evaluation screen reads the
+      # authoritative benchmark results and there is deliberately no write path, so quality
+      # metrics cannot be posted into the product's own screen by a client.
+      - ../../benchmarks/results:/app/benchmark-results:ro
+    environment:
+      # ---- everything is loopback now. These were service names on a bridge network.
+      SPRING_DATASOURCE_URL: jdbc:postgresql://127.0.0.1:5432/insurance_ai
+      POSTGRES_USER: insurance_ai
+      POSTGRES_PASSWORD: insurance_ai
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: 127.0.0.1:9092
+
+      # ---- local-only inference. Unchanged from the deployment on purpose: this validation has
+      #      to answer whether the CONTAINER TOPOLOGY works, so nothing about the model changes.
+      INSURANCE_AI_PROVIDER: ollama
+      INSURANCE_AI_EMBEDDING_PROVIDER: ollama
+      INSURANCE_AI_EMBEDDING_MODEL: bge-m3:latest
+      INSURANCE_AI_LOCAL_ONLY: "true"
+      SPRING_AI_MODEL_CHAT: ollama
+      SPRING_AI_MODEL_EMBEDDING: ollama
+      SPRING_AI_OLLAMA_BASE_URL: http://host.docker.internal:11434
+      SPRING_AI_OLLAMA_CHAT_OPTIONS_MODEL: llama3.2:3b
+      SPRING_AI_OLLAMA_EMBEDDING_OPTIONS_MODEL: bge-m3:latest
+      SPRING_AI_OLLAMA_CHAT_OPTIONS_KEEP_ALIVE: 60m
+      SPRING_AI_OLLAMA_EMBEDDING_OPTIONS_KEEP_ALIVE: 60m
+      SPRING_AI_OLLAMA_CHAT_OPTIONS_NUM_CTX: "4096"
+      SPRING_AI_OLLAMA_CHAT_OPTIONS_NUM_PREDICT: "512"
+      SPRING_AI_OLLAMA_CHAT_OPTIONS_TEMPERATURE: "0.1"
+      SPRING_AI_OLLAMA_CHAT_OPTIONS_TOP_K: "40"
+      SPRING_AI_OLLAMA_CHAT_OPTIONS_TOP_P: "0.9"
+      SPRING_AI_OLLAMA_CHAT_OPTIONS_NUM_THREAD: "12"
+      # Innermost tier of the staggered budget: 180 backend -> Ollama, under the gateway's 200 and
+      # the WAF's 220, so the application owns the failure and returns its error contract with a
+      # traceId instead of nginx returning a blind 504.
+      SPRING_HTTP_CLIENTS_READ_TIMEOUT: 180s
+
+      INSURANCE_AI_RAG_VECTOR_TABLE: vector_store_bge_m3
+      INSURANCE_AI_RAG_SEMANTIC_SIMILARITY_THRESHOLD: "0.65"
+      OPENAI_API_KEY: not-configured
+      ANTHROPIC_API_KEY: not-configured
+
+      # ---- identity. The split between the two URLs is not an accident: the first is where the
+      #      JVM fetches signing keys (inside the container), the second is the issuer the browser
+      #      actually obtained the token from, which is what lands in the `iss` claim. On this
+      #      project the ports differ, so collapsing them into one value breaks JWT validation.
+      INSURANCE_AI_OIDC_JWK_SET_URI: http://127.0.0.1:8180/realms/insurance-ai/protocol/openid-connect/certs
+      INSURANCE_AI_OIDC_ISSUER: http://localhost:18180/realms/insurance-ai
+      KEYCLOAK_ADMIN_USER: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+
+      # ---- gateway
+      INSURANCE_AI_BACKEND_URI: http://127.0.0.1:8080
+      # As the browser reports it. A real incident: this held the frontend's direct port while the
+      # SPA was served by the WAF, so every write from the UI got a CORS 403 while the API was
+      # healthy - invisible to curl and to Playwright's API client, which send no Origin header.
+      INSURANCE_AI_ALLOWED_ORIGIN: http://localhost:18000
+
+      # ---- observability, in-container
+      INSURANCE_AI_OTLP_ENDPOINT: http://127.0.0.1:4318
+      INSURANCE_AI_OTEL_SYSLOG_HOST: 127.0.0.1
+      INSURANCE_AI_OTEL_SYSLOG_PORT: "5514"
+
+      # ---- browser-facing runtime configuration, consumed by bin/init-frontend.sh
+      PUBLIC_API_BASE_URL: ""
+      PUBLIC_OIDC_ISSUER: http://localhost:18180/realms/insurance-ai
+      PUBLIC_OIDC_CLIENT_ID: insurance-ai-frontend
+      PUBLIC_ORIGIN: http://localhost:18000
+
+      # The probe target for the soft Ollama check in healthcheck.sh.
+      OLLAMA_PROBE_URL: http://host.docker.internal:11434/api/tags
+    # Fixed hostname. Logback's SyslogAppender resolves the container's own hostname when it
+    # configures itself, and a container named after its random ID once failed that resolution -
+    # Logback's configuration failed and the application refused to start, which made
+    # security-event logging a hard startup dependency.
+    hostname: insurance-ai
+    # The sum of the per-process ceilings (PostgreSQL + Kafka 512 + Keycloak 512 + backend 768 +
+    # gateway 512 + nginx + collector) plus page cache. The multi-container deployment had
+    # per-service limits; in one container there is one cgroup, so the division is made inside by
+    # explicit -Xmx values rather than MaxRAMPercentage, which would let one JVM claim what the
+    # others need.
+    deploy:
+      resources:
+        limits:
+          cpus: "5.0"
+          memory: 4608M

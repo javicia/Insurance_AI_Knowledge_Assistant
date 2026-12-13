@@ -1,4 +1,5 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { OAuthService } from 'angular-oauth2-oidc';
 
 import { OIDC_CONFIG } from '../config/oidc.config';
@@ -27,7 +28,13 @@ export class AuthService {
 
   constructor(private readonly oauthService: OAuthService) {
     this.oauthService.configure(OIDC_CONFIG);
-    this.oauthService.events.subscribe(() => this.refreshState());
+    // `events` is an infinite subject: it emits for every token refresh, silent renew and
+    // session change for as long as the library lives. Tying it to this service's lifetime
+    // keeps the teardown deterministic instead of relying on the service never being
+    // destroyed, which is exactly the assumption that breaks in tests.
+    this.oauthService.events
+      .pipe(takeUntilDestroyed(inject(DestroyRef)))
+      .subscribe(() => this.refreshState());
   }
 
   /**

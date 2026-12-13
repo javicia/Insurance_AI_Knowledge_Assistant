@@ -1,4 +1,5 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, of, switchMap, timer } from 'rxjs';
 
 import { GovernanceService } from './governance.service';
@@ -18,6 +19,8 @@ export class SystemStatusService {
   private readonly healthService = inject(HealthService);
   private readonly governanceService = inject(GovernanceService);
 
+  private readonly destroyRef = inject(DestroyRef);
+
   private readonly healthSignal = signal<HealthState>('UNKNOWN');
   readonly health = this.healthSignal.asReadonly();
 
@@ -27,8 +30,15 @@ export class SystemStatusService {
   readonly isOperational = computed(() => this.healthSignal() === 'UP');
 
   constructor() {
+    // `timer(0, n)` never completes, so without takeUntilDestroyed the subscription outlives the
+    // service and keeps issuing health requests. Harmless while this root-provided service lives
+    // as long as the app, but a real leak in a TestBed that builds one per case - and an
+    // unmanaged infinite stream stops being harmless the day the service is scoped narrower.
     timer(0, HEALTH_POLL_INTERVAL_MS)
-      .pipe(switchMap(() => this.healthService.check()))
+      .pipe(
+        switchMap(() => this.healthService.check()),
+        takeUntilDestroyed(this.destroyRef),
+      )
       .subscribe((state) => this.healthSignal.set(state));
 
     this.governanceService

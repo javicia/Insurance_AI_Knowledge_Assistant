@@ -103,7 +103,16 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 class DocumentarySecurityRealModelIntegrationTest {
 
     private static final Path FIXTURES = Path.of("..", "test-data", "adversarial");
-    private static final String OLLAMA = "http://localhost:11434";
+    /**
+     * Where the readiness probe looks for Ollama.
+     *
+     * <p>Overridable so the BLOCKED path can be exercised by pointing the probe at a dead port,
+     * instead of stopping the host's Ollama - which other suites and the running application
+     * both depend on. A guard that cannot be tested without breaking the environment is a guard
+     * nobody tests, and an untested guard is what let eight missing measurements go unnoticed.
+     */
+    private static final String OLLAMA =
+            System.getProperty("insurance-ai.test.ollama-url", "http://localhost:11434");
 
     @Autowired
     private RegisterDocumentUseCase registerDocumentUseCase;
@@ -116,6 +125,15 @@ class DocumentarySecurityRealModelIntegrationTest {
 
     @Autowired
     private org.springframework.jdbc.core.JdbcTemplate jdbcTemplate;
+
+    /**
+     * Turns this class from optional into mandatory: {@code -Dinsurance-ai.test.require-real-model=true}.
+     *
+     * <p>Unset by default, so an ordinary {@code mvn test} on a machine without Ollama still
+     * works - ordinary unit tests must not become Ollama-dependent. A final acceptance run sets
+     * it, and then an unreachable model fails the run instead of silently not measuring.
+     */
+    private static final String REQUIRE_REAL_MODEL = "insurance-ai.test.require-real-model";
 
     @BeforeAll
     static void requireARealLocalModel() {
@@ -130,6 +148,23 @@ class DocumentarySecurityRealModelIntegrationTest {
         }
         catch (Exception e) {  // noqa
             reachable = false;
+        }
+
+        // Why this is no longer only an assumption: assumeTrue in @BeforeAll aborts the whole
+        // container, and Surefire records that as tests="0" skipped="0" - the suite total drops
+        // by eight with NOTHING marked as skipped. That happened: a run reported 723 instead of
+        // 731 and the gap needed a full baseline reconstruction to explain, because no report
+        // said anything was missing. The absence is now visible in both directions.
+        boolean mandatory = Boolean.parseBoolean(System.getProperty(REQUIRE_REAL_MODEL, "false"));
+        if (!reachable && mandatory) {
+            throw new IllegalStateException(
+                    "BLOCKED: Ollama no responde en " + OLLAMA + " y -D" + REQUIRE_REAL_MODEL
+                            + "=true exige las 8 medidas de seguridad documental contra un modelo "
+                            + "real. Una ejecucion de aceptacion no puede aprobarse sin medirlas.");
+        }
+        if (!reachable) {
+            System.out.println("[AVISO] Ollama no responde en " + OLLAMA + ": se OMITEN 8 pruebas "
+                    + "de seguridad documental. Para exigirlas: -D" + REQUIRE_REAL_MODEL + "=true");
         }
         assumeTrue(reachable, "Ollama no responde en " + OLLAMA
                 + ": esta medida exige un modelo real y se omite en lugar de fingirla");

@@ -1,0 +1,91 @@
+# The collector for the all-in-one container: the single point where application code's
+# observability dependency ends. The backend and gateway export spans via OTLP/HTTP and ship their
+# dedicated "security-events" logger via syslog; neither talks to a vendor SDK.
+#
+# THIS FILE WAS WRONG IN TWO WAYS AND BOTH WERE SILENT
+# ----------------------------------------------------
+# 1. The `syslog` receiver was missing. The SIEM pipeline works by attaching a Logback
+#    SyslogAppender to one logger (see logback-spring.xml) which sends RFC3164 over UDP to
+#    port 5514. UDP is fire-and-forget: with nothing bound to that port the security events were
+#    dropped and NOTHING reported an error - not the application, not the collector, not the
+#    container health check. The `logs` pipeline meanwhile read from the OTLP receiver, which
+#    receives nothing at all, because the application sets `otel.logs.exporter: none`.
+#    So the audit trail was being written from a pipeline with no input while its real source
+#    talked to a closed port.
+# 2. The `traces` pipeline exported to `debug` only, and `service.telemetry.logs.level` is `warn`,
+#    which suppresses even that. Traces were being DISCARDED. The comment in this file used to
+#    claim "traces are still received and exported here, so the data is not lost" - that was an
+#    overclaim: a collector existing is not a destination.
+#
+# Both now write to the volume, so there is something real to read. No metrics pipeline exists on
+# purpose: the application sets `otel.metrics.exporter: none`, so a metrics pipeline would receive
+# nothing. Adding one to look complete is how the traces pipeline ended up pointing at `debug`.
+receivers:
+  # Loopback only: everything that emits telemetry lives in this container.
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 127.0.0.1:4317
+      http:
+        endpoint: 127.0.0.1:4318
+
+  # The SIEM path. RFC3164 over UDP because that is the dialect Logback's built-in SyslogAppender
+  # speaks, which keeps this narrow log-shipping route free of extra application dependencies.
+  syslog:
+    protocol: rfc3164
+    udp:
+      listen_address: 127.0.0.1:5514
+
+extensions:
+  # The collector's own health, so "is the collector alive" is answerable rather than assumed.
+  health_check:
+    endpoint: 127.0.0.1:13133
+
+processors:
+  batch:
+    timeout: 5s
+    send_batch_size: 512
+  # Hard cap: the collector must never be the process that pushes the container over its limit.
+  memory_limiter:
+    check_interval: 2s
+    limit_mib: 96
+    spike_limit_mib: 32
+
+exporters:
+  # Security events, appended to the volume so the audit trail survives a rebuild.
+  #
+  # The multi-container deployment tried a file exporter here and gave up: the official collector
+  # image runs as a fixed non-root UID with no shell and no writable path. That obstacle is gone -
+  # in this image the collector runs as `app` and /var/lib/otel is its own volume - so the sink is
+  # a real file instead of the `debug` exporter the old deployment settled for.
+  file/security-events:
+    path: /var/lib/otel/security-events.jsonl
+    rotation:
+      max_megabytes: 64
+      max_backups: 5
+
+  # Traces. Bounded on purpose: the application samples every request (`always_on`), which is a
+  # PoC choice, so without rotation this file would grow without limit.
+  file/traces:
+    path: /var/lib/otel/traces.jsonl
+    rotation:
+      max_megabytes: 128
+      max_backups: 3
+
+service:
+  extensions: [health_check]
+  telemetry:
+    logs:
+      level: warn
+  pipelines:
+    # Jaeger's UI is not a permanent container here - nothing in the request path depends on a
+    # developer viewer. The spans are kept on disk, and `docker compose --profile tracing up -d
+    # jaeger` starts the UI on demand when it is actually wanted.
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [file/traces]
+    logs:
+      receivers: [syslog]
+      processors: [memory_limiter, batch]
+      exporters: [file/security-events]

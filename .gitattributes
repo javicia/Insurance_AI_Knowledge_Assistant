@@ -1,2 +1,10 @@
 /mvnw text eol=lf
 *.cmd text eol=crlf
+
+# Anything executed or parsed inside the Linux containers must keep LF endings. A CRLF checkout
+# turns the shebang into "#!/bin/bash\r", which the kernel cannot resolve: the launchers fail
+# with "not found" and command substitutions silently return empty strings.
+*.sh text eol=lf
+docker/allinone/conf/* text eol=lf
+docker/allinone/nginx/* text eol=lf
+docker/allinone/otel/* text eol=lf

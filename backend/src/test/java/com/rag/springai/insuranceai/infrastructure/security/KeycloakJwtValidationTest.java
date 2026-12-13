@@ -1,8 +1,8 @@
 package com.rag.springai.insuranceai.infrastructure.security;
 
-import java.time.Duration;
 import java.util.Map;
 
+import com.rag.springai.insuranceai.TestInfrastructure;
 import dasniko.testcontainers.keycloak.KeycloakContainer;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -44,27 +44,25 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @Testcontainers
 class KeycloakJwtValidationTest {
 
-    // Default Testcontainers wait strategy timeout (~1 min, via the library's own
-    // HttpWaitStrategy default) was measured, not guessed, to be insufficient on this project's
-    // development machine: a manual `docker run` of the identical image/command was observed
-    // still in Keycloak's own Quarkus "build" phase (a real, live java process, gradually
-    // increasing disk I/O, never crashed) after 7+ minutes, consistent with known slow
-    // small-file I/O on Docker Desktop's Windows/WSL2 backend.
+    // Image and budget come from TestInfrastructure, the single place where every container's
+    // version and startup allowance is decided. The budget used to be a literal here while
+    // PostgreSQL and Kafka had none at all, which is how Testcontainers' 60 s default went
+    // unnoticed on those two until it broke the whole suite.
     //
-    // a later re-measurement: the previous 10-minute value, run in isolation (no other Maven/
-    // Testcontainers/Docker build process active) on this same machine, was itself exceeded - a
-    // real log line proved the Quarkus augmentation phase alone took 594151ms (~9.9 min:
-    // "Quarkus augmentation completed in 594151ms"), and the container was still running
-    // Liquibase schema initialization when the 10-minute wait strategy gave up, killing the
-    // log-follow connection ("Unexpected end of file from server") - total observed time to that
-    // point: 685.8s (~11.4 min), i.e. genuinely past the old budget, not a fluke near the
-    // boundary. 15 minutes restores real margin above this newer, larger measurement; if this
-    // machine's Quarkus augmentation time keeps drifting upward across sessions, that drift - not
-    // this timeout - is the thing to keep investigating (see docs/testing/TESTCONTAINERS.md).
-    private static final KeycloakContainer KEYCLOAK = new KeycloakContainer("quay.io/keycloak/keycloak:26.0")
+    // It resolves to 15 minutes, and this service is deliberately NOT capped at the 180 s the
+    // other two use, because the measurement says so: this container runs Keycloak's Quarkus
+    // augmentation phase at startup, and its own log has said "Quarkus augmentation completed in
+    // 594151ms" (9,9 min) while schema initialisation was still running at 685,8 s total. The
+    // library's ~1 min default, and any 180 s cap, would kill a startup that was going to
+    // succeed rather than stabilise anything.
+    //
+    // If this machine's augmentation time keeps drifting upward, that drift - not this timeout -
+    // is the thing to investigate. Override meanwhile with
+    // -Dinsurance-ai.test.startup-timeout.keycloak=20m (see docs/testing/TESTCONTAINERS.md).
+    private static final KeycloakContainer KEYCLOAK = new KeycloakContainer(TestInfrastructure.KEYCLOAK_IMAGE)
             .withCopyFileToContainer(MountableFile.forClasspathResource("keycloak/realm-export-test.json"),
                     "/opt/keycloak/data/import/realm-export-test.json")
-            .withStartupTimeout(Duration.ofMinutes(15));
+            .withStartupTimeout(TestInfrastructure.keycloakStartupTimeout());
 
     @BeforeAll
     static void startKeycloak() {
